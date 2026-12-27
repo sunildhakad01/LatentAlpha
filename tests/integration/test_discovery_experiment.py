@@ -5,7 +5,7 @@ import json
 import numpy as np
 import polars as pl
 import pytest
-from factor_data import modelling_data
+from factor_data import modelling_data, modelling_market
 
 from latentalpha.discovery import experiment
 from latentalpha.discovery.expression import parse
@@ -25,7 +25,7 @@ PARAMS = {"ridge": {"alpha": 100.0}, "elastic_net": {"alpha": 1e-4, "l1_ratio": 
 
 @pytest.fixture(scope="module")
 def result():
-    return experiment.run_experiment(DATA, PARAMS, CONFIG, workers=1)
+    return experiment.run_experiment(modelling_market(), DATA, PARAMS, CONFIG, workers=1)
 
 
 def test_noise_supports_nothing(result):
@@ -61,9 +61,9 @@ def test_worker_processes_give_the_same_searches(result):
 
 
 def test_files_are_complete_and_hold_no_security_data(result, tmp_path):
-    experiment.write_local(DATA, result, tmp_path / "local")
+    experiment.write_local(modelling_market(), result, tmp_path / "local")
     values = pl.read_parquet(tmp_path / "local/symbolic_factor_values.parquet")
-    assert values.height == len(DATA.session)
+    assert values.height == modelling_market().member.sum() > len(DATA.session)
     assert (values["available_at"].dt.date() == values["session_date"]).all()
 
     performance = {

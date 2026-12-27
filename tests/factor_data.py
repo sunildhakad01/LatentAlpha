@@ -58,8 +58,15 @@ def modelling_data():
         update={"optuna_trials": 2, "early_stopping_days": 60, "lightgbm": boosted}
     )
     config = config.model_copy(update={"models": models})
-    last = models.holdout_start - timedelta(days=1)
-    return build_dataset(noise_on_sessions(config.data.start, last), config), config
+    return build_dataset(modelling_market(), config), config
+
+
+@lru_cache(maxsize=1)
+def modelling_market() -> MarketPanel:
+    """The market behind ``modelling_data``."""
+    config = load_config(Path(__file__).parents[1] / "configs/demo.yaml")
+    last = config.models.holdout_start - timedelta(days=1)
+    return noise_on_sessions(config.data.start, last)
 
 
 def noise_on_sessions(start: date, end: date) -> MarketPanel:

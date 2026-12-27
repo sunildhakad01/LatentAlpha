@@ -32,6 +32,7 @@ def render(record: dict, result: dict) -> str:
     counts, noise, decision = record["counts"], record["noise"], record["decision"]
     config, found = record["search_configuration"], record["expressions"]
     weights = config["weights"]
+    alone = record["inputs_alone"]
     metrics = {r["model"]: r for r in result["metrics"]}
     years = [f.year for f in result["folds"]]
     comparisons = {(c["purpose"], c["a"], c["b"]): c for c in record["comparisons"]}
@@ -196,6 +197,32 @@ def render(record: dict, result: dict) -> str:
             for s in record["sensitivity"]
         ],
     )
+    sizes = sorted(e["nodes"] for e in found)
+    gained = added or decision["h3_short_expression_matches"]
+    answers = _table(
+        ["Question", "Answer"],
+        [
+            [
+                "Does it add predictive value?",
+                "Yes, within this sample." if gained else "No reliable gain was found.",
+            ],
+            [
+                "Is it easier to interpret?",
+                f"The expressions are short ({sizes[0]} to {sizes[-1]} nodes) and can be read, "
+                + (
+                    "and they carry the gain."
+                    if gained
+                    else "but there is no reliable signal to interpret."
+                ),
+            ],
+            [
+                "Does it only add complexity?",
+                ("Not only, but it" if gained else "On this evidence, yes. It")
+                + f" took {counts['attempted']:,} attempts, "
+                f"{counts['attempted_in_all_searches']:,} with controls.",
+            ],
+        ],
+    )
     rejected = {k: v for k, v in counts["by_status"].items() if k != "accepted"}
     outcome_table = _table(
         ["Outcome", "Candidates"],
@@ -236,6 +263,12 @@ The retained expressions averaged an IC of {search_ic:+.4f} in the search years 
 
 {luck}
 
+This test is generous to the real search. The input factors were approved on the same years with real returns, and that step was not repeated for the controls. Part of the gap therefore comes from choosing the inputs.
+
+### Did it improve on its own inputs?
+
+Within the search years, the best input alone had a fitness of {alone["fitness"]["fitness"]:+.4f} (`{alone["fitness"]["expression"]}`), against {real["real"]:+.4f} for the best expression. The highest IC of an input alone was {alone["mean_ic"]["mean_ic"]:+.4f} (`{alone["mean_ic"]["expression"]}`), against {max(e["search"]["mean_ic"] for e in found):+.4f} among the retained expressions. This comparison was added after the first run.
+
 ## Do symbolic factors help a model?
 
 {models}
@@ -245,6 +278,10 @@ The retained expressions averaged an IC of {search_ic:+.4f} in the search years 
 H3 uses Elastic Net and the LightGBM regressor, so their intervals are 97.5%. The other comparisons are descriptive.
 
 {short_text}
+
+### What did the search contribute?
+
+{answers}
 
 ## Retained expressions
 
@@ -284,5 +321,7 @@ Each row repeats the search with one weight removed or doubled, on the search ye
 - The inputs were approved on the search years, so a factor that was weak then, such as 12-1 month momentum, was not available to the search.
 - The search years include the 2008 crisis. The test years were mostly calm.
 - The noise controls break the link between factors and returns in blocks of 63 sessions. Links that last longer than a block are treated as independent between blocks.
+- Division is protected by a floor, so a factor divided by itself is 1 except near the middle of the ranking. A search can use this to pick out average stocks, which has no economic meaning.
+- The search holds its inputs in single precision, so rounding decides the order of some tied stocks while scoring. The effect on IC was below 0.0001. Validation figures and stored values use exact ranks.
 - The BH values cover the retained expressions only. They are meaningful because the test years were hidden from the search, not because they correct for its size.
 """

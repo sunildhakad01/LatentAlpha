@@ -27,8 +27,9 @@ from latentalpha.discovery.evolution import HALL_CORRELATION, Candidate, Outcome
 from latentalpha.discovery.evolution import hall_of_fame as pick_hall
 from latentalpha.discovery.report import render
 from latentalpha.factors import registry
+from latentalpha.factors.panel import MarketPanel
 from latentalpha.factors.research import load_market
-from latentalpha.factors.transforms import percentile_rank
+from latentalpha.factors.transforms import masked, percentile_rank
 from latentalpha.models.dataset import Dataset, build_dataset
 from latentalpha.models.estimators import Spec, starting_parameters
 from latentalpha.models.experiment import (
@@ -92,18 +93,25 @@ def run_searches(jobs: list[Job], workers: int) -> dict[str, Outcome]:
         return first | dict(pool.map(_work, jobs[1:]))
 
 
-def symbolic_columns(data: Dataset, hall: list[Candidate]) -> np.ndarray:
-    """Centred percentile rank of each expression on every row, one session at a time."""
-    rows = np.arange(len(data.session))
-    used = sorted({n for c in hall for n in expression.features_used(c.tree)})
-    inputs = {n: data.x[:, data.features.index(n)].astype(float) for n in used}
-    columns = np.empty((len(rows), len(hall)), dtype=np.float32)
+def symbolic_values(m: MarketPanel, hall: list[Candidate]) -> np.ndarray:
+    """Centred percentile ranks, as expressions x securities x sessions.
+
+    Every universe member is ranked, whether or not its later return is known. Inputs keep
+    full precision and rounding noise is removed, so equal values stay equal.
+    """
+    used = {n for c in hall for n in expression.features_used(c.tree)}
+    inputs = {
+        f.id: (percentile_rank(masked(f.compute(m), m.member)) - 0.5).ravel()
+        for f in registry.REGISTRY
+        if f.id in used
+    }
+    values = np.empty((len(hall), *m.member.shape), dtype=np.float32)
     for k, candidate in enumerate(hall):
         with np.errstate(all="ignore"):
-            values = expression.evaluate(candidate.tree, inputs)
-        ranked = percentile_rank(data.to_matrix(rows, fitness.significant(values)))
-        columns[:, k] = ranked[data.security, data.session] - 0.5
-    return columns
+            raw = np.round(expression.evaluate(candidate.tree, inputs), 12)
+        table = fitness.significant(raw).reshape(m.member.shape)
+        values[k] = percentile_rank(masked(table, m.member)) - 0.5
+    return values
 
 
 def extend(data: Dataset, columns: np.ndarray) -> Dataset:
@@ -145,7 +153,9 @@ def decide(comparisons: list[dict], short: dict | None) -> dict:
     }
 
 
-def run_experiment(data: Dataset, params: dict, config: ResearchConfig, *, workers: int) -> dict:
+def run_experiment(
+    m: MarketPanel, data: Dataset, params: dict, config: ResearchConfig, *, workers: int
+) -> dict:
     horizon, seed = config.labels.primary_horizon_days, config.seed
     _, folds = windows(data, config)
     search_sessions = folds[0].train
@@ -159,7 +169,8 @@ def run_experiment(data: Dataset, params: dict, config: ResearchConfig, *, worke
     if not hall:
         raise ValueError("the search kept no expression")
 
-    columns = symbolic_columns(data, hall)
+    values = symbolic_values(m, hall)
+    columns = values[:, data.security, data.session].T
     sessions = np.concatenate([f.validation for f in folds])
     checked = _validate(data, hall, columns, sessions, config)
 
@@ -213,13 +224,14 @@ def run_experiment(data: Dataset, params: dict, config: ResearchConfig, *, worke
         "approved": names,
         "outcomes": outcomes,
         "hall": hall,
-        "columns": columns,
+        "values": values,
         "checked": checked,
         "metrics": table,
         "comparisons": comparisons,
         "short": (short := _short(data, hall, checked, sessions, config)),
         "decision": decide(comparisons, short),
         "noise": _noise(outcomes),
+        "inputs_alone": _inputs_alone(problem, config),
         "sensitivity": _sensitivity(outcomes, problem, config),
         "momentum_ic": float(series["momentum_12_1"].mean()),
     }
@@ -263,6 +275,22 @@ def _noise(outcomes: dict[str, Outcome]) -> dict:
             "p_value": (1 + better) / (1 + len(values)),
         }
     return result
+
+
+def _inputs_alone(problem: fitness.Problem, config: ResearchConfig) -> dict:
+    """The input factors on their own, in either direction, scored like any candidate."""
+    evaluator = fitness.Evaluator(problem, config.discovery.weights, config.discovery.max_nodes)
+    scored = []
+    for name in problem.features:
+        for text in (name, f"negate({name})"):
+            result = evaluator(expression.parse(text, list(problem.features)))
+            scored.append(
+                {"expression": text, "fitness": result.fitness, "mean_ic": result.mean_ic}
+            )
+    return {
+        key: max((s for s in scored if s["fitness"] > fitness.WORST), key=lambda s: s[key])
+        for key in ("fitness", "mean_ic")
+    }
 
 
 def _sensitivity(outcomes: dict[str, Outcome], problem, config: ResearchConfig) -> list[dict]:
@@ -320,16 +348,17 @@ def expression_records(result: dict) -> list[dict]:
     return records
 
 
-def write_local(data: Dataset, result: dict, out: Path) -> None:
+def write_local(m: MarketPanel, result: dict, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    calendar = trading_sessions(data.dates[0], data.dates[-1])
+    calendar = trading_sessions(m.dates[0], m.dates[-1])
+    session, security = np.nonzero(m.member.T)
     names = [f"sym_{k + 1:02d}" for k in range(len(result["hall"]))]
     pl.DataFrame(
         {
-            "session_date": [data.dates[i] for i in data.session],
-            "security_id": [data.security_ids[i] for i in data.security],
+            "session_date": [m.dates[i] for i in session],
+            "security_id": [m.security_ids[i] for i in security],
         }
-        | {n: result["columns"][:, k] for k, n in enumerate(names)}
+        | {n: result["values"][k, security, session] for k, n in enumerate(names)}
     ).join(
         calendar.select("session_date", pl.col("session_close").alias("available_at")),
         on="session_date",
@@ -396,6 +425,7 @@ def write_public(result: dict, config: ResearchConfig, out: Path, performance: d
         },
         "timed_out": [k for k, o in result["outcomes"].items() if o.timed_out],
         "noise": result["noise"],
+        "inputs_alone": result["inputs_alone"],
         "sensitivity": result["sensitivity"],
         "short_expression": result["short"],
         "comparisons": result["comparisons"],
@@ -420,7 +450,8 @@ def main(argv: list[str] | None = None) -> None:
     local = args.data_dir / "research" / config.profile
     models = args.models or local / "model_aggregates"
     store = args.data_dir / "store" / config.profile
-    data = build_dataset(load_market(store, config, before=config.models.holdout_start), config)
+    market = load_market(store, config, before=config.models.holdout_start)
+    data = build_dataset(market, config)
     manifest = json.loads((models / "split_manifest.json").read_text(encoding="utf-8"))
     if manifest != split_manifest(data, config):
         parser.error("the split manifest differs from the one used for the models")
@@ -429,8 +460,8 @@ def main(argv: list[str] | None = None) -> None:
         kind: next(m["params"] for m in trained if m["model"] == kind)
         for kind in ("ridge", "elastic_net")
     }
-    result = run_experiment(data, params, config, workers=config.compute.threads)
-    write_local(data, result, local)
+    result = run_experiment(market, data, params, config, workers=config.compute.threads)
+    write_local(market, result, local)
     performance = {
         "run_seconds": round(time.perf_counter() - started, 1),
         "main_search_seconds": round(result["outcomes"]["main"].seconds, 1),

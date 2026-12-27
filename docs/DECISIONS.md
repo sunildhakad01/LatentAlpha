@@ -125,3 +125,6 @@ A plain list of the best 20 would mostly hold variants of the winner. The 0.8 co
 
 ### ADR-041: Noise controls swap return paths between stocks
 Shuffling single returns would remove overlap and make noise look too weak. Swapping whole paths inside 63-session blocks keeps their distribution, their overlap and the common market movement.
+
+### ADR-042: Expression values are computed for the whole universe, not the labelled rows
+The modelling table drops stocks without a forward return. Ranking an expression inside that table leaks which stocks have prices later. Values are therefore computed on the full panel and then looked up. A test requires a value for members without a label.

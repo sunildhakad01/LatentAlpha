@@ -3,11 +3,11 @@
 from dataclasses import replace
 
 import numpy as np
-from factor_data import modelling_data
+from factor_data import altered, modelling_data, modelling_market
 
 from latentalpha.discovery import fitness
 from latentalpha.discovery.evolution import evolve, hall_of_fame
-from latentalpha.discovery.experiment import symbolic_columns
+from latentalpha.discovery.experiment import symbolic_values
 from latentalpha.discovery.expression import evaluate
 from latentalpha.models.experiment import feature_sets
 
@@ -42,19 +42,40 @@ def test_search_ignores_everything_after_its_window():
     assert [c.tree for c in hall] == [c.tree for c in other]
 
 
-def test_symbolic_values_use_their_own_session_only():
-    hall = search(DATA)[2]
-    before, after = symbolic_columns(DATA, hall), symbolic_columns(later_changed(), hall)
-    rows = DATA.rows(FOLD.train)
-    np.testing.assert_array_equal(before[rows], after[rows])
-    assert not np.array_equal(before, after)
-    assert np.nanmax(np.abs(before)) < 0.5
+def test_symbolic_values_do_not_change_when_later_prices_do():
+    market, hall = modelling_market(), search(DATA)[2]
+    cut = int(FOLD.train[-1])
+
+    def scramble_later(_, matrix):
+        later = matrix[..., cut + 1 :]
+        later *= np.random.default_rng(0).uniform(0.5, 2, later.shape)
+
+    before = symbolic_values(market, hall)
+    after = symbolic_values(altered(market, scramble_later), hall)
+    np.testing.assert_array_equal(before[:, :, : cut + 1], after[:, :, : cut + 1])
+    assert not np.array_equal(before, after, equal_nan=True)
+
+
+def test_every_member_is_ranked_even_without_a_later_return():
+    """Ranking labelled stocks only would reveal which stocks have prices later."""
+    market, hall = modelling_market(), search(DATA)[2]
+    values = symbolic_values(market, hall)
+    unlabelled = market.member & ~np.isfinite(DATA.label.forward)
+    assert unlabelled[:, :-6].any()
+    assert np.isfinite(values[0][unlabelled]).mean() > 0.8
+    assert np.isnan(values[:, ~market.member]).all()
 
 
 def test_symbolic_values_match_what_the_search_scored():
     problem, _, hall = search(DATA)
     evaluator = fitness.Evaluator(problem, SETTINGS.weights, 25)
-    columns = symbolic_columns(DATA, hall)[DATA.rows(FOLD.train)]
+    values = symbolic_values(modelling_market(), hall)
+    rows = DATA.rows(FOLD.train)
+    complete = np.isfinite(DATA.label.forward).sum(0) == modelling_market().member.sum(0)
+    full = complete[DATA.session[rows]]
+    assert full.any()
     for k, candidate in enumerate(hall):
         rank = evaluator.rank(evaluate(candidate.tree, problem.features))[1]
-        np.testing.assert_allclose(columns[:, k] + 0.5, rank, atol=1e-6)
+        ours = values[k, DATA.security[rows], DATA.session[rows]] + 0.5
+        # The search holds inputs in single precision, which can split a tie.
+        assert np.nanmean(np.abs(ours - rank)[full]) < 0.01
