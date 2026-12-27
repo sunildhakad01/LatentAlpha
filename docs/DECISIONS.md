@@ -227,3 +227,6 @@ A list of names is safer than a list of exclusions, because a new kind of file i
 
 ### ADR-075: No data-update workflow
 The Kaggle file is frozen, French data may not be redistributed, SEC data cannot be linked to the tickers, and Yahoo does not clearly permit automated access. A scheduled job would refresh nothing that a result uses.
+
+### ADR-076: `main` is the only long-lived branch
+It starts from the last development branch, which already contained the whole history of the earlier default branch, so nothing had to be merged or rewritten. The site is deployed from it. Draft releases are refused from other branches, so a release always matches code on `main`.

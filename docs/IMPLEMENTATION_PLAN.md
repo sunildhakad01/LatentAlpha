@@ -18,5 +18,4 @@ Each stage ends with a review. No stage starts until the previous exit criteria 
 ## What is left
 
 1. The public terminal is ready but not deployed. The owner must sign in to Streamlit; the steps are in [deployment](DEPLOYMENT.md).
-2. The two manual workflows appear in GitHub's menu once they are on the default branch.
-3. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).
+2. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).

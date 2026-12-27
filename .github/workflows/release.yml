@@ -67,7 +67,7 @@ jobs:
 
   draft:
     needs: bundle
-    if: inputs.create_draft
+    if: inputs.create_draft && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

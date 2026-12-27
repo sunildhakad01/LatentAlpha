@@ -30,6 +30,7 @@ def test_only_the_draft_job_may_write_and_it_runs_no_repository_code():
         for name, job in flow["jobs"].items():
             if "write" in job.get("permissions", {}).values():
                 assert (workflow, name) == ("release", "draft")
+                assert "github.ref == 'refs/heads/main'" in job["if"]
                 assert not any("uses" in step for step in job["steps"])
 
 

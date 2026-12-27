@@ -2,6 +2,8 @@
 
 Everything here is free for a public repository. There is no server, database or paid service.
 
+`main` is the default branch and the only one for development, deployment and releases.
+
 | Part | Where | State on 27 December 2026 |
 |---|---|---|
 | Checks on every push and pull request | GitHub Actions, [`ci.yml`](../.github/workflows/ci.yml) | Running |
@@ -20,7 +22,7 @@ The owner does this once. It needs the GitHub account that administers the repos
    | Field | Value |
    |---|---|
    | Repository | `sunildhakad01/LatentAlpha` |
-   | Branch | The default branch after this work is merged; until then `claude/jolly-mayer-ifb3gr` |
+   | Branch | `main` |
    | Main file path | `dashboard/app.py` |
    | App URL | Any free name, such as `latentalpha` |
 
@@ -43,7 +45,7 @@ The deployment counts as verified only when all of these hold:
 | Log or page says | Do this |
 |---|---|
 | A package does not install | Check that the log uses `dashboard/requirements.txt` and Python 3.11. Python 3.12 and 3.14 also passed the smoke test. To change the version, delete the app and deploy it again |
-| Main module does not exist | The branch or the path is wrong. The previous default branch has no `dashboard/` folder |
+| Main module does not exist | The branch must be `main` and the path `dashboard/app.py` |
 | "differs from its manifest" on a page | An artifact changed without its checksum. Run `uv run latentalpha-terminal --manifest-only` and commit |
 | The app is over its resource limits | Choose **Reboot app**. If it happens again, see the limits below |
 
@@ -77,10 +79,10 @@ The targets did not need to change. CI fails when memory, size or speed goes ove
 
 ## Research runs
 
-Open **Actions**, **Research run**, **Run workflow**. GitHub shows that button only once the file is on the default branch. Until then, use the command line:
+Open **Actions**, **Research run**, **Run workflow**, and keep the branch `main`. Or use the command line:
 
 ```bash
-gh workflow run research.yml --ref claude/jolly-mayer-ifb3gr -f profile=demo -f horizon=10 -f model_family=linear -f generate_artifacts=true
+gh workflow run research.yml --ref main -f profile=demo -f horizon=10 -f model_family=linear -f generate_artifacts=true
 ```
 
 | Input | Values | Note |
@@ -113,7 +115,7 @@ One more research run (52157554946) was cancelled to add the comparison with pub
 ## Publishing results
 
 1. Run **Release artifacts** with a new version such as `results-v1.0.0`. To release a research run instead, enter its run ID. The number is in the address of the run.
-2. Tick **Create a draft release**. Without it, the workflow only builds and checks.
+2. Tick **Create a draft release**. Without it, the workflow only builds and checks. Drafts are only made from `main`.
 3. Read the draft under **Releases**, then choose **Publish release**. No workflow does this step.
 
 A bundle holds a manifest with version, dataset, configuration hash, commit, model version, time, checksums and compatibility. Check a downloaded one with:
@@ -139,7 +141,7 @@ There is no update workflow, on purpose:
 
 ## Rollback and recovery
 
-**A bad change reached the site.** Undo it with a new commit. Streamlit updates by itself after a push:
+**A bad change reached the site.** Undo it with a new commit on `main`. Streamlit updates by itself after a push:
 
 ```bash
 git revert <commit>
