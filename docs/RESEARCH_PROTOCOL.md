@@ -230,6 +230,35 @@ It is *contradicted* if the mean IC or the return above the universe is negative
 
 **Power.** About 460 usable decisions are few. With a daily IC deviation near 0.2 and overlapping labels, the standard error of the mean IC is about 0.02. An IC as large as momentum's in development would give t near 2 at best, so a real effect of that size could easily fail to be confirmed.
 
+## Monitoring and explanation
+
+Written before the first run on real data, but after the holdout was opened. It decides nothing about H1 to H5 and changes no model. Settings are in `configs/monitoring.yaml`. All thresholds are conventions, not tuned or proven values.
+
+**Data.** Factors are studied to the end of 2015 and models to the end of 2014, as before. Prices from 2016 on are not loaded again. After 2014, checks use only the daily ICs already published with the holdout results.
+
+**Explanations.** The two tuned LightGBM models are explained with SHAP, ridge and Elastic Net with coefficient times standardised input. Each model must first reproduce its saved out-of-fold scores. The sample per model and year is 50 evenly spaced sessions with 40 random stocks. Permutation importance shuffles one input among the stocks of each validation session, five times. It is called informative only if the 95% interval of the model's own IC lies above zero.
+
+**Decay by horizon** compares the mean IC at 5, 10 and 20 sessions. **Decay over time** looks at one horizon through the years: rolling 63- and 126-session means, sign changes, and a linear trend with HAC errors. Rolling values are dated when the last label was complete. Tests are corrected over all 60 factors within a horizon (Benjamini-Hochberg, 5%).
+
+**Drift.** Raw factor values of the last 63 sessions are compared with the values in the model's training window. PSI uses ten bins of equal reference share, open at both ends, with a floor of 0.0001. Wasserstein distance is divided by the reference interquartile range. An input is flagged if PSI is above 0.25 **and** above the 95th percentile of what 63-session blocks inside the training window reach, or if its missing share rises by more than 5 points.
+
+**Regimes**, known after each close, from SPY:
+
+1. *High volatility* if 20-session volatility is at or above the 80th percentile of its previous 756 sessions (at least 252). The day itself is not in the comparison.
+2. Otherwise *bullish* if the 60-session return is above 5%, *bearish* below -5%, and *sideways* in between.
+
+A regime with fewer than 60 sessions or three separate episodes is marked as too thin.
+
+**Monthly checks:**
+
+| Finding | Condition |
+|---|---|
+| Data freshness warning | Data more than one session old, or under 95% of members with a price |
+| Distribution shift warning | At least 25% of the model's inputs flagged at two month-ends in a row |
+| Sustained IC deterioration | 63- and 126-session mean IC both below zero at three month-ends in a row |
+| Candidate retraining | Either warning on shift or deterioration, or the yearly refit. It trains a challenger and replaces nothing |
+| Promotion | All of: data never used before, at least 252 sessions, 97.5% interval of the IC gain over the selected model above zero, own IC interval above zero, tests passed, owner's approval |
+
 ## What the literature changes here
 
 | Source | Decision it drives |
@@ -262,3 +291,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 07 | Universe: the median volume over the 63 days must be at least 100 adjusted units, and sessions with a volume known to be wrong (BRK-B before 2010-01-21, AIG from 2008-09-15 to 2009-06-30) count as untraded. Rows whose low or high is off by a factor of eight or more are quarantined | Defects D1, D2 and D5 in the [audit](RESEARCH_AUDIT.md). Every development experiment is run again under unchanged rules, and the holdout uses the corrected results |
 | 2026-12-27, Stage 07 | Holdout section made precise: periods, pass rule, conclusions and the check against random signals | Written before the holdout was opened |
 | 2026-12-27, Stage 07, after the holdout | None to rules, models or parameters. Only the layout of the generated report was corrected | See [experiment results](EXPERIMENT_RESULTS.md) |
+| 2026-12-27, Stage 08 | Section on monitoring and explanation added | Owner's Stage 08 specification; written before the first run, knowing the holdout result |

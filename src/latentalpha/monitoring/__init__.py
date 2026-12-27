@@ -1,1 +1,1 @@
-"""Factor decay, regime and drift diagnostics on completed research runs."""
+"""Alpha decay, drift, market regimes and lifecycle rules, as a historical simulation."""

@@ -1,0 +1,40 @@
+# Explainability and monitoring. Shared by all profiles.
+# Thresholds are conventions chosen before the first run, not tuned or proven values.
+explainability:
+  sample_sessions: 50 # evenly spaced over each validation year
+  sample_stocks: 40 # drawn at random within each sampled session
+  permutation_repeats: 5
+  value_bins: 10
+
+decay:
+  windows: [63, 126]
+  autocorrelation_lags: [1, 5, 20]
+  correlation_days: 126
+  correlation_change: 0.2
+
+drift:
+  window_days: 63
+  min_sessions: 21
+  bins: 10
+  floor: 0.0001 # smallest share of a bin, so that an empty bin stays finite
+  psi_warning: 0.25 # common rule of thumb
+  calibration_quantile: 0.95 # of the drift between blocks inside the training period
+  missing_increase: 0.05
+  feature_share: 0.25 # share of a model's inputs that must drift
+
+regimes:
+  return_days: 60
+  volatility_days: 20
+  percentile_days: 756
+  percentile_min_days: 252
+  high_volatility: 0.80
+  bullish_above: 0.05
+  bearish_below: -0.05
+
+lifecycle:
+  max_age_sessions: 1
+  min_price_coverage: 0.95
+  deterioration_checks: 3 # consecutive month-ends
+  drift_checks: 2
+  promotion_min_sessions: 252
+  promotion_level: 0.975

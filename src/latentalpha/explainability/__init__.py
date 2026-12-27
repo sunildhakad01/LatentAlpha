@@ -1,1 +1,1 @@
-"""SHAP and symbolic-expression explanations of fitted models."""
+"""Contributions, stability and permutation importance of the validated models."""

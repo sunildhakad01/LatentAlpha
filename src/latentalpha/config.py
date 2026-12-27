@@ -248,6 +248,78 @@ class PortfolioConfig(_Strict):
         return _digest(self)
 
 
+Share = Annotated[float, Field(gt=0, lt=1)]
+
+
+class ExplainabilityConfig(_Strict):
+    sample_sessions: Annotated[int, Field(ge=2, le=100)]
+    sample_stocks: Annotated[int, Field(ge=2, le=100)]
+    permutation_repeats: Annotated[int, Field(ge=1, le=20)]
+    value_bins: Annotated[int, Field(ge=2, le=20)]
+
+
+class DecayConfig(_Strict):
+    windows: tuple[Positive, Positive]
+    autocorrelation_lags: tuple[Positive, ...] = Field(min_length=1)
+    correlation_days: Positive
+    correlation_change: Share
+
+    @model_validator(mode="after")
+    def _ascending(self) -> Self:
+        if self.windows[0] >= self.windows[1]:
+            raise ValueError("decay.windows must be ascending")
+        return self
+
+
+class DriftConfig(_Strict):
+    window_days: Positive
+    min_sessions: Positive
+    bins: Annotated[int, Field(ge=2, le=50)]
+    floor: Annotated[float, Field(gt=0, le=0.01)]
+    psi_warning: Annotated[float, Field(gt=0)]
+    calibration_quantile: Share
+    missing_increase: Share
+    feature_share: Share
+
+
+class RegimeConfig(_Strict):
+    return_days: Positive
+    volatility_days: Annotated[int, Field(ge=2)]
+    percentile_days: Positive
+    percentile_min_days: Positive
+    high_volatility: Share
+    bullish_above: Annotated[float, Field(gt=0)]
+    bearish_below: Annotated[float, Field(lt=0)]
+
+    @model_validator(mode="after")
+    def _enough_history(self) -> Self:
+        if self.percentile_min_days > self.percentile_days:
+            raise ValueError("regimes.percentile_min_days exceeds percentile_days")
+        return self
+
+
+class LifecycleConfig(_Strict):
+    max_age_sessions: Annotated[int, Field(ge=0)]
+    min_price_coverage: Share
+    deterioration_checks: Positive
+    drift_checks: Positive
+    promotion_min_sessions: Positive
+    promotion_level: Annotated[float, Field(ge=0.95, lt=1)]
+
+
+class MonitoringConfig(_Strict):
+    """Kept apart from the research settings: monitoring reads results and changes none."""
+
+    explainability: ExplainabilityConfig
+    decay: DecayConfig
+    drift: DriftConfig
+    regimes: RegimeConfig
+    lifecycle: LifecycleConfig
+
+    def fingerprint(self) -> str:
+        return _digest(self)
+
+
 def _digest(model: BaseModel) -> str:
     payload = json.dumps(model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode()).hexdigest()
@@ -262,6 +334,10 @@ def _read(path: str | Path) -> dict:
 
 def load_portfolio_config(path: str | Path) -> PortfolioConfig:
     return PortfolioConfig.model_validate(_read(path))
+
+
+def load_monitoring_config(path: str | Path) -> MonitoringConfig:
+    return MonitoringConfig.model_validate(_read(path))
 
 
 def load_config(path: str | Path) -> ResearchConfig:

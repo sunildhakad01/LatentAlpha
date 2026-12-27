@@ -36,6 +36,8 @@ latentalpha-discover = "latentalpha.discovery.experiment:main"
 latentalpha-backtest = "latentalpha.backtesting.experiment:main"
 latentalpha-holdout = "latentalpha.backtesting.holdout:main"
 latentalpha-audit = "latentalpha.validation.audit:main"
+latentalpha-explain = "latentalpha.explainability.experiment:main"
+latentalpha-monitor = "latentalpha.monitoring.experiment:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
@@ -68,3 +70,5 @@ select = ["E", "F", "I", "B", "UP", "NPY", "PD", "RUF", "S102", "S301", "S307"]
 "src/latentalpha/backtesting/report.py" = ["E501", "RUF001"]
 "src/latentalpha/backtesting/holdout_report.py" = ["E501", "RUF001"]
 "src/latentalpha/validation/audit_report.py" = ["E501", "RUF001"]
+"src/latentalpha/explainability/report.py" = ["E501", "RUF001"]
+"src/latentalpha/monitoring/report.py" = ["E501", "RUF001"]
