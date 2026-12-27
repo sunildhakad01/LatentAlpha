@@ -38,3 +38,6 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R32 | A monitoring warning is taken as proof that a model failed | H | M | Limits stated in the report and on the page; false-alarm rates simulated and published | Measured in Stage 08: 48% of four-year histories raise a warning at a steady IC of 0.04 |
 | R33 | Contributions are read as causes of returns | M | H | Stated in the report and on the page; permutation loss shown beside the contribution | Controlled |
 | R34 | The historical replay is mistaken for live monitoring | M | M | Labelled everywhere; data end date shown | Controlled |
+| R35 | Visitors pick the best portfolio in the studio and believe it | H | H | Labelled exploratory; development years only; 64 portfolios counted as tried; frozen holdout result on the same page | Controlled |
+| R36 | Rankings of real stocks are read as advice | M | H | Kept off the public site; local view labelled as historical, with the later return beside each score | Controlled |
+| R37 | The terminal shows files from different research versions | L | H | Checksums and version checks before use; test compares the manifest with the repository | Controlled |

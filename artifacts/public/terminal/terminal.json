@@ -1,0 +1,44 @@
+{
+ "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
+ "dataset_version": "3+d9317c8fb2d6",
+ "registry_version": "1.0.0",
+ "config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
+ "portfolio_config_sha256": "4c640f62a93afcaa5dab27b89434605c763ae6ff05ab33c7808bddbc9219a140",
+ "terminal_config_sha256": "bc7f54779b8eaa775723ab2e01d116b35e0619e95aebc6ff08240e5ce953586d",
+ "schema_version": "1.0.0",
+ "git_commit": "cb1c7a026cb1ff718cbd2ad2f5bc052014787302",
+ "uncommitted_changes": false,
+ "purpose": "exploration on the development window; not part of any conclusion",
+ "settings": {
+  "top_k": [
+   10,
+   20,
+   30,
+   50
+  ],
+  "frequencies": [
+   "weekly",
+   "monthly"
+  ],
+  "allocations": [
+   "equal",
+   "inverse_volatility",
+   "minimum_variance"
+  ],
+  "rolling_beta_days": 126
+ },
+ "window": [
+  "2011-01-10",
+  "2014-12-31"
+ ],
+ "portfolios_simulated": 80,
+ "of_which_published_before": 16,
+ "fallback_weights_used": 0,
+ "largest_cost_shortcut_error_a_year": 0.00016072380624110316,
+ "largest_daily_gap_to_published": 7.858564510576649e-05,
+ "run": {
+  "run_seconds": 70.6,
+  "peak_rss_mb": 1869,
+  "last_session_loaded": "2014-12-31"
+ }
+}

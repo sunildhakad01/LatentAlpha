@@ -72,9 +72,14 @@ def test_costs_added_afterwards_match_the_engine():
     assert build.annual(free.net_returns) - build.annual(ours) > 0.05
 
 
-def test_studio_covers_every_setting():
+def test_studio_covers_every_setting(monkeypatch):
+    # Random scores replace the whole book weekly and noise prices jump overnight, so the
+    # shortcut is worse here than on real data. The strict limit must notice.
     scores = {s: RNG.normal(size=MARKET.close.shape) for s in SIGNALS}
     few = SETTINGS.model_copy(update={"top_k": (10, 20), "allocations": ("equal",)})
+    with pytest.raises(ValueError, match="adding costs afterwards"):
+        build.studio(MARKET, scores, FIRST, RESEARCH, CONFIG, few)
+    monkeypatch.setattr(build, "FREE_GAP", 1e-3)
     found = build.studio(MARKET, scores, FIRST, RESEARCH, CONFIG, few)
     assert len(found["books"]) == len(SIGNALS) * 2 * 2 + 1
     assert {len(b["gross"]) for b in found["books"]} == {len(found["dates"])}

@@ -1,0 +1,251 @@
+{
+ "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
+ "dataset_version": "3+d9317c8fb2d6",
+ "registry_version": "1.0.0",
+ "config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
+ "portfolio_config_sha256": "4c640f62a93afcaa5dab27b89434605c763ae6ff05ab33c7808bddbc9219a140",
+ "terminal_config_sha256": "bc7f54779b8eaa775723ab2e01d116b35e0619e95aebc6ff08240e5ce953586d",
+ "schema_version": "1.0.0",
+ "files": {
+  "data_quality/demo.json": {
+   "bytes": 3364,
+   "sha256": "1129b3ae01815684d1465889f21142fa505863ddd81ca51ebced964f84f01319",
+   "git_commit": null
+  },
+  "data_quality/research.json": {
+   "bytes": 3370,
+   "sha256": "12a06329ef319c7793dd5cb2b887ebae362d9319f6604c3fef0970298b111e4a",
+   "git_commit": null
+  },
+  "feasibility/compute_budget_research.json": {
+   "bytes": 260,
+   "sha256": "ba89fcc64060c29111090bca77508db100d39d35715ab79eec547246a608ef08",
+   "git_commit": null
+  },
+  "feasibility/kaggle_us_stocks_audit.json": {
+   "bytes": 2639,
+   "sha256": "03c8ed185757fff98bacc73641e38908414c34e909b228dc3eaa1e7292a4d76c",
+   "git_commit": null
+  },
+  "final_evaluation_manifest.json": {
+   "bytes": 11790,
+   "sha256": "e9563117f3dd5c88099510fd0771edbe8636089301a8a3dceaf22393eb249e92",
+   "git_commit": null
+  },
+  "public/audit/negative_controls.json": {
+   "bytes": 5029,
+   "sha256": "2fc4bfad93d537ecd5a98f2bc33d0cee7b244c8b63ec3ae0c8f823889072c147",
+   "git_commit": "be5f481768e34ce6e9df332bb4d805a27dac1c00"
+  },
+  "public/discovery/candidate_statistics.parquet": {
+   "bytes": 99140,
+   "sha256": "d1014ebff0c96151b3165daba78fda293b469c652407aa4b2c52654b9e819740",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/discovery/discovered_expressions.json": {
+   "bytes": 27589,
+   "sha256": "a6dc44c2f441d298b4e2a20acba42ee423337ca124955b343f4d3b81c3cd65d1",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/discovery/evolution_history.parquet": {
+   "bytes": 11451,
+   "sha256": "2188df06b76a8e21b99f5948088a1f14947262ca06b2a5be9cd40db6d8957b3c",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/discovery/symbolic_model_metrics.parquet": {
+   "bytes": 10173,
+   "sha256": "4a34d2e88d6085c5040c6db2d1b948cfec975efee613ec5e49430506cd2f9a81",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/explainability/contribution_by_value.parquet": {
+   "bytes": 8236,
+   "sha256": "9c9301a33a8bd8c728eb7ff2cd67a164c5563b75e1104579ca512a5c0994af8a",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/explainability/explainability.json": {
+   "bytes": 23261,
+   "sha256": "48d5e89ffd3000a0318b46d8117c7dcf213c055cc0118f8429cbea2d52ae8ab2",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/explainability/global_importance.parquet": {
+   "bytes": 7490,
+   "sha256": "abcf172ec9fdc75ba453b12425cd9ac72cd2e14b355bf4db1d98751115d2f943",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/explainability/local_explanations.json": {
+   "bytes": 56445,
+   "sha256": "077c9452ac131bbd1a5ec31d4c550780c4c48b3ef631645b691022a8b5dc67e2",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/factors/factor_correlations.parquet": {
+   "bytes": 19292,
+   "sha256": "2d80bc2b5b2301788705f8a82a9ad1d4da9d3138570544e8f0dbba0e1d4f6670",
+   "git_commit": null
+  },
+  "public/factors/factor_decay.parquet": {
+   "bytes": 6344,
+   "sha256": "b9dc66646bd6584db2b165573def3b84b62701ba15887b6145b411f5bc99c7f5",
+   "git_commit": null
+  },
+  "public/factors/factor_quantiles.parquet": {
+   "bytes": 58316,
+   "sha256": "2f4c592d870a441abcb3f896ebbf86e0c00ffa2d13cf195c4bc8c727a160f04e",
+   "git_commit": null
+  },
+  "public/factors/factor_registry.json": {
+   "bytes": 41105,
+   "sha256": "479145446c3d94ec2bc46e9c6669646280efcc507c34ed35fc67c2e1429d52a0",
+   "git_commit": null
+  },
+  "public/factors/factor_rolling_ic.parquet": {
+   "bytes": 52384,
+   "sha256": "ff1d3aaef39d9ae7414346caff6085fcfc5d55176f9879c6ab5aad3e5cd1e753",
+   "git_commit": null
+  },
+  "public/factors/factor_statistics.parquet": {
+   "bytes": 66034,
+   "sha256": "d055e86800b38cd2737516a70726b51423af7068cd7e49198f5045d906ca1e10",
+   "git_commit": null
+  },
+  "public/holdout/holdout_curves.parquet": {
+   "bytes": 133773,
+   "sha256": "3a55cc559ac49d7fad305a1439fb1134ea685a6a3f7adb6135186b696b9fd217",
+   "git_commit": "4ce2285fbed65f20ba2cc3dd86ba06417d2af598"
+  },
+  "public/holdout/holdout_daily_ic.parquet": {
+   "bytes": 33433,
+   "sha256": "eec4784e4db0849b4c33f46712152f1fba3db8250de6375bc918757b3cdfe04a",
+   "git_commit": "4ce2285fbed65f20ba2cc3dd86ba06417d2af598"
+  },
+  "public/holdout/holdout_results.json": {
+   "bytes": 193634,
+   "sha256": "b3ce8143faec383398cb0c62bc279d8a7bbc8496b46bd4addaa76bc6ea2bfadc",
+   "git_commit": "4ce2285fbed65f20ba2cc3dd86ba06417d2af598"
+  },
+  "public/models/experiment.json": {
+   "bytes": 85337,
+   "sha256": "eb4961f11c07e57f1256dada96a653af2788e23ad477ceb62622f194a786699d",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/models/model_comparisons.parquet": {
+   "bytes": 4310,
+   "sha256": "86d08a77fa546079b78f07ce1a6a17bbdef995bebc946e81dbce4dbeb16c0678",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/models/model_daily.parquet": {
+   "bytes": 333258,
+   "sha256": "d60ac4aa099ee7bd6af29bfc2efcb9d508510934ed07a69137066f6c94d13a4f",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/models/model_metrics.parquet": {
+   "bytes": 13204,
+   "sha256": "c9eef7a59cad6e96247ea960eb2a64907b44af88049172f78daa89f9917e0e36",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/models/split_manifest.json": {
+   "bytes": 3762,
+   "sha256": "2eaf79a951ea6b44439cc2496c916c15b4ec5af36009d8141d958e473079de6c",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/monitoring/correlation_changes.parquet": {
+   "bytes": 3430,
+   "sha256": "5f3f48134419519460a5ef371fc59c82251d9f381d14021d7bafe05513f1e6f8",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/decay_summary.parquet": {
+   "bytes": 15017,
+   "sha256": "d58c1deb4d3ac4c7cd9d7bb3a9e866cb0a5973c3785e9979fc0258c376d9a126",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/feature_distributions.parquet": {
+   "bytes": 187429,
+   "sha256": "0c40a8e411d5ba0b8ffc399731938304ff54c8c50cfca99dca9422095f244911",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/feature_drift.parquet": {
+   "bytes": 32441,
+   "sha256": "46301cae384004a5c22df140780e50d91f4de16e114d033dfb2336f8e2d5199a",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/market_regimes.parquet": {
+   "bytes": 10546,
+   "sha256": "e610a54cb0b356fb204412261b9928a8f6abd8b5b6baaffd4df6dfb891dcb2ba",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/model_metadata.json": {
+   "bytes": 11679,
+   "sha256": "63dfd6a357cc9ca8ec6f70a91e6c4248f82c8f1ffeccbbf033791252584ac947",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/monitoring.json": {
+   "bytes": 5146,
+   "sha256": "d373cbea9f5e9e34aaf742fbf23efa383f716a3b3905bb0a24f18c0e0580126f",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/monitoring_manifest.json": {
+   "bytes": 2764,
+   "sha256": "f7418a1711d24fbdb8f6561c58a2f6faeef5e1cf9e341ad622d60f19475bd54d",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/monthly_checks.parquet": {
+   "bytes": 9529,
+   "sha256": "e9734c031ae4927c3e80a4853b58c33bae0fb12cf079ce2eea212dff2c322da5",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/regime_performance.parquet": {
+   "bytes": 7304,
+   "sha256": "0d788b2c6df87e9f0f28b9dc8f3695a980b8236ad05394863c49793770296ead",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/rolling_ic.parquet": {
+   "bytes": 319209,
+   "sha256": "c2c7eed585c0e529d1cbb2904b33d2ab28363cd9548a982ea2519a9a1d6f5713",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/monitoring/signal_behaviour.parquet": {
+   "bytes": 100950,
+   "sha256": "26d71704d1bfeed7140a29f6f9c92618a7f6b006d51ba85969ef16906225fd0b",
+   "git_commit": "31465336c3288d503757e49e75977ec1895b63cc"
+  },
+  "public/portfolio/cost_sensitivity.parquet": {
+   "bytes": 27081,
+   "sha256": "afa5eb73bbb8be4ffc00765caa26ae280f4afdbbb42a2ead02641e68a81973d8",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/portfolio/equity_curves.parquet": {
+   "bytes": 278886,
+   "sha256": "cb3fb532cb5589dfc23543d9c92e3608a408fb8667d10ade38c9c89959e9326c",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/portfolio/factor_attribution.json": {
+   "bytes": 39270,
+   "sha256": "4ab31237324b59899ae24252ea6b410017e7b990d280a24d318b16723861f2ff",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/portfolio/risk_metrics.json": {
+   "bytes": 34971,
+   "sha256": "a126d42e472acbb8e8797352c4c8c280ddee65127b6adb61f455077af77d7bae",
+   "git_commit": "7666c34528c919c0204c768d54aa485ff619f7d1"
+  },
+  "public/terminal/concentration.parquet": {
+   "bytes": 23932,
+   "sha256": "0a7005a375790b96966c473ad19af469cd0528c6b82ec9c2e740ab720496abdf",
+   "git_commit": "cb1c7a026cb1ff718cbd2ad2f5bc052014787302"
+  },
+  "public/terminal/rolling_beta.parquet": {
+   "bytes": 5686,
+   "sha256": "c88b81682af1ab60049548eda84181aa405d41d04297661082ac0ba88b9ce4d8",
+   "git_commit": "cb1c7a026cb1ff718cbd2ad2f5bc052014787302"
+  },
+  "public/terminal/studio_returns.parquet": {
+   "bytes": 445510,
+   "sha256": "5c2eee410e0b0a088e1b3b9ede0a9c0211299f78545a5961f8c3ab0375f60e08",
+   "git_commit": "cb1c7a026cb1ff718cbd2ad2f5bc052014787302"
+  },
+  "public/terminal/terminal.json": {
+   "bytes": 1343,
+   "sha256": "a9e4fd9a3781a9ed2588643b734918f2407b46d2503a09c3f8f3c4af6c1c1150",
+   "git_commit": "cb1c7a026cb1ff718cbd2ad2f5bc052014787302"
+  }
+ }
+}

@@ -12,8 +12,9 @@ Each stage ends with a review. No stage starts until the previous exit criteria 
 | **06 Portfolio** (done) | Backtest engine, six portfolio rules, costs, benchmarks, risk attribution, overfitting probability | Met: design frozen first; every equity curve reproduced by a separate calculation; H4 (not supported) and H5 (supported through costs only) reported |
 | **07 Audit and holdout** (done) | Adversarial audit, negative controls, corrections, protocol freeze, one holdout run | Met: six defects fixed; freeze committed before opening; result published although negative |
 | **08 Explanations and monitoring** (done) | SHAP and linear contributions, decay, drift, market regimes, warnings and promotion rules, dashboard page | Met: published scores reproduced exactly before explaining; no holdout prices reloaded; false-alarm rates measured; page loads files only |
+| **09 Research terminal** (done) | Nine pages in Streamlit, precomputed exploratory portfolios, checks of every file | Met: every control tested; loss of any single file handled; 16 studio portfolios equal the published ones; memory below 250 MB |
 
 ## What is left
 
-1. The public dashboard is ready to deploy. Deployment needs the owner's account.
+1. The public terminal is ready to deploy. Deployment needs the owner's account.
 2. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).

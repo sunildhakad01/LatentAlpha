@@ -188,3 +188,21 @@ Simulations show that the deterioration warning fires in about half of four-year
 
 ### ADR-062: The regime test is checked with a shifted calendar
 Market regimes come in long spells, so few independent comparisons exist. Moving the calendar against the ICs keeps the spells and removes any real link. The test then shows how often it finds something in nothing.
+
+### ADR-063: The Backtesting Studio looks up simulations that were run beforehand
+A public server cannot hold the panel, and rule 6 forbids publishing it. `latentalpha-terminal` therefore simulates 80 portfolios once, on 2011 to 2014, and publishes their daily returns before costs. The period and the cost are then applied by arithmetic. With 10 names only equal weights are offered, because the 10% limit fixes every weight. The studio is exploratory: the 64 new portfolios are counted as configurations tried and support no conclusion.
+
+### ADR-064: Rankings, prices and single-stock contributions stay on the local computer
+The price source does not clearly allow redistribution. The files go to the ignored `data/terminal/`. A terminal on the same computer shows them; the public one explains why it cannot and shows the anonymous examples of ADR-059. Screenshots in the repository are taken without these files.
+
+### ADR-065: Costs are added by formula, with the traded share interpolated
+Net return is `(1 + gross) × (1 − cost × share traded) − 1`. Using only the share from a run without costs was off by up to 0.19% a year at 50 bps, because costs shrink later trades. Interpolating between runs at 0 and 50 bps reduces the largest error to 0.016%. The build stops above 0.05% and publishes the measured error.
+
+### ADR-066: The terminal refuses files that differ from their manifest
+`terminal_manifest.json` lists size, checksum and commit of every artifact. Each file is checked on first use, and its version is printed under the figure. A missing, damaged or changed file disables only the sections that need it. The cost is that `latentalpha-terminal --manifest-only` must run after any artifact changes; a test enforces this.
+
+### ADR-067: Studio ratios do not deduct the risk-free rate, and compare with all eligible stocks
+The French risk-free series and SPY's daily returns may not be republished. The studio shows return divided by risk under that name, not as a Sharpe ratio. SPY appears through published summary figures and a month-end rolling beta.
+
+### ADR-068: Pages are files in `dashboard/views/`, opened by `st.navigation`
+Only the chosen page runs. The folder is not called `pages/`, because Streamlit would then also run its files directly, without the survivorship notice. Series use the brand's teal and blue, followed by orange and pink. Slightly darker versions of the teal and blue pass every colour-blindness and contrast check; the exact brand colours were kept, so every chart with several series also has a legend.

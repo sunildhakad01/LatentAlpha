@@ -26,6 +26,7 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | `portfolio`, `backtesting` | Constrained weights; cost-aware simulation, metrics, attribution | Yes |
 | `explainability` | SHAP and linear contributions, stability, permutation importance | Yes |
 | `monitoring` | Decay, drift, market regimes, warnings and promotion rules | Yes |
+| `terminal` | Exploratory portfolios and small files for the research terminal | Yes |
 
 ## Factor study
 
@@ -183,4 +184,34 @@ Two commands, run in this order. Settings are in `configs/monitoring.yaml`.
 | `model_metadata.json`, `monitoring_manifest.json` | Model versions; size and checksum of every file |
 | `monitoring.json`, `monitoring_report.md` | Record and report |
 
-`dashboard/pages/1_Monitoring.py` shows these files and computes nothing.
+## Research terminal
+
+`latentalpha-terminal` takes about 70 seconds and 1.9 GB. It loads no price from 2015 or later. Settings are in `configs/terminal.yaml`.
+
+| File | Content | Location |
+|---|---|---|
+| `studio_returns.parquet` | Daily returns before costs and shares traded of 80 portfolios and the universe | `artifacts/public/terminal/` |
+| `concentration.parquet`, `rolling_beta.parquet` | Concentration after each trade; beta to SPY at month-ends | same |
+| `terminal.json`, `terminal_manifest.json` | Record of the run; checksum of every artifact | same |
+| `decisions`, `contributions`, `prices` (Parquet) | Rankings, explanations and prices of single stocks | `data/terminal/`, local only |
+
+The app in `dashboard/` reads these and the other published files. It never imports `latentalpha`.
+
+| Module | Role |
+|---|---|
+| `app.py` | Navigation, brand and survivorship notice |
+| `views/` | One file per page; only the open page runs |
+| `terminal/data.py` | DuckDB queries with named columns and filters, checksums, caching, errors for the reader |
+| `terminal/compute.py` | Costs, drawdowns and risk measures on at most 1,000 daily returns |
+| `terminal/charts.py`, `terminal/ui.py` | Plotly style; headings, guarded sections, source lines |
+
+Measured on 27 December 2026 in a clean environment with only `dashboard/requirements.txt`, on the 4-core development container:
+
+| | |
+|---|---|
+| Server ready | 0.5 s (1.4 s the first time) |
+| First page in a browser | 1.3 to 2.3 s |
+| Change of page | 0.1 to 0.5 s |
+| Memory at rest / after every page twice / with five visitors | 78 / 248 / 242 MB |
+
+`LATENTALPHA_ARTIFACTS` and `LATENTALPHA_STOCK_FILES` point the app at other folders.

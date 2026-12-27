@@ -4,7 +4,7 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 08, explanations and monitoring. The research is complete, and no reliable advantage was found.**
+**Status: Stage 09, research terminal. The research is complete, and no reliable advantage was found.**
 
 | Hypothesis | Conclusion |
 |---|---|
@@ -28,6 +28,12 @@ Read more: [results](docs/EXPERIMENT_RESULTS.md), [why it failed](docs/FAILURE_A
 > *Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.*
 
 > **Read this before using any result.** The source dataset holds only companies still trading in 2017. Failed and acquired companies are missing, so results describe survivors and are not achievable historical returns. See [data sources](docs/DATA_SOURCES.md).
+
+## Research terminal
+
+![Research Overview](docs/images/terminal-overview.png)
+
+Nine pages show the published results, each with the file and version behind it. The Backtesting Studio combines a score, a number of stocks, a timetable, weights and costs on 2011 to 2014. It is for exploration and supports no conclusion.
 
 ## Quick start
 
@@ -105,6 +111,18 @@ uv run latentalpha-explain
 
 ```bash
 uv run latentalpha-monitor
+```
+
+Prepare the terminal, about 70 seconds. This also creates the rankings and prices of single stocks, which stay on your computer because the price source does not clearly allow them to be republished:
+
+```bash
+uv run latentalpha-terminal
+```
+
+After any other change to `artifacts/`, refresh the checksums that the terminal compares:
+
+```bash
+uv run latentalpha-terminal --manifest-only
 ```
 
 If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. An optional extra is `latentalpha-data fundamentals <CIK>`, which needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
