@@ -1,0 +1,382 @@
+{
+ "status": "frozen before any price from 2015 onwards was used by a model or portfolio",
+ "created_at": "2026-12-27T17:50:35+00:00",
+ "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
+ "git_commit": "e19fd06d8ac5bf709e33b21efe4b68973b48d5b4",
+ "code": {
+  "src": "6f8626f32296be086122a3186fb7bba279715f8b",
+  "configs": "38463013d232c268c985341b7325784fc4d6e066",
+  "uv.lock": "62e3f22110c528fc95bb11f6edae614a427bcecc",
+  "pyproject.toml": "46e237103d62286cff9b84b7310e09e35c889d1b"
+ },
+ "configuration_sha256": {
+  "research": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
+  "portfolio": "4c640f62a93afcaa5dab27b89434605c763ae6ff05ab33c7808bddbc9219a140"
+ },
+ "dataset": {
+  "version": "3+d9317c8fb2d6",
+  "source": {
+   "source": "kaggle_us_stocks",
+   "title": "Huge Stock Market Dataset (Boris Marjanovic, Kaggle)",
+   "page": "https://www.kaggle.com/borismarjanovic/price-volume-data-for-all-us-stocks-etfs/",
+   "license_declared": "CC0: Public Domain (declared by uploader; original source not named)",
+   "redistribution": "not permitted by project policy: origin rights unverified",
+   "adjustment": "prices back-adjusted for splits throughout, but for dividends only from about 2011-03, contrary to the publisher's description; volume adjusted inversely, so close * volume approximates traded value"
+  },
+  "local_files_sha256": {
+   "panel": "b60ab401ab7b897e40a57f1f1ce548bb5e3e016bd6b216be3e6e70979f55c839",
+   "universe.parquet": "9f444bc73af792ebfbefa07e883436f69689600ba38b8c98c07d951bf9f83a78",
+   "securities.parquet": "334da9aebb30087998738fb7101dc72b70f7458de3938e30859f60c1a17ec7e8",
+   "french/ff3_daily.parquet": "d917009dd92ecd09332c8b3ea31e19dec55fd586e76a5c7fde49468965eef392",
+   "french/ff5_daily.parquet": "b5c7764f9842b1f797a4b12c34c7e5c10e0a94e1ce612366af90edabfb49f25b",
+   "french/mom_daily.parquet": "9f5e64831894f8b8937093679fe2414a6d48fa951ec2911dc4c8b9f308e21bce"
+  }
+ },
+ "universe": {
+  "min_securities": 100,
+  "max_securities": 200,
+  "reform_every_days": 63,
+  "liquidity_lookback_days": 63,
+  "min_history_days": 252,
+  "max_missing_days": 3,
+  "min_median_volume": 100,
+  "eligible_security_types": [
+   "unclassified",
+   "share_class"
+  ],
+  "share_class_groups": {
+   "ALPHABET": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "DISCOVERY": [
+    "DISCA",
+    "DISCB",
+    "DISCK"
+   ],
+   "FOX": [
+    "FOX",
+    "FOXA"
+   ],
+   "LIBERTY_GLOBAL": [
+    "LBTYA",
+    "LBTYB",
+    "LBTYK"
+   ],
+   "NEWS_CORP": [
+    "NWS",
+    "NWSA"
+   ],
+   "UNDER_ARMOUR": [
+    "UA",
+    "UAA"
+   ],
+   "VIACOM": [
+    "VIA",
+    "VIAB"
+   ]
+  },
+  "sessions_counted_as_untraded": {
+   "brk-b": [
+    "1996-01-01",
+    "2010-01-20"
+   ],
+   "aig": [
+    "2008-09-15",
+    "2009-06-30"
+   ]
+  }
+ },
+ "factor_registry": {
+  "version": "1.0.0",
+  "factors": [
+   "mom_5",
+   "mom_10",
+   "mom_20",
+   "mom_60",
+   "mom_120",
+   "mom_120_20",
+   "mom_252_21",
+   "madev_10",
+   "madev_20",
+   "madev_50",
+   "madev_100",
+   "resmom_20",
+   "resmom_60",
+   "resmom_120",
+   "ramom_20",
+   "ramom_60",
+   "ramom_120",
+   "high_252",
+   "rev_1",
+   "rev_3",
+   "retz_20",
+   "retz_60",
+   "rsi_7",
+   "rsi_14",
+   "bbpos_20",
+   "bbpos_50",
+   "vwapdev_5",
+   "vwapdev_20",
+   "rvol_10",
+   "rvol_20",
+   "rvol_60",
+   "downvol_20",
+   "downvol_60",
+   "park_20",
+   "gk_20",
+   "atr_14",
+   "volofvol_60",
+   "volratio_10_60",
+   "relvol_1_20",
+   "relvol_5_60",
+   "volz_20",
+   "volz_60",
+   "voltrend_20",
+   "voltrend_60",
+   "pvcorr_20",
+   "pvcorr_60",
+   "obv_20",
+   "obv_60",
+   "amihud_20",
+   "amihud_60",
+   "skew_20",
+   "skew_60",
+   "kurt_60",
+   "acf1_20",
+   "acf1_60",
+   "beta_60",
+   "beta_120",
+   "idiovol_60",
+   "corrinstab_60",
+   "rs_composite"
+  ]
+ },
+ "selected_model": "momentum_12_1",
+ "choices": {
+  "strategy": "momentum_12_1|top_10",
+  "model_parameters": {
+   "ridge": {
+    "alpha": 1000000.0
+   },
+   "elastic_net": {
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+   },
+   "lgbm_regressor_tuned": {
+    "learning_rate": 0.011655639975295505,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 2,
+    "min_child_samples": 819,
+    "colsample_bytree": 0.6270393269834583,
+    "reg_alpha": 3.5300546032710383,
+    "reg_lambda": 1.2675226030687299
+   },
+   "lgbm_ranker_tuned": {
+    "learning_rate": 0.07833950068681812,
+    "n_estimators": 300,
+    "num_leaves": 58,
+    "max_depth": 5,
+    "min_child_samples": 201,
+    "colsample_bytree": 0.4139992522551804,
+    "reg_alpha": 2.430594340045447,
+    "reg_lambda": 28.19842094380361
+   }
+  },
+  "symbolic_expressions": {
+   "sym_01": "negate(minimum(minimum(pvcorr_60, corrinstab_60), mom_5))",
+   "sym_02": "protected_divide(rev_3, negate(rev_3))",
+   "sym_03": "negate(minimum(pvcorr_60, mom_5))",
+   "sym_04": "negate(minimum(corrinstab_60, mom_5))",
+   "sym_05": "subtract(rev_3, pvcorr_60)",
+   "sym_06": "negate(maximum(mom_5, maximum(corrinstab_60, multiply(bbpos_50, rev_3))))",
+   "sym_07": "negate(minimum(negate(rev_3), mom_5))",
+   "sym_08": "negate(minimum(minimum(pvcorr_60, add(retz_60, ramom_20)), negate(rev_3)))",
+   "sym_09": "negate(minimum(mom_5, pvcorr_20))",
+   "sym_10": "absolute(corrinstab_60)",
+   "sym_11": "protected_divide(rev_3, absolute(rev_3))",
+   "sym_12": "minimum(rev_1, rev_3)",
+   "sym_13": "minimum(protected_divide(corrinstab_60, madev_20), rev_3)",
+   "sym_14": "negate(minimum(minimum(pvcorr_60, mom_5), negate(corrinstab_60)))",
+   "sym_15": "negate(maximum(mom_5, maximum(bbpos_20, multiply(bbpos_50, vwapdev_5))))",
+   "sym_16": "absolute(minimum(pvcorr_60, mom_5))",
+   "sym_17": "multiply(-0.95, add(retz_20, minimum(add(vwapdev_20, bbpos_20), mom_5)))",
+   "sym_18": "negate(minimum(pvcorr_60, retz_20))",
+   "sym_19": "add(negate(vwapdev_5), absolute(rev_3))",
+   "sym_20": "protected_divide(protected_divide(vwapdev_5, mom_5), rev_3)"
+  },
+  "short_expression": {
+   "expression": "sym_01",
+   "manual_factor": "mom_252_21"
+  },
+  "factor_directions": {
+   "mom_5": -1,
+   "mom_10": -1,
+   "mom_20": 1,
+   "mom_60": 1,
+   "mom_120": 1,
+   "mom_120_20": 1,
+   "mom_252_21": 1,
+   "madev_10": -1,
+   "madev_20": -1,
+   "madev_50": 1,
+   "madev_100": 1,
+   "resmom_20": 1,
+   "resmom_60": 1,
+   "resmom_120": 1,
+   "ramom_20": 1,
+   "ramom_60": 1,
+   "ramom_120": 1,
+   "high_252": 1,
+   "rev_1": 1,
+   "rev_3": 1,
+   "retz_20": -1,
+   "retz_60": -1,
+   "rsi_7": -1,
+   "rsi_14": 1,
+   "bbpos_20": 1,
+   "bbpos_50": 1,
+   "vwapdev_5": -1,
+   "vwapdev_20": -1,
+   "rvol_10": -1,
+   "rvol_20": -1,
+   "rvol_60": -1,
+   "downvol_20": -1,
+   "downvol_60": -1,
+   "park_20": -1,
+   "gk_20": -1,
+   "atr_14": -1,
+   "volofvol_60": -1,
+   "volratio_10_60": -1,
+   "relvol_1_20": 1,
+   "relvol_5_60": -1,
+   "volz_20": 1,
+   "volz_60": -1,
+   "voltrend_20": -1,
+   "voltrend_60": -1,
+   "pvcorr_20": -1,
+   "pvcorr_60": -1,
+   "obv_20": 1,
+   "obv_60": 1,
+   "amihud_20": -1,
+   "amihud_60": -1,
+   "skew_20": 1,
+   "skew_60": 1,
+   "kurt_60": -1,
+   "acf1_20": -1,
+   "acf1_60": -1,
+   "beta_60": -1,
+   "beta_120": -1,
+   "idiovol_60": -1,
+   "corrinstab_60": -1,
+   "rs_composite": 1
+  },
+  "earlier_trials": 2173
+ },
+ "development_answers": {
+  "h1": {
+   "factor": false
+  },
+  "h2": {
+   "lightgbm": false
+  },
+  "h3": {
+   "added_value": false,
+   "short_expression_matches": false
+  },
+  "h4": {
+   "regimes": false,
+   "horizons": false
+  },
+  "h5": {
+   "costs": true,
+   "risk_exposure": false
+  }
+ },
+ "portfolio": {
+  "initial_capital": 1000000.0,
+  "sessions_per_year": 252,
+  "long_only_names": [
+   10,
+   20
+  ],
+  "risk_adjusted_names": 20,
+  "max_weight": 0.1,
+  "volatility_days": 63,
+  "covariance_days": 252,
+  "long_short_names": 20,
+  "long_exposure": 0.5,
+  "short_exposure": 0.5,
+  "beta_days": 252,
+  "max_turnover": null,
+  "costs": {
+   "one_way_bps": [
+    0.0,
+    5.0,
+    10.0,
+    20.0,
+    25.0,
+    50.0
+   ],
+   "primary_one_way_bps": 10.0
+  },
+  "borrow_rate": 0.005,
+  "financing_rate": 0.03,
+  "cash_rate": 0.0
+ },
+ "execution": {
+  "decision": "after the close of the last session of each week",
+  "trade": "at the adjusted open of the next session",
+  "label": "open to open, five sessions, entry one session after the decision",
+  "refits": "each January on all sessions whose label is complete, less a 21-session embargo; parameters unchanged"
+ },
+ "periods": {
+  "2015": {
+   "years": [
+    2015
+   ],
+   "loaded_before": "2016-01-04"
+  },
+  "2016_2017": {
+   "years": [
+    2016,
+    2017
+   ],
+   "loaded_before": "2017-11-11"
+  }
+ },
+ "evaluation_metrics": {
+  "strategy": "mean daily rank IC with a 95% block bootstrap interval; the same IC against 1000 random signals of equal persistence (p < 2.5%); annual return above the equal-weight universe with a 95% interval; six-factor alpha (t > 2)",
+  "verdict": "confirmed if all four hold in 2016-2017; contradicted if the mean IC or the active return is negative; otherwise not confirmed",
+  "hypotheses": "rules in docs/RESEARCH_PROTOCOL.md, section Holdout"
+ },
+ "random_seed": 20171110,
+ "artifacts_sha256": {
+  "audit/negative_controls.json": "2fc4bfad93d537ecd5a98f2bc33d0cee7b244c8b63ec3ae0c8f823889072c147",
+  "audit/negative_controls_report.md": "97f7eab64f5d9159221ced10109fe11730dd5d3f476eb272cd1c86218e910d62",
+  "discovery/candidate_statistics.parquet": "d1014ebff0c96151b3165daba78fda293b469c652407aa4b2c52654b9e819740",
+  "discovery/discovered_expressions.json": "a6dc44c2f441d298b4e2a20acba42ee423337ca124955b343f4d3b81c3cd65d1",
+  "discovery/evolution_history.parquet": "2188df06b76a8e21b99f5948088a1f14947262ca06b2a5be9cd40db6d8957b3c",
+  "discovery/symbolic_discovery_report.md": "7a44d045d471fb5749f816d7bc337dc27d66fa4d7169b4843eb6ee8efc32bebf",
+  "discovery/symbolic_model_metrics.parquet": "4a34d2e88d6085c5040c6db2d1b948cfec975efee613ec5e49430506cd2f9a81",
+  "factors/factor_correlations.parquet": "2d80bc2b5b2301788705f8a82a9ad1d4da9d3138570544e8f0dbba0e1d4f6670",
+  "factors/factor_decay.parquet": "b9dc66646bd6584db2b165573def3b84b62701ba15887b6145b411f5bc99c7f5",
+  "factors/factor_quantiles.parquet": "2f4c592d870a441abcb3f896ebbf86e0c00ffa2d13cf195c4bc8c727a160f04e",
+  "factors/factor_registry.json": "479145446c3d94ec2bc46e9c6669646280efcc507c34ed35fc67c2e1429d52a0",
+  "factors/factor_research_report.md": "6353762f807b96b4f91267bd0e025c0aa5a05aa6024226ced92b5dd58ed0130b",
+  "factors/factor_rolling_ic.parquet": "ff1d3aaef39d9ae7414346caff6085fcfc5d55176f9879c6ab5aad3e5cd1e753",
+  "factors/factor_statistics.parquet": "d055e86800b38cd2737516a70726b51423af7068cd7e49198f5045d906ca1e10",
+  "models/experiment.json": "eb4961f11c07e57f1256dada96a653af2788e23ad477ceb62622f194a786699d",
+  "models/model_comparison_report.md": "a82c6e2045a6777688ab9db33e8c951f4690522f7c1cf403062ce2e6db5eebd8",
+  "models/model_comparisons.parquet": "86d08a77fa546079b78f07ce1a6a17bbdef995bebc946e81dbce4dbeb16c0678",
+  "models/model_daily.parquet": "d60ac4aa099ee7bd6af29bfc2efcb9d508510934ed07a69137066f6c94d13a4f",
+  "models/model_metrics.parquet": "c9eef7a59cad6e96247ea960eb2a64907b44af88049172f78daa89f9917e0e36",
+  "models/split_manifest.json": "2eaf79a951ea6b44439cc2496c916c15b4ec5af36009d8141d958e473079de6c",
+  "portfolio/cost_sensitivity.parquet": "afa5eb73bbb8be4ffc00765caa26ae280f4afdbbb42a2ead02641e68a81973d8",
+  "portfolio/equity_curves.parquet": "cb3fb532cb5589dfc23543d9c92e3608a408fb8667d10ade38c9c89959e9326c",
+  "portfolio/factor_attribution.json": "4ab31237324b59899ae24252ea6b410017e7b990d280a24d318b16723861f2ff",
+  "portfolio/portfolio_report.md": "25025ee9601dc5b191fbd2d6bd545e39776d71aee3e00f68cdee8f29c558d2af",
+  "portfolio/risk_metrics.json": "a126d42e472acbb8e8797352c4c8c280ddee65127b6adb61f455077af77d7bae"
+ }
+}
