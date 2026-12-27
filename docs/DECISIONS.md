@@ -3,7 +3,7 @@
 Each entry gives the choice, the reason and what would change it.
 
 ### ADR-001: Selected stack
-Use the stack fixed in the project brief. No database server, message queue, GPU framework or paid API. All 17 libraries were installed together and exercised in one test process (`tests/integration/test_stack.py`).
+Use the stack fixed in the project brief. No database server, message queue, GPU framework or paid API. All 17 libraries install together, and the test suite uses each of them (mainly `tests/integration/test_stack.py`).
 
 ### ADR-002: Python 3.11, with capped scientific libraries
 Python 3.11 is required by the brief and works today. However, current NumPy, SciPy, scikit-learn and SHAP releases have **dropped it**, so those four are held at the last compatible series. They will receive no further updates here, and Python 3.11 itself reaches end of life in October 2027, after which Streamlit Cloud will not run it.
