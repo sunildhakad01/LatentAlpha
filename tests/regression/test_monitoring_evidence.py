@@ -48,7 +48,10 @@ def test_the_manifest_matches_the_files():
 def test_both_runs_used_committed_code_and_the_committed_configuration(record, explained):
     for run in (record, explained):
         assert run["uncommitted_changes"] is False
-        assert run["config_sha256"] == load_monitoring_config().fingerprint()
+        assert (
+            run["monitoring_config_sha256"]
+            == load_monitoring_config(ROOT / "configs/monitoring.yaml").fingerprint()
+        )
 
 
 def test_explanations_belong_to_the_published_models(explained):

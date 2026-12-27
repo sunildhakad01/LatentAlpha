@@ -1,0 +1,77 @@
+{
+ "monitoring_version": "1.0.0",
+ "explainability_version": "1.0.0",
+ "git_commit": "31465336c3288d503757e49e75977ec1895b63cc",
+ "uncommitted_changes": false,
+ "monitoring_config_sha256": "92eafda4553411d232f7077e44e708100ed2c9d024fac80be1a81e1b4a32c403",
+ "files": {
+  "explainability/contribution_by_value.parquet": {
+   "bytes": 8236,
+   "sha256": "9c9301a33a8bd8c728eb7ff2cd67a164c5563b75e1104579ca512a5c0994af8a"
+  },
+  "explainability/explainability.json": {
+   "bytes": 23261,
+   "sha256": "48d5e89ffd3000a0318b46d8117c7dcf213c055cc0118f8429cbea2d52ae8ab2"
+  },
+  "explainability/explainability_report.md": {
+   "bytes": 6340,
+   "sha256": "84910e67c461ac3379f446204b1466ec8c01afce20dea01b2a2014a5e5d22143"
+  },
+  "explainability/global_importance.parquet": {
+   "bytes": 7490,
+   "sha256": "abcf172ec9fdc75ba453b12425cd9ac72cd2e14b355bf4db1d98751115d2f943"
+  },
+  "explainability/local_explanations.json": {
+   "bytes": 56445,
+   "sha256": "077c9452ac131bbd1a5ec31d4c550780c4c48b3ef631645b691022a8b5dc67e2"
+  },
+  "monitoring/correlation_changes.parquet": {
+   "bytes": 3430,
+   "sha256": "5f3f48134419519460a5ef371fc59c82251d9f381d14021d7bafe05513f1e6f8"
+  },
+  "monitoring/decay_summary.parquet": {
+   "bytes": 15017,
+   "sha256": "d58c1deb4d3ac4c7cd9d7bb3a9e866cb0a5973c3785e9979fc0258c376d9a126"
+  },
+  "monitoring/feature_distributions.parquet": {
+   "bytes": 187429,
+   "sha256": "0c40a8e411d5ba0b8ffc399731938304ff54c8c50cfca99dca9422095f244911"
+  },
+  "monitoring/feature_drift.parquet": {
+   "bytes": 32441,
+   "sha256": "46301cae384004a5c22df140780e50d91f4de16e114d033dfb2336f8e2d5199a"
+  },
+  "monitoring/market_regimes.parquet": {
+   "bytes": 10546,
+   "sha256": "e610a54cb0b356fb204412261b9928a8f6abd8b5b6baaffd4df6dfb891dcb2ba"
+  },
+  "monitoring/model_metadata.json": {
+   "bytes": 11679,
+   "sha256": "63dfd6a357cc9ca8ec6f70a91e6c4248f82c8f1ffeccbbf033791252584ac947"
+  },
+  "monitoring/monitoring.json": {
+   "bytes": 5146,
+   "sha256": "d373cbea9f5e9e34aaf742fbf23efa383f716a3b3905bb0a24f18c0e0580126f"
+  },
+  "monitoring/monitoring_report.md": {
+   "bytes": 13212,
+   "sha256": "6da2be1376aec2114bd17d7690f2ffd58bec1bb7da66e145e73aab67585d7b91"
+  },
+  "monitoring/monthly_checks.parquet": {
+   "bytes": 9529,
+   "sha256": "e9734c031ae4927c3e80a4853b58c33bae0fb12cf079ce2eea212dff2c322da5"
+  },
+  "monitoring/regime_performance.parquet": {
+   "bytes": 7304,
+   "sha256": "0d788b2c6df87e9f0f28b9dc8f3695a980b8236ad05394863c49793770296ead"
+  },
+  "monitoring/rolling_ic.parquet": {
+   "bytes": 319209,
+   "sha256": "c2c7eed585c0e529d1cbb2904b33d2ab28363cd9548a982ea2519a9a1d6f5713"
+  },
+  "monitoring/signal_behaviour.parquet": {
+   "bytes": 100950,
+   "sha256": "26d71704d1bfeed7140a29f6f9c92618a7f6b006d51ba85969ef16906225fd0b"
+  }
+ }
+}

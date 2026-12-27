@@ -1,0 +1,561 @@
+[
+ {
+  "model": "momentum_12_1",
+  "kind": "single factor",
+  "status": "selected and frozen",
+  "holdout": "contradicted",
+  "definition": "C[t-21]/C[t-252] - 1",
+  "explanation": "The score is the stock's own 12-1 month return. Nothing is learned.",
+  "versions": [],
+  "intended_use": "Research on this data set only. Not for trading.",
+  "limits": "Only companies that survived to 2017. No reliable advantage was found."
+ },
+ {
+  "model": "ridge",
+  "kind": "ridge",
+  "status": "rejected: did not beat the selected model",
+  "holdout": "mean IC -0.0007",
+  "versions": [
+   {
+    "id": "ridge-2011",
+    "train_window": [
+     "2006-02-27",
+     "2010-11-22"
+    ],
+    "scored_window": [
+     "2011-01-03",
+     "2011-12-30"
+    ],
+    "parameters": {
+     "alpha": 1000000.0
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_20",
+     "rev_1",
+     "rsi_7",
+     "bbpos_20",
+     "bbpos_50",
+     "vwapdev_5",
+     "pvcorr_20",
+     "pvcorr_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "ridge-2012",
+    "train_window": [
+     "2006-02-27",
+     "2011-11-21"
+    ],
+    "scored_window": [
+     "2012-01-03",
+     "2012-12-31"
+    ],
+    "parameters": {
+     "alpha": 1000000.0
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "ramom_20",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "obv_20"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "ridge-2013",
+    "train_window": [
+     "2006-02-27",
+     "2012-11-20"
+    ],
+    "scored_window": [
+     "2013-01-02",
+     "2013-12-31"
+    ],
+    "parameters": {
+     "alpha": 1000000.0
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "skew_60"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "ridge-2014",
+    "train_window": [
+     "2006-02-27",
+     "2013-11-20"
+    ],
+    "scored_window": [
+     "2014-01-02",
+     "2014-12-22"
+    ],
+    "parameters": {
+     "alpha": 1000000.0
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "relvol_1_20",
+     "voltrend_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "acf1_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": null
+   }
+  ],
+  "intended_use": "Research on this data set only. Not for trading.",
+  "limits": "Only companies that survived to 2017. No reliable advantage was found."
+ },
+ {
+  "model": "elastic_net",
+  "kind": "elastic_net",
+  "status": "rejected: did not beat the selected model",
+  "holdout": "mean IC -0.0100",
+  "versions": [
+   {
+    "id": "elastic_net-2011",
+    "train_window": [
+     "2006-02-27",
+     "2010-11-22"
+    ],
+    "scored_window": [
+     "2011-01-03",
+     "2011-12-30"
+    ],
+    "parameters": {
+     "alpha": 0.003,
+     "l1_ratio": 0.8
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_20",
+     "rev_1",
+     "rsi_7",
+     "bbpos_20",
+     "bbpos_50",
+     "vwapdev_5",
+     "pvcorr_20",
+     "pvcorr_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "elastic_net-2012",
+    "train_window": [
+     "2006-02-27",
+     "2011-11-21"
+    ],
+    "scored_window": [
+     "2012-01-03",
+     "2012-12-31"
+    ],
+    "parameters": {
+     "alpha": 0.003,
+     "l1_ratio": 0.8
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "ramom_20",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "obv_20"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "elastic_net-2013",
+    "train_window": [
+     "2006-02-27",
+     "2012-11-20"
+    ],
+    "scored_window": [
+     "2013-01-02",
+     "2013-12-31"
+    ],
+    "parameters": {
+     "alpha": 0.003,
+     "l1_ratio": 0.8
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "skew_60"
+    ],
+    "model_file_sha256": null
+   },
+   {
+    "id": "elastic_net-2014",
+    "train_window": [
+     "2006-02-27",
+     "2013-11-20"
+    ],
+    "scored_window": [
+     "2014-01-02",
+     "2014-12-22"
+    ],
+    "parameters": {
+     "alpha": 0.003,
+     "l1_ratio": 0.8
+    },
+    "trees": null,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "relvol_1_20",
+     "voltrend_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "acf1_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": null
+   }
+  ],
+  "intended_use": "Research on this data set only. Not for trading.",
+  "limits": "Only companies that survived to 2017. No reliable advantage was found."
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "kind": "lgbm_regressor",
+  "status": "rejected: did not beat the selected model",
+  "holdout": "mean IC 0.0004",
+  "versions": [
+   {
+    "id": "lgbm_regressor_tuned-2011",
+    "train_window": [
+     "2006-02-27",
+     "2010-11-22"
+    ],
+    "scored_window": [
+     "2011-01-03",
+     "2011-12-30"
+    ],
+    "parameters": {
+     "learning_rate": 0.011655639975295505,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 2,
+     "min_child_samples": 819,
+     "colsample_bytree": 0.6270393269834583,
+     "reg_alpha": 3.5300546032710383,
+     "reg_lambda": 1.2675226030687299
+    },
+    "trees": 237,
+    "inputs": [
+     "mom_5",
+     "mom_20",
+     "rev_1",
+     "rsi_7",
+     "bbpos_20",
+     "bbpos_50",
+     "vwapdev_5",
+     "pvcorr_20",
+     "pvcorr_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": "41913c77391c2a362fb087701b4f260a0721f85e12732486d9af666708e9ff2b"
+   },
+   {
+    "id": "lgbm_regressor_tuned-2012",
+    "train_window": [
+     "2006-02-27",
+     "2011-11-21"
+    ],
+    "scored_window": [
+     "2012-01-03",
+     "2012-12-31"
+    ],
+    "parameters": {
+     "learning_rate": 0.011655639975295505,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 2,
+     "min_child_samples": 819,
+     "colsample_bytree": 0.6270393269834583,
+     "reg_alpha": 3.5300546032710383,
+     "reg_lambda": 1.2675226030687299
+    },
+    "trees": 42,
+    "inputs": [
+     "mom_5",
+     "ramom_20",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "obv_20"
+    ],
+    "model_file_sha256": "0eb22b194b11c499b888a44b2813164863ddaeccbcd34353d3d5a738197c096b"
+   },
+   {
+    "id": "lgbm_regressor_tuned-2013",
+    "train_window": [
+     "2006-02-27",
+     "2012-11-20"
+    ],
+    "scored_window": [
+     "2013-01-02",
+     "2013-12-31"
+    ],
+    "parameters": {
+     "learning_rate": 0.011655639975295505,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 2,
+     "min_child_samples": 819,
+     "colsample_bytree": 0.6270393269834583,
+     "reg_alpha": 3.5300546032710383,
+     "reg_lambda": 1.2675226030687299
+    },
+    "trees": 296,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "skew_60"
+    ],
+    "model_file_sha256": "10748e965ca617ef4c9f38c6bf75118a3cff4b6c806bd661f5dda090957bf863"
+   },
+   {
+    "id": "lgbm_regressor_tuned-2014",
+    "train_window": [
+     "2006-02-27",
+     "2013-11-20"
+    ],
+    "scored_window": [
+     "2014-01-02",
+     "2014-12-22"
+    ],
+    "parameters": {
+     "learning_rate": 0.011655639975295505,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 2,
+     "min_child_samples": 819,
+     "colsample_bytree": 0.6270393269834583,
+     "reg_alpha": 3.5300546032710383,
+     "reg_lambda": 1.2675226030687299
+    },
+    "trees": 299,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "relvol_1_20",
+     "voltrend_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "acf1_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": "18af01b49ef35f85b1a3f072160af15f2bc7600a420a69b135fe009244590be3"
+   }
+  ],
+  "intended_use": "Research on this data set only. Not for trading.",
+  "limits": "Only companies that survived to 2017. No reliable advantage was found."
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "kind": "lgbm_ranker",
+  "status": "rejected: did not beat the selected model",
+  "holdout": "mean IC -0.0027",
+  "versions": [
+   {
+    "id": "lgbm_ranker_tuned-2011",
+    "train_window": [
+     "2006-02-27",
+     "2010-11-22"
+    ],
+    "scored_window": [
+     "2011-01-03",
+     "2011-12-30"
+    ],
+    "parameters": {
+     "learning_rate": 0.07833950068681812,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 5,
+     "min_child_samples": 201,
+     "colsample_bytree": 0.4139992522551804,
+     "reg_alpha": 2.430594340045447,
+     "reg_lambda": 28.19842094380361
+    },
+    "trees": 57,
+    "inputs": [
+     "mom_5",
+     "mom_20",
+     "rev_1",
+     "rsi_7",
+     "bbpos_20",
+     "bbpos_50",
+     "vwapdev_5",
+     "pvcorr_20",
+     "pvcorr_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": "c6fd9201fa50bceb272fed5a4d8115cf5588ed915e37abc7d93f896357b51774"
+   },
+   {
+    "id": "lgbm_ranker_tuned-2012",
+    "train_window": [
+     "2006-02-27",
+     "2011-11-21"
+    ],
+    "scored_window": [
+     "2012-01-03",
+     "2012-12-31"
+    ],
+    "parameters": {
+     "learning_rate": 0.07833950068681812,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 5,
+     "min_child_samples": 201,
+     "colsample_bytree": 0.4139992522551804,
+     "reg_alpha": 2.430594340045447,
+     "reg_lambda": 28.19842094380361
+    },
+    "trees": 20,
+    "inputs": [
+     "mom_5",
+     "ramom_20",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "obv_20"
+    ],
+    "model_file_sha256": "988bd9b83326b67e2b0b842f8bc4335ffed8a8a82500f23621f7f6a55f336623"
+   },
+   {
+    "id": "lgbm_ranker_tuned-2013",
+    "train_window": [
+     "2006-02-27",
+     "2012-11-20"
+    ],
+    "scored_window": [
+     "2013-01-02",
+     "2013-12-31"
+    ],
+    "parameters": {
+     "learning_rate": 0.07833950068681812,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 5,
+     "min_child_samples": 201,
+     "colsample_bytree": 0.4139992522551804,
+     "reg_alpha": 2.430594340045447,
+     "reg_lambda": 28.19842094380361
+    },
+    "trees": 95,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "skew_60"
+    ],
+    "model_file_sha256": "bf9f1ac2fcae9405c09a87e41f5e9e7dba01bfb75b523b24230885f60ab998fc"
+   },
+   {
+    "id": "lgbm_ranker_tuned-2014",
+    "train_window": [
+     "2006-02-27",
+     "2013-11-20"
+    ],
+    "scored_window": [
+     "2014-01-02",
+     "2014-12-22"
+    ],
+    "parameters": {
+     "learning_rate": 0.07833950068681812,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 5,
+     "min_child_samples": 201,
+     "colsample_bytree": 0.4139992522551804,
+     "reg_alpha": 2.430594340045447,
+     "reg_lambda": 28.19842094380361
+    },
+    "trees": 143,
+    "inputs": [
+     "mom_5",
+     "mom_252_21",
+     "rev_1",
+     "rsi_7",
+     "vwapdev_5",
+     "vwapdev_20",
+     "relvol_1_20",
+     "voltrend_20",
+     "pvcorr_20",
+     "pvcorr_60",
+     "acf1_60",
+     "corrinstab_60"
+    ],
+    "model_file_sha256": "6bd1011f562dd509571f7f79e7090ad8740feba5123c16dce3d45a3904e8cc4b"
+   }
+  ],
+  "intended_use": "Research on this data set only. Not for trading.",
+  "limits": "Only companies that survived to 2017. No reliable advantage was found."
+ }
+]

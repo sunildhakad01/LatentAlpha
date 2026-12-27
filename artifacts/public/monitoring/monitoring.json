@@ -1,0 +1,220 @@
+{
+ "version": "1.0.0",
+ "mode": "historical simulation on a frozen data set; nothing here is live monitoring",
+ "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
+ "dataset_version": "3+d9317c8fb2d6",
+ "registry_version": "1.0.0",
+ "research_config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
+ "monitoring_config_sha256": "92eafda4553411d232f7077e44e708100ed2c9d024fac80be1a81e1b4a32c403",
+ "git_commit": "31465336c3288d503757e49e75977ec1895b63cc",
+ "uncommitted_changes": false,
+ "settings": {
+  "decay": {
+   "windows": [
+    63,
+    126
+   ],
+   "autocorrelation_lags": [
+    1,
+    5,
+    20
+   ],
+   "correlation_days": 126,
+   "correlation_change": 0.2
+  },
+  "drift": {
+   "window_days": 63,
+   "min_sessions": 21,
+   "bins": 10,
+   "floor": 0.0001,
+   "psi_warning": 0.25,
+   "calibration_quantile": 0.95,
+   "missing_increase": 0.05,
+   "feature_share": 0.25
+  },
+  "regimes": {
+   "return_days": 60,
+   "volatility_days": 20,
+   "percentile_days": 756,
+   "percentile_min_days": 252,
+   "high_volatility": 0.8,
+   "bullish_above": 0.05,
+   "bearish_below": -0.05
+  },
+  "lifecycle": {
+   "max_age_sessions": 1,
+   "min_price_coverage": 0.95,
+   "deterioration_checks": 3,
+   "drift_checks": 2,
+   "promotion_min_sessions": 252,
+   "promotion_level": 0.975
+  }
+ },
+ "selected_model": "momentum_12_1",
+ "data_end": "2017-11-10",
+ "factor_data_end": "2015-12-31",
+ "model_data_end": "2014-12-22",
+ "gaps_to_published_results": {
+  "factor_mean_ic": 0.0,
+  "model_mean_ic": 0.0
+ },
+ "alarm_rates": [
+  {
+   "true_ic": 0.0,
+   "then": 0.0,
+   "alarm_within_four_years": 0.976
+  },
+  {
+   "true_ic": 0.01,
+   "then": 0.01,
+   "alarm_within_four_years": 0.924
+  },
+  {
+   "true_ic": 0.02,
+   "then": 0.02,
+   "alarm_within_four_years": 0.829
+  },
+  {
+   "true_ic": 0.04,
+   "then": 0.04,
+   "alarm_within_four_years": 0.48
+  },
+  {
+   "true_ic": 0.04,
+   "then": 0.0,
+   "alarm_within_four_years": 0.8945,
+   "alarm_within_a_year_of_the_fall": 0.583
+  }
+ ],
+ "promotion": [
+  {
+   "challenger": "ridge",
+   "selected_model": "momentum_12_1",
+   "sessions": 464,
+   "ic_difference": 0.008800940803368951,
+   "ci_low": -0.01525597160581453,
+   "ci_high": 0.035431725192779207,
+   "conditions": {
+    "data_not_used_before": false,
+    "enough_sessions": true,
+    "better_than_selected_model": false,
+    "own_ic_above_zero": false,
+    "tests_passed": true,
+    "owner_approved": false
+   },
+   "may_be_promoted": false
+  },
+  {
+   "challenger": "elastic_net",
+   "selected_model": "momentum_12_1",
+   "sessions": 464,
+   "ic_difference": -0.0005433368612008555,
+   "ci_low": -0.01618684270473718,
+   "ci_high": 0.018706106476565766,
+   "conditions": {
+    "data_not_used_before": false,
+    "enough_sessions": true,
+    "better_than_selected_model": false,
+    "own_ic_above_zero": false,
+    "tests_passed": true,
+    "owner_approved": false
+   },
+   "may_be_promoted": false
+  },
+  {
+   "challenger": "lgbm_regressor_tuned",
+   "selected_model": "momentum_12_1",
+   "sessions": 464,
+   "ic_difference": 0.00992059420379268,
+   "ci_low": -0.018675800701526135,
+   "ci_high": 0.043330226816531904,
+   "conditions": {
+    "data_not_used_before": false,
+    "enough_sessions": true,
+    "better_than_selected_model": false,
+    "own_ic_above_zero": false,
+    "tests_passed": true,
+    "owner_approved": false
+   },
+   "may_be_promoted": false
+  },
+  {
+   "challenger": "lgbm_ranker_tuned",
+   "selected_model": "momentum_12_1",
+   "sessions": 464,
+   "ic_difference": 0.006811770098559871,
+   "ci_low": -0.04696228579477347,
+   "ci_high": 0.07797989226678667,
+   "conditions": {
+    "data_not_used_before": false,
+    "enough_sessions": true,
+    "better_than_selected_model": false,
+    "own_ic_above_zero": false,
+    "tests_passed": true,
+    "owner_approved": false
+   },
+   "may_be_promoted": false
+  }
+ ],
+ "drift_and_next_month_ic": [
+  {
+   "model": "momentum_12_1",
+   "months": 48,
+   "rank_correlation": null
+  },
+  {
+   "model": "ridge",
+   "months": 48,
+   "rank_correlation": -0.018805321649031422
+  },
+  {
+   "model": "elastic_net",
+   "months": 48,
+   "rank_correlation": 0.008410420234993953
+  },
+  {
+   "model": "lgbm_regressor_tuned",
+   "months": 48,
+   "rank_correlation": -0.027121242780261397
+  },
+  {
+   "model": "lgbm_ranker_tuned",
+   "months": 48,
+   "rank_correlation": -0.24437468233364448
+  }
+ ],
+ "regime_test_check": {
+  "shifts": 100,
+  "significant_after_correction": 5,
+  "placebo_median": 0.0,
+  "placebo_95th_percentile": 7.049999999999997,
+  "share_of_placebos_with_as_many": 0.09,
+  "placebo_share_p_below_5_percent": 0.1075
+ },
+ "regime_sessions": {
+  "high_volatility": {
+   "sessions": 616,
+   "episodes": 26
+  },
+  "bullish": {
+   "sessions": 802,
+   "episodes": 74
+  },
+  "bearish": {
+   "sessions": 91,
+   "episodes": 16
+  },
+  "sideways": {
+   "sessions": 950,
+   "episodes": 94
+  },
+  "unknown": {
+   "sessions": 273,
+   "episodes": 3
+  }
+ },
+ "run": {
+  "run_seconds": 92.8,
+  "peak_rss_mb": 1526
+ }
+}

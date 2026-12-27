@@ -1,0 +1,2882 @@
+[
+ {
+  "model": "ridge",
+  "year": 2011,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.00980804767459631,
+  "base": -4.5431991502198343e-11,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.0025535309687256813
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.002527293050661683
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0016630766913294792
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 1,
+    "contribution": 0.0010934313759207726
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 2,
+    "contribution": 0.0009920286247506738
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.0007207515300251544
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 1,
+    "contribution": 0.0002738200419116765
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": -0.0002712429850362241
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 5,
+    "contribution": 0.00020112309721298516
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 1,
+    "contribution": 5.4235053539741784e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2011,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.0001968399592442438,
+  "base": -4.5431991502198343e-11,
+  "contributions": [
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.000798715918790549
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 8,
+    "contribution": 0.000690826796926558
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": 0.0006800901610404253
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 8,
+    "contribution": -0.00046704188571311533
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 4,
+    "contribution": 0.00039551695226691663
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 8,
+    "contribution": -0.00033237971365451813
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": 0.00021589372772723436
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": -0.00013770278019364923
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 9,
+    "contribution": -3.951605685870163e-05
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 6,
+    "contribution": -1.0131261660717428e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2011,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.011251132003962994,
+  "base": -4.5431991502198343e-11,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.0025535195600241423
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.0025019056629389524
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.001645984360948205
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 10,
+    "contribution": -0.001251374022103846
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 10,
+    "contribution": -0.0010494720190763474
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 10,
+    "contribution": -0.000982594327069819
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 9,
+    "contribution": -0.000578857259824872
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 8,
+    "contribution": -0.00043816823745146394
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 10,
+    "contribution": -0.0002506206219550222
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 5,
+    "contribution": 1.3637882148032077e-06
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2012,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.010772491805255413,
+  "base": -9.627765945596778e-11,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.002518091583624482
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.002436833456158638
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0018184157088398933
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0014192693633958697
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.0008655866258777678
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.000806604977697134
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.0005892657209187746
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 1,
+    "contribution": 0.00027011975180357695
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 1,
+    "contribution": 4.830450416193344e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2012,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.0001550686138216406,
+  "base": -9.627765945596778e-11,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.002111908048391342
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 8,
+    "contribution": 0.000886382651515305
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 3,
+    "contribution": 0.0007631103508174419
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 2,
+    "contribution": 0.0006207904079928994
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.0005294700968079269
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 1,
+    "contribution": 0.0002645215718075633
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 5,
+    "contribution": 0.00014199124416336417
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": 8.507694292347878e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 2,
+    "contribution": 3.4573731682030484e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2012,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.01022739615291357,
+  "base": -9.627765945596778e-11,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.002569786738604307
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.0024868042673915625
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0018183408537879586
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 10,
+    "contribution": -0.0014193312963470817
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 10,
+    "contribution": -0.0006883579189889133
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 10,
+    "contribution": -0.0006270896992646158
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 8,
+    "contribution": -0.0005174880498088896
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 7,
+    "contribution": -6.856991240056232e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 9,
+    "contribution": -3.1628194847144186e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2013,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.011627535335719585,
+  "base": 4.2004164035880365e-11,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.002547839656472206
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.0024622976779937744
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.0023132693022489548
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0017215539701282978
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0009719635709188879
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 0.0008095843950286508
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.00036948014167137444
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.00033359017106704414
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 4,
+    "contribution": 9.795680671231821e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2013,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00019110598077531904,
+  "base": 4.2004164035880365e-11,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 3,
+    "contribution": -0.0014337495667859912
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 3,
+    "contribution": -0.0009900616714730859
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.0008730797562748194
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": 0.00071272614877671
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 3,
+    "contribution": 0.00045707347453571856
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 2,
+    "contribution": 0.0003513459232635796
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 3,
+    "contribution": 0.00026652298402041197
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 6,
+    "contribution": -0.0002191491366829723
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 3,
+    "contribution": 0.00017331811250187457
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2013,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.00964505784213543,
+  "base": 4.2004164035880365e-11,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.002488065743818879
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.002388325985521078
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.001757163554430008
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 10,
+    "contribution": -0.0010140410158783197
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.0008412931929342449
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 5,
+    "contribution": -0.0005149212665855885
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 10,
+    "contribution": -0.00039215717697516084
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 10,
+    "contribution": -0.00036527059273794293
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 4,
+    "contribution": 0.00011618017742875963
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2014,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.014156486839056015,
+  "base": 8.67221398859197e-12,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.0033397621009498835
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.0025924076326191425
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.0023225818295031786
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0018697625491768122
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0009898296557366848
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 10,
+    "contribution": 0.0007931782747618854
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 0.0007263148436322808
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 3,
+    "contribution": 0.0006387479370459914
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.0004399192985147238
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 4,
+    "contribution": 0.00029394173179753125
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 3,
+    "contribution": 0.00017293091514147818
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 5,
+    "contribution": -2.2889653337188065e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2014,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 3.62058708560653e-05,
+  "base": 8.67221398859197e-12,
+  "contributions": [
+   {
+    "feature": "corrinstab_60",
+    "value_band": 1,
+    "contribution": 0.0011936406372115016
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 7,
+    "contribution": -0.0009190298733301461
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.0007827701629139483
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 7,
+    "contribution": 0.0005410057492554188
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 8,
+    "contribution": 0.00042709443368948996
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 5,
+    "contribution": -0.0002939247351605445
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 7,
+    "contribution": -0.0002300990599906072
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 4,
+    "contribution": 0.00021645815286319703
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 7,
+    "contribution": 0.00017333599680569023
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": -0.0001165254507213831
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": -0.00010227279562968761
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 6,
+    "contribution": -7.070689753163606e-05
+   }
+  ]
+ },
+ {
+  "model": "ridge",
+  "year": 2014,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.010895523242652416,
+  "base": 8.67221398859197e-12,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 1,
+    "contribution": -0.002785596065223217
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.0022712857462465763
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 9,
+    "contribution": -0.0020986534655094147
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0016799162840470672
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 9,
+    "contribution": -0.0009226945112459362
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 9,
+    "contribution": -0.000818661181256175
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 9,
+    "contribution": 0.0004921760410070419
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 2,
+    "contribution": -0.00042188182123936713
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 6,
+    "contribution": -0.0001875792077044025
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": -0.00010971072333632037
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": -8.798982162261382e-05
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 6,
+    "contribution": -3.730625394382514e-06
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2011,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.017403868958353996,
+  "base": -1.1684300749159604e-10,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.0076127611100673676
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.00730823865160346
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 2,
+    "contribution": 0.0020116749219596386
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 5,
+    "contribution": 0.00033588867518119514
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0001353057159576565
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 1,
+    "contribution": -0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": -0.0
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 1,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2011,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00039993703830987215,
+  "base": -1.1684300749159604e-10,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 4,
+    "contribution": 0.002104015788063407
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 8,
+    "contribution": -0.0010076254839077592
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 7,
+    "contribution": -0.0008546221652068198
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.00012142836203565821
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 5,
+    "contribution": 3.674071922432631e-05
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 7,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": 0.0
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 6,
+    "contribution": -0.0
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 10,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2011,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.019156992435455322,
+  "base": -1.1684300749159604e-10,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.007536287885159254
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.007308206520974636
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 10,
+    "contribution": -0.002537585562095046
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 10,
+    "contribution": -0.00164099654648453
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.00013391512038651854
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 10,
+    "contribution": -0.0
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 5,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 8,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2012,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.013511107303202152,
+  "base": -1.5654587348645777e-10,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.007329551037400961
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.005058820825070143
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0010840700706467032
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 3.866553743137047e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 1,
+    "contribution": -0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 1,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2012,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00039507666951976717,
+  "base": -1.5654587348645777e-10,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.0019922114443033934
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 4,
+    "contribution": 0.0019457099260762334
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 8,
+    "contribution": 0.00046305780415423214
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 8,
+    "contribution": -2.14794617932057e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 8,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": -0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 8,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": -0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 10,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2012,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.013749724254012108,
+  "base": -1.5654587348645777e-10,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.0074800229631364346
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.005162559449672699
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0010840254835784435
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 8,
+    "contribution": -2.3116061129258014e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 10,
+    "contribution": -0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 10,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 10,
+    "contribution": -0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 7,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2013,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.01739570125937462,
+  "base": 3.626185116067937e-11,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.006551334168761969
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.006343737244606018
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.003999138250946999
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 0.0005014906637370586
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": -0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 4,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2013,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00030701965442858636,
+  "base": 3.626185116067937e-11,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 3,
+    "contribution": 0.0018374272622168064
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 5,
+    "contribution": -0.000796797510702163
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 6,
+    "contribution": -0.0006516812136396766
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 6,
+    "contribution": -8.192891255021095e-05
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 6,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 2,
+    "contribution": -0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 2,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 10,
+    "contribution": -0.0
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 7,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2013,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.014273904263973236,
+  "base": 3.626185116067937e-11,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.005796692334115505
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 2,
+    "contribution": -0.005164308939129114
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.003912723623216152
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.0005998198175802827
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 6,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": 0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": 0.0
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 4,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2014,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.018353329971432686,
+  "base": 9.403884615455382e-11,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.007992803119122982
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.0068110390566289425
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.003233287949115038
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 3,
+    "contribution": 0.00031620048684999347
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 3,
+    "contribution": -0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 5,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 0.0
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 4,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2014,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00023092288756743073,
+  "base": 9.403884615455382e-11,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.0069161271676421165
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 8,
+    "contribution": -0.0036398458760231733
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.002876061014831066
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 7,
+    "contribution": -0.00016929724370129406
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 3,
+    "contribution": -0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 9,
+    "contribution": -0.0
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 7,
+    "contribution": 0.0
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 2,
+    "contribution": -0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 2,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 3,
+    "contribution": 0.0
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 1,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "elastic_net",
+  "year": 2014,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.016733277589082718,
+  "base": 9.403884615455382e-11,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 1,
+    "contribution": -0.007080664858222008
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.006378698628395796
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.002983242506161332
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 8,
+    "contribution": -0.00029067168361507356
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 2,
+    "contribution": -0.0
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 8,
+    "contribution": -0.0
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 9,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 4,
+    "contribution": 0.0
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 4,
+    "contribution": 0.0
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 7,
+    "contribution": -0.0
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2011,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.018316635224472768,
+  "base": 1.1485339179748315e-05,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 2,
+    "contribution": 0.007118313214937614
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 3,
+    "contribution": 0.0059306217627883235
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 7,
+    "contribution": 0.0033230442781099745
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 2,
+    "contribution": 0.0016742073859771648
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 8,
+    "contribution": -0.001501361105167513
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": 0.0009051029313951241
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 9,
+    "contribution": 0.0006298596386225466
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 4,
+    "contribution": 0.00011543534694294324
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 9,
+    "contribution": 7.737990971949756e-05
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 3,
+    "contribution": 3.254652196733887e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2011,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.00032388396159417366,
+  "base": 1.1485339179748315e-05,
+  "contributions": [
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": -0.0029869369562240187
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 4,
+    "contribution": 0.001597038493510077
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": 0.0015185215178318992
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.0014272661723842743
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 5,
+    "contribution": -0.0011515344083094159
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 3,
+    "contribution": -0.0007227055711947859
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 9,
+    "contribution": 0.0005869516198574324
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 4,
+    "contribution": 0.00021239254234967696
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 7,
+    "contribution": -0.00015425694572839812
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": -1.43378420623147e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2011,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.020235487220339406,
+  "base": 1.1485339179748315e-05,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.007888363223927641
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.006143708481228135
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 8,
+    "contribution": -0.0023302984217424324
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 7,
+    "contribution": -0.001782677839251092
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.001653775216985791
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": -0.0014849256103100447
+   },
+   {
+    "feature": "mom_20",
+    "value_band": 9,
+    "contribution": 0.0008686363854912508
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 7,
+    "contribution": 0.0005454293007591858
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": -0.000267155475709428
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 9,
+    "contribution": -0.00011013397661502588
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2012,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.004476653755642544,
+  "base": 4.566723707496955e-06,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.002236349410099264
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.001412187794620158
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 6,
+    "contribution": 0.0004652986412670203
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.0004511904010176285
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 1,
+    "contribution": -0.0002838589681610369
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.00011168549636087573
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": 7.923425673113838e-05
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 2,
+    "contribution": 0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 1,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2012,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 9.553090419275824e-05,
+  "base": 4.566723707496955e-06,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.0013909412373698158
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": 0.0008306760315322765
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 9,
+    "contribution": 0.00024470049385565384
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": 0.00022997246108126749
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 0.00011168549636087573
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": 6.073605418143031e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 7,
+    "contribution": 4.13488084357361e-06
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 5,
+    "contribution": 0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 10,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2012,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.006912781375406628,
+  "base": 4.566723707496955e-06,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 10,
+    "contribution": -0.0035246284865616106
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 10,
+    "contribution": -0.002501699799287085
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0006709676393852482
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 10,
+    "contribution": -0.000307473362379853
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 2,
+    "contribution": 3.8214686428092166e-05
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": 2.9416679180321813e-05
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 5,
+    "contribution": 1.978982289125885e-05
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 10,
+    "contribution": 0.0
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 6,
+    "contribution": 0.0
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2013,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.026963441281417068,
+  "base": 1.1117840040063437e-05,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.014949582295942048
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 2,
+    "contribution": 0.004623645981096827
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 10,
+    "contribution": 0.004416449701867341
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": 0.0022308500628355193
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.001258735592308792
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.0008696672172452792
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 4,
+    "contribution": 0.0001319310921886314
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": 0.0001074006741623784
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 3,
+    "contribution": 0.00010339525822076111
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2013,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": -6.999664973716048e-05,
+  "base": 1.1117840040063437e-05,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 6,
+    "contribution": -0.0015767657383735578
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": 0.0010274988596913348
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 6,
+    "contribution": 0.0006848348087979444
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 6,
+    "contribution": -0.00044761233204030097
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 4,
+    "contribution": 0.00013067835182995868
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": 0.00011397110201974012
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 3,
+    "contribution": -0.00010037609094054308
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 3,
+    "contribution": 8.322889048356621e-05
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": 3.4276587546369462e-06
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2013,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.04445234023859949,
+  "base": 1.1117840040063437e-05,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 1,
+    "contribution": -0.036879211197725255
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.006650545043065156
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0052275462963741305
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 2,
+    "contribution": 0.003469283429473237
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": -0.003271768748351373
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.003260908856626381
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 10,
+    "contribution": 0.000765565135405886
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": 0.00017965479732864008
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 3,
+    "contribution": -0.00010979901195784306
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2014,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.017762856149859996,
+  "base": 9.424717717206886e-06,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.011273348743419693
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.004346529843050197
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 2,
+    "contribution": 0.0038940850975210696
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": -0.00263505576610641
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 8,
+    "contribution": 0.0005750109794081862
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 5,
+    "contribution": 0.00045913888873704245
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 2,
+    "contribution": -0.0002588639074043984
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": 0.0001246712477650698
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": 9.410874827335216e-05
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 5,
+    "contribution": -5.5308143996960846e-05
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": -4.763636404123078e-05
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 7,
+    "contribution": -1.6597934482836656e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2014,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": 0.0003870444232045735,
+  "base": 9.424717717206886e-06,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 6,
+    "contribution": -0.0012740305010969124
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 6,
+    "contribution": 0.0008478862970166751
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 7,
+    "contribution": 0.0008183681736379822
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 2,
+    "contribution": -0.0008053261565949597
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 1,
+    "contribution": 0.0005614925360591264
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 5,
+    "contribution": 0.00025057235227291213
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 1,
+    "contribution": -0.00024407887728335957
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 4,
+    "contribution": 0.00011264242709660256
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 2,
+    "contribution": 6.185346544931646e-05
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 5,
+    "contribution": 5.2984805107990814e-05
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 6,
+    "contribution": -4.763636404123078e-05
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": 4.289154786322262e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_regressor_tuned",
+  "year": 2014,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.03193632622965027,
+  "base": 9.424717717206886e-06,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 1,
+    "contribution": -0.02168149509707899
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 9,
+    "contribution": -0.003837693094746765
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 1,
+    "contribution": -0.0035709378656106345
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 9,
+    "contribution": -0.0032983561270428243
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": 0.003098987753961357
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 8,
+    "contribution": -0.001825780476856255
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 10,
+    "contribution": -0.0016911640982022135
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": -0.0014218980328191792
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 9,
+    "contribution": 0.0008587085434482707
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 8,
+    "contribution": 0.0007424556089133283
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 2,
+    "contribution": 0.0006333328657547328
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 9,
+    "contribution": 4.8089072911711004e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2011,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.3553887662547416,
+  "base": -0.16023120199719584,
+  "contributions": [
+   {
+    "feature": "mom_20",
+    "value_band": 10,
+    "contribution": 0.12423176565941675
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.08937149637995662
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.07990625222802109
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.07391357208497161
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.06740125275410329
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 10,
+    "contribution": 0.051320532716415734
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 8,
+    "contribution": 0.039333350375268
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 2,
+    "contribution": 0.028367477683527636
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": -0.025713981861191813
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 8,
+    "contribution": -0.012511749768551534
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2011,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": -0.19633284931308653,
+  "base": -0.16023120199719584,
+  "contributions": [
+   {
+    "feature": "mom_20",
+    "value_band": 5,
+    "contribution": -0.051504535576982605
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 8,
+    "contribution": 0.0295621970444301
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 7,
+    "contribution": 0.02000882968494594
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 4,
+    "contribution": -0.01792678137435946
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.013596543033049474
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 3,
+    "contribution": -0.012595604967677178
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": 0.012438704012783797
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": -0.00972020793583914
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 4,
+    "contribution": 0.007048328638828565
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 5,
+    "contribution": 0.00018396619102876427
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2011,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.34021395540542954,
+  "base": -0.16023120199719584,
+  "contributions": [
+   {
+    "feature": "mom_20",
+    "value_band": 7,
+    "contribution": -0.048973256548910465
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": -0.03067488462824145
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 5,
+    "contribution": -0.028082621062525747
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 8,
+    "contribution": -0.026997296336981048
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": -0.02124820953085595
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 4,
+    "contribution": -0.015051237981842751
+   },
+   {
+    "feature": "bbpos_50",
+    "value_band": 8,
+    "contribution": -0.008509487014543383
+   },
+   {
+    "feature": "bbpos_20",
+    "value_band": 7,
+    "contribution": -0.005500079116288311
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 5,
+    "contribution": 0.003418236531281644
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 5,
+    "contribution": 0.0016360822806738048
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2012,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.1726116190153569,
+  "base": -0.09098568962434507,
+  "contributions": [
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.08972767578184519
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.058789596127388474
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.04451340466886191
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 3,
+    "contribution": 0.04162225659138641
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 5,
+    "contribution": -0.030990193567184538
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 1,
+    "contribution": 0.028352435140014984
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 2,
+    "contribution": 0.027761359886517314
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.0035573923041373693
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 1,
+    "contribution": 0.0002633817067349458
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2012,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": -0.11202115522458032,
+  "base": -0.09098568962434507,
+  "contributions": [
+   {
+    "feature": "vwapdev_5",
+    "value_band": 2,
+    "contribution": 0.043871774756329335
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 7,
+    "contribution": -0.02670793625227113
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": -0.02314644642235479
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 5,
+    "contribution": -0.009462196463710645
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 6,
+    "contribution": -0.004261519016161816
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 6,
+    "contribution": -0.003981324733708213
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": 0.0014304288656412274
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": 0.0012490124223481938
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 9,
+    "contribution": -2.7258756347400403e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2012,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.18621778704742892,
+  "base": -0.09098568962434507,
+  "contributions": [
+   {
+    "feature": "rev_1",
+    "value_band": 7,
+    "contribution": -0.027339008530651986
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.02585365573045989
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": -0.014603267709879119
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 8,
+    "contribution": -0.010092288324375875
+   },
+   {
+    "feature": "obv_20",
+    "value_band": 8,
+    "contribution": -0.00971115142200643
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": -0.004994147995813164
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 1,
+    "contribution": -0.001319546534545621
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 1,
+    "contribution": -0.001291772419004373
+   },
+   {
+    "feature": "ramom_20",
+    "value_band": 10,
+    "contribution": -2.7258756347400403e-05
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2013,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.28532303511612633,
+  "base": -0.17778200579575212,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 10,
+    "contribution": 0.24302204039982464
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 10,
+    "contribution": 0.16858912242177013
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 10,
+    "contribution": 0.06819628857504319
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": -0.031208998185004506
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 2,
+    "contribution": 0.027254944981482572
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 4,
+    "contribution": 0.017231215157071565
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 3,
+    "contribution": -0.014927349415987697
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.00963411871415924
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 5,
+    "contribution": -0.005418104308162221
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2013,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": -0.22706791251307973,
+  "base": -0.17778200579575212,
+  "contributions": [
+   {
+    "feature": "rev_1",
+    "value_band": 9,
+    "contribution": 0.09864356516475295
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 6,
+    "contribution": -0.04252049031353399
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 7,
+    "contribution": -0.03661209543483841
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 7,
+    "contribution": -0.023120470189966387
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 7,
+    "contribution": -0.02091626938333049
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.018493768735062064
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 3,
+    "contribution": -0.015245228809262157
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 8,
+    "contribution": 0.0075901264996326556
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": 0.0013887244842800857
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2013,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.3622674643933841,
+  "base": -0.17778200579575212,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 7,
+    "contribution": -0.0407791838905433
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 5,
+    "contribution": -0.035536650858370857
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 5,
+    "contribution": -0.03514998040564443
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": -0.022546638092350777
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 6,
+    "contribution": -0.01651077380016414
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": -0.016162982627572462
+   },
+   {
+    "feature": "skew_60",
+    "value_band": 9,
+    "contribution": -0.013785697848205368
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 6,
+    "contribution": -0.007578795432465211
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": 0.0035652443576845954
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2014,
+  "case": "highest score",
+  "stocks_ranked": 200,
+  "score": 0.5138921266202128,
+  "base": -0.2208105840680565,
+  "contributions": [
+   {
+    "feature": "vwapdev_20",
+    "value_band": 1,
+    "contribution": 0.350192478970548
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 1,
+    "contribution": 0.11054623810832274
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 2,
+    "contribution": 0.10975402320531419
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 1,
+    "contribution": 0.10124159144234386
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 8,
+    "contribution": 0.06321321588412732
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 9,
+    "contribution": -0.06146186962586644
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 9,
+    "contribution": 0.05416445281634703
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": 0.035522000920626316
+   },
+   {
+    "feature": "mom_252_21",
+    "value_band": 3,
+    "contribution": -0.026986005564407934
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 6,
+    "contribution": -0.0031815721704285867
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 1,
+    "contribution": 0.0020396685599896997
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 6,
+    "contribution": -0.00034151185864770086
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2014,
+  "case": "middle score",
+  "stocks_ranked": 200,
+  "score": -0.2848262062030245,
+  "base": -0.2208105840680565,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 4,
+    "contribution": -0.048235654379037866
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 5,
+    "contribution": -0.041464298007886514
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 2,
+    "contribution": 0.03449258269848723
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 4,
+    "contribution": -0.030299472138565566
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 4,
+    "contribution": -0.017555147080836876
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 5,
+    "contribution": 0.016801744138770062
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 3,
+    "contribution": 0.0150896768736323
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 5,
+    "contribution": 0.012115209427396731
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 8,
+    "contribution": -0.011370669947894922
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 7,
+    "contribution": 0.005580983281609372
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 6,
+    "contribution": 0.00354531618673002
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 6,
+    "contribution": -0.002715893187372305
+   }
+  ]
+ },
+ {
+  "model": "lgbm_ranker_tuned",
+  "year": 2014,
+  "case": "lowest score",
+  "stocks_ranked": 200,
+  "score": -0.459026634175287,
+  "base": -0.2208105840680565,
+  "contributions": [
+   {
+    "feature": "mom_252_21",
+    "value_band": 5,
+    "contribution": -0.05490301575735958
+   },
+   {
+    "feature": "vwapdev_20",
+    "value_band": 6,
+    "contribution": -0.03746444507859257
+   },
+   {
+    "feature": "mom_5",
+    "value_band": 4,
+    "contribution": -0.036923749630852584
+   },
+   {
+    "feature": "rev_1",
+    "value_band": 6,
+    "contribution": -0.029388117269001552
+   },
+   {
+    "feature": "acf1_60",
+    "value_band": 2,
+    "contribution": -0.02922844438243931
+   },
+   {
+    "feature": "vwapdev_5",
+    "value_band": 5,
+    "contribution": -0.02189184137531718
+   },
+   {
+    "feature": "corrinstab_60",
+    "value_band": 3,
+    "contribution": -0.018266090285484853
+   },
+   {
+    "feature": "rsi_7",
+    "value_band": 7,
+    "contribution": 0.013381052245958926
+   },
+   {
+    "feature": "pvcorr_20",
+    "value_band": 9,
+    "contribution": -0.010930518543759074
+   },
+   {
+    "feature": "pvcorr_60",
+    "value_band": 10,
+    "contribution": -0.005609135781643849
+   },
+   {
+    "feature": "voltrend_20",
+    "value_band": 6,
+    "contribution": -0.005191048898916287
+   },
+   {
+    "feature": "relvol_1_20",
+    "value_band": 2,
+    "contribution": -0.0018006953498230919
+   }
+  ]
+ }
+]
