@@ -2,8 +2,6 @@ name: Release artifacts
 
 # Started by hand only. It prepares a draft; a person reads and publishes it.
 on:
-  push: # temporary: makes GitHub list this workflow; the job below is skipped
-    branches: [claude/jolly-mayer-ifb3gr]
   workflow_dispatch:
     inputs:
       version:
@@ -30,7 +28,6 @@ defaults:
 
 jobs:
   bundle:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

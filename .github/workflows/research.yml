@@ -3,8 +3,6 @@ name: Research run
 # Started by hand only. Reads 2005 to 2014 for models and portfolios, and 2015 for factor
 # statistics. The holdout stays closed: no step runs latentalpha-holdout.
 on:
-  push: # temporary: makes GitHub list this workflow; the job below is skipped
-    branches: [claude/jolly-mayer-ifb3gr]
   workflow_dispatch:
     inputs:
       profile:
@@ -52,7 +50,6 @@ env:
 
 jobs:
   run:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
