@@ -106,6 +106,7 @@ All on 27 December 2026, on GitHub's free runners:
 | [Research](https://github.com/sunildhakad01/LatentAlpha/actions/runs/52157441347) | demo, 10 sessions, linear, symbolic search | Success in 69 seconds, bundle kept |
 | [Research](https://github.com/sunildhakad01/LatentAlpha/actions/runs/52157708955) | research, 5 sessions, all, symbolic search | Success in 11.5 minutes. **All 13 result tables equal the published ones exactly**, training times aside, and so does the model version |
 | [Release](https://github.com/sunildhakad01/LatentAlpha/actions/runs/52157443503) | `results-v1.0.0`, build and check only | Success in 26 seconds |
+| [Release](https://github.com/sunildhakad01/LatentAlpha/actions/runs/52159161098) | `results-v1.0.0`, with draft | Success; the draft waits for the owner |
 
 One more research run (52157554946) was cancelled to add the comparison with published tables.
 
