@@ -140,7 +140,7 @@ def render(records: dict, result: dict, performance: dict) -> str:
                     == by_id[r["factor_id"]]["observed_sign"]
                     else "**no**",
                 ),
-                by_id[r["factor_id"]]["selection_reason"],
+                by_id[r["factor_id"]]["selection_reason"].replace("|", "\\|"),
             ]
             for r in strongest.iter_rows(named=True)
         ],
@@ -181,6 +181,19 @@ def render(records: dict, result: dict, performance: dict) -> str:
                 .iter_rows(named=True)
             ]
             for name in strongest["factor_id"].head(8)
+        ],
+    )
+    # Each rebalance sells and rebuys the turned-over share of both groups.
+    costs = _table(
+        ["Factor", "Spread before costs", "Turnover", "One-way cost that removes it"],
+        [
+            [
+                f"`{r['factor_id']}`",
+                f"{abs(r['top_minus_bottom']) * 1e4:.0f} bps",
+                f"{r['turnover']:.0%}",
+                f"{abs(r['top_minus_bottom']) * 1e4 / (4 * r['turnover']):.1f} bps",
+            ]
+            for r in strongest.head(8).iter_rows(named=True)
         ],
     )
     high = result["correlations"].filter(
@@ -237,6 +250,12 @@ The |t| screen is loose on purpose. Being selected is not evidence that a factor
 Mean IC against the 5-session return starting one to four weeks after the signal, for the eight largest |t|. Choosing these eight from the results makes week 1 look better than it is.
 
 {decay_table}
+
+## Would it survive costs?
+
+A rough check, **added after the results were seen**; it decides nothing. Trading the top and bottom fifths every {h} sessions costs about 4 × turnover × the one-way cost. The planned assumption is 10 bps one way.
+
+{costs}
 
 ## All factors
 

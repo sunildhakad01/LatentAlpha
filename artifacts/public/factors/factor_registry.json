@@ -1,0 +1,1457 @@
+{
+  "registry_version": "1.0.0",
+  "dataset_version": "3+d9317c8fb2d6",
+  "return_type": "adjusted_price_research_return",
+  "notation": "O H L C V: adjusted open, high, low, close, volume; r: daily close return; t: signal session; sd: sample standard deviation",
+  "factors": [
+    {
+      "id": "mom_5",
+      "family": "momentum",
+      "definition": "C[t]/C[t-5] - 1",
+      "lookback_sessions": 6,
+      "economic_rationale": "Recent moves of up to a month tend to reverse as liquidity demand fades",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_10",
+      "family": "momentum",
+      "definition": "C[t]/C[t-10] - 1",
+      "lookback_sessions": 11,
+      "economic_rationale": "Recent moves of up to a month tend to reverse as liquidity demand fades",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_20",
+      "family": "momentum",
+      "definition": "C[t]/C[t-20] - 1",
+      "lookback_sessions": 21,
+      "economic_rationale": "Recent moves of up to a month tend to reverse as liquidity demand fades",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_60",
+      "family": "momentum",
+      "definition": "C[t]/C[t-60] - 1",
+      "lookback_sessions": 61,
+      "economic_rationale": "Slow reaction to news makes medium-term trends persist",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_120",
+      "family": "momentum",
+      "definition": "C[t]/C[t-120] - 1",
+      "lookback_sessions": 121,
+      "economic_rationale": "Slow reaction to news makes medium-term trends persist",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "redundant with resmom_120",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_120_20",
+      "family": "momentum",
+      "definition": "C[t-20]/C[t-120] - 1",
+      "lookback_sessions": 121,
+      "economic_rationale": "Skipping the latest month removes short-term reversal from the trend",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "mom_252_21",
+      "family": "momentum",
+      "definition": "C[t-21]/C[t-252] - 1",
+      "lookback_sessions": 253,
+      "economic_rationale": "Skipping the latest month removes short-term reversal from the trend",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 2,
+        "passes": false
+      }
+    },
+    {
+      "id": "madev_10",
+      "family": "momentum",
+      "definition": "C[t]/mean(C, 10) - 1",
+      "lookback_sessions": 10,
+      "economic_rationale": "Distance above a short average signals overreaction",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with vwapdev_5",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "madev_20",
+      "family": "momentum",
+      "definition": "C[t]/mean(C, 20) - 1",
+      "lookback_sessions": 20,
+      "economic_rationale": "Distance above a short average signals overreaction",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with vwapdev_20",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "madev_50",
+      "family": "momentum",
+      "definition": "C[t]/mean(C, 50) - 1",
+      "lookback_sessions": 50,
+      "economic_rationale": "Trading above a long average signals an established trend",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "madev_100",
+      "family": "momentum",
+      "definition": "C[t]/mean(C, 100) - 1",
+      "lookback_sessions": 100,
+      "economic_rationale": "Trading above a long average signals an established trend",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "resmom_20",
+      "family": "momentum",
+      "definition": "mom_20 - beta_120 * SPY return over 20 sessions",
+      "lookback_sessions": 121,
+      "economic_rationale": "Removes the part of a trend explained by market exposure. Subtracting the benchmark alone would leave cross-sectional ranks unchanged",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "resmom_60",
+      "family": "momentum",
+      "definition": "mom_60 - beta_120 * SPY return over 60 sessions",
+      "lookback_sessions": 121,
+      "economic_rationale": "Removes the part of a trend explained by market exposure. Subtracting the benchmark alone would leave cross-sectional ranks unchanged",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "resmom_120",
+      "family": "momentum",
+      "definition": "mom_120 - beta_120 * SPY return over 120 sessions",
+      "lookback_sessions": 121,
+      "economic_rationale": "Removes the part of a trend explained by market exposure. Subtracting the benchmark alone would leave cross-sectional ranks unchanged",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "ramom_20",
+      "family": "momentum",
+      "definition": "mom_20 / (sd(r, 20) * sqrt(20))",
+      "lookback_sessions": 21,
+      "economic_rationale": "Scaling by risk favours steady trends over volatile jumps",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "ramom_60",
+      "family": "momentum",
+      "definition": "mom_60 / (sd(r, 60) * sqrt(60))",
+      "lookback_sessions": 61,
+      "economic_rationale": "Scaling by risk favours steady trends over volatile jumps",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "ramom_120",
+      "family": "momentum",
+      "definition": "mom_120 / (sd(r, 120) * sqrt(120))",
+      "lookback_sessions": 121,
+      "economic_rationale": "Scaling by risk favours steady trends over volatile jumps",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "high_252",
+      "family": "momentum",
+      "definition": "C[t]/max(H, 252) - 1",
+      "lookback_sessions": 252,
+      "economic_rationale": "Investors anchor on the one-year high and react slowly to news near it",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "rev_1",
+      "family": "mean_reversion",
+      "definition": "-(C[t]/C[t-1] - 1)",
+      "lookback_sessions": 2,
+      "economic_rationale": "Liquidity providers are paid for absorbing short-term price pressure",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.9,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "rev_3",
+      "family": "mean_reversion",
+      "definition": "-(C[t]/C[t-3] - 1)",
+      "lookback_sessions": 4,
+      "economic_rationale": "Liquidity providers are paid for absorbing short-term price pressure",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "redundant with vwapdev_5",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.9,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "retz_20",
+      "family": "mean_reversion",
+      "definition": "(r[t] - mean(r, 20)) / sd(r, 20)",
+      "lookback_sessions": 21,
+      "economic_rationale": "Measures today's move against the stock's own recent behaviour",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with rev_1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.9,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "retz_60",
+      "family": "mean_reversion",
+      "definition": "(r[t] - mean(r, 60)) / sd(r, 60)",
+      "lookback_sessions": 61,
+      "economic_rationale": "Measures today's move against the stock's own recent behaviour",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with rev_1",
+      "selected_in_fold": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.9,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "rsi_7",
+      "family": "mean_reversion",
+      "definition": "100 * G/(G+L); G, L = simple means of gains and losses over 7 sessions",
+      "lookback_sessions": 8,
+      "economic_rationale": "Unusually strong short-term moves tend to overshoot and reverse. Simple averages keep the lookback finite",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "rsi_14",
+      "family": "mean_reversion",
+      "definition": "100 * G/(G+L); G, L = simple means of gains and losses over 14 sessions",
+      "lookback_sessions": 15,
+      "economic_rationale": "Unusually strong short-term moves tend to overshoot and reverse. Simple averages keep the lookback finite",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "bbpos_20",
+      "family": "mean_reversion",
+      "definition": "(C[t] - mean(C, 20)) / (2 * sd(C, 20))",
+      "lookback_sessions": 20,
+      "economic_rationale": "Unusually strong short-term moves tend to overshoot and reverse",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selected_in_fold": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "bbpos_50",
+      "family": "mean_reversion",
+      "definition": "(C[t] - mean(C, 50)) / (2 * sd(C, 50))",
+      "lookback_sessions": 50,
+      "economic_rationale": "Unusually strong short-term moves tend to overshoot and reverse",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "vwapdev_5",
+      "family": "mean_reversion",
+      "definition": "C[t] / (sum(TP*V, 5) / sum(V, 5)) - 1, TP = (H+L+C)/3",
+      "lookback_sessions": 5,
+      "economic_rationale": "Distance from the average price paid shows how stretched recent buyers are",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.9,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "vwapdev_20",
+      "family": "mean_reversion",
+      "definition": "C[t] / (sum(TP*V, 20) / sum(V, 20)) - 1, TP = (H+L+C)/3",
+      "lookback_sessions": 20,
+      "economic_rationale": "Distance from the average price paid shows how stretched recent buyers are",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "rvol_10",
+      "family": "volatility",
+      "definition": "sd(r, 10)",
+      "lookback_sessions": 11,
+      "economic_rationale": "Demand for lottery-like stocks and limits on leverage make risky stocks dear",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "rvol_20",
+      "family": "volatility",
+      "definition": "sd(r, 20)",
+      "lookback_sessions": 21,
+      "economic_rationale": "Demand for lottery-like stocks and limits on leverage make risky stocks dear",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "rvol_60",
+      "family": "volatility",
+      "definition": "sd(r, 60)",
+      "lookback_sessions": 61,
+      "economic_rationale": "Demand for lottery-like stocks and limits on leverage make risky stocks dear",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "downvol_20",
+      "family": "volatility",
+      "definition": "sqrt(mean(min(r, 0)^2, 20))",
+      "lookback_sessions": 21,
+      "economic_rationale": "Isolates losses, which investors dislike more than gains",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "downvol_60",
+      "family": "volatility",
+      "definition": "sqrt(mean(min(r, 0)^2, 60))",
+      "lookback_sessions": 61,
+      "economic_rationale": "Isolates losses, which investors dislike more than gains",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "park_20",
+      "family": "volatility",
+      "definition": "sqrt(mean(ln(H/L)^2, 20) / (4 ln 2))",
+      "lookback_sessions": 20,
+      "economic_rationale": "The daily range measures volatility with less noise than closing prices",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "gk_20",
+      "family": "volatility",
+      "definition": "sqrt(mean(0.5 ln(H/L)^2 - (2 ln 2 - 1) ln(C/O)^2, 20))",
+      "lookback_sessions": 20,
+      "economic_rationale": "Combines the range with the open-to-close move for a sharper estimate",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "atr_14",
+      "family": "volatility",
+      "definition": "mean(true range, 14) / C[t]",
+      "lookback_sessions": 15,
+      "economic_rationale": "Includes overnight gaps that the daily range misses",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with idiovol_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "volofvol_60",
+      "family": "volatility",
+      "definition": "sd(rvol_10, 60) / mean(rvol_10, 60)",
+      "lookback_sessions": 70,
+      "economic_rationale": "Unstable risk is harder to hedge and signals uncertainty",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.4,
+      "h1": {
+        "folds_agreeing": 1,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "volratio_10_60",
+      "family": "volatility",
+      "definition": "rvol_10 / rvol_60",
+      "lookback_sessions": 61,
+      "economic_rationale": "A recent rise in risk precedes selling by volatility-targeting investors",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "relvol_1_20",
+      "family": "volume_liquidity",
+      "definition": "V[t] / mean(V, 20)",
+      "lookback_sessions": 20,
+      "economic_rationale": "Unusual volume draws attention and new buyers to a stock",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "relvol_5_60",
+      "family": "volume_liquidity",
+      "definition": "mean(V, 5) / mean(V, 60)",
+      "lookback_sessions": 60,
+      "economic_rationale": "Unusual volume draws attention and new buyers to a stock",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "volz_20",
+      "family": "volume_liquidity",
+      "definition": "(ln V[t] - mean(ln V, 20)) / sd(ln V, 20)",
+      "lookback_sessions": 20,
+      "economic_rationale": "Unusual volume draws attention and new buyers to a stock",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "volz_60",
+      "family": "volume_liquidity",
+      "definition": "(ln V[t] - mean(ln V, 60)) / sd(ln V, 60)",
+      "lookback_sessions": 60,
+      "economic_rationale": "Unusual volume draws attention and new buyers to a stock",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "voltrend_20",
+      "family": "volume_liquidity",
+      "definition": "least-squares slope of ln V on time over 20 sessions",
+      "lookback_sessions": 20,
+      "economic_rationale": "Steadily rising volume shows growing participation",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "voltrend_60",
+      "family": "volume_liquidity",
+      "definition": "least-squares slope of ln V on time over 60 sessions",
+      "lookback_sessions": 60,
+      "economic_rationale": "Steadily rising volume shows growing participation",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "pvcorr_20",
+      "family": "volume_liquidity",
+      "definition": "corr(r, change in ln V, 20)",
+      "lookback_sessions": 21,
+      "economic_rationale": "Price rises that depend on volume bursts suggest temporary pressure",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "pvcorr_60",
+      "family": "volume_liquidity",
+      "definition": "corr(r, change in ln V, 60)",
+      "lookback_sessions": 61,
+      "economic_rationale": "Price rises that depend on volume bursts suggest temporary pressure",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "obv_20",
+      "family": "volume_liquidity",
+      "definition": "sum(sign(r) * V, 20) / sum(V, 20)",
+      "lookback_sessions": 21,
+      "economic_rationale": "Volume concentrated on up days suggests accumulation",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "obv_60",
+      "family": "volume_liquidity",
+      "definition": "sum(sign(r) * V, 60) / sum(V, 60)",
+      "lookback_sessions": 61,
+      "economic_rationale": "Volume concentrated on up days suggests accumulation",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "amihud_20",
+      "family": "volume_liquidity",
+      "definition": "ln(mean(|r| / (C * V), 20))",
+      "lookback_sessions": 21,
+      "economic_rationale": "Less liquid stocks must offer a higher return. C * V approximates traded value",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "redundant with amihud_60",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "amihud_60",
+      "family": "volume_liquidity",
+      "definition": "ln(mean(|r| / (C * V), 60))",
+      "lookback_sessions": 61,
+      "economic_rationale": "Less liquid stocks must offer a higher return. C * V approximates traded value",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.8,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "skew_20",
+      "family": "statistical",
+      "definition": "population skewness of r over 20 sessions",
+      "lookback_sessions": 21,
+      "economic_rationale": "Investors overpay for a small chance of a large gain",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "skew_60",
+      "family": "statistical",
+      "definition": "population skewness of r over 60 sessions",
+      "lookback_sessions": 61,
+      "economic_rationale": "Investors overpay for a small chance of a large gain",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "kurt_60",
+      "family": "statistical",
+      "definition": "population excess kurtosis of r over 60 sessions",
+      "lookback_sessions": 61,
+      "economic_rationale": "Captures exposure to jumps; theory does not fix the direction",
+      "expected_sign": 0,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.3,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "acf1_20",
+      "family": "statistical",
+      "definition": "corr(r[t], r[t-1], 20)",
+      "lookback_sessions": 22,
+      "economic_rationale": "Shows whether a stock tends to trend or reverse; direction is an open question",
+      "expected_sign": 0,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.7,
+      "h1": {
+        "folds_agreeing": 4,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "acf1_60",
+      "family": "statistical",
+      "definition": "corr(r[t], r[t-1], 60)",
+      "lookback_sessions": 62,
+      "economic_rationale": "Shows whether a stock tends to trend or reverse; direction is an open question",
+      "expected_sign": 0,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.4,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    },
+    {
+      "id": "beta_60",
+      "family": "statistical",
+      "definition": "cov(r, r_SPY, 60) / var(r_SPY, 60)",
+      "lookback_sessions": 61,
+      "economic_rationale": "Investors who cannot borrow bid up high-beta stocks",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "beta_120",
+      "family": "statistical",
+      "definition": "cov(r, r_SPY, 120) / var(r_SPY, 120)",
+      "lookback_sessions": 121,
+      "economic_rationale": "Investors who cannot borrow bid up high-beta stocks",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "idiovol_60",
+      "family": "statistical",
+      "definition": "sd of residuals from regressing r on r_SPY over 60 sessions",
+      "lookback_sessions": 61,
+      "economic_rationale": "Stock-specific risk attracts speculators and is costly to arbitrage",
+      "expected_sign": -1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": true,
+      "selection_reason": "selected",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "corrinstab_60",
+      "family": "statistical",
+      "definition": "sd over 60 sessions of corr(r, r_SPY, 20)",
+      "lookback_sessions": 80,
+      "economic_rationale": "Unstable links to the market may mark changing fundamentals; no clear direction",
+      "expected_sign": 0,
+      "availability": "close of session t (available_at)",
+      "observed_sign": -1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "annual_sign_stability": 0.5,
+      "h1": {
+        "folds_agreeing": 2,
+        "conditions_met": 0,
+        "passes": false
+      }
+    },
+    {
+      "id": "rs_composite",
+      "family": "statistical",
+      "definition": "mean of cross-sectional percentile ranks of mom_20, mom_60 and mom_120",
+      "lookback_sessions": 121,
+      "economic_rationale": "Agreement between horizons makes relative strength less noisy",
+      "expected_sign": 1,
+      "availability": "close of session t (available_at)",
+      "observed_sign": 1,
+      "selected": false,
+      "selection_reason": "|t| below 1",
+      "selected_in_fold": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "annual_sign_stability": 0.6,
+      "h1": {
+        "folds_agreeing": 3,
+        "conditions_met": 1,
+        "passes": false
+      }
+    }
+  ],
+  "config_sha256": "a2b9495bc173056ebbfda639cabbb6ba19aad4bf25e3e3a2f1018e92bcc7d9d4",
+  "performance": {
+    "run_seconds": 27.6,
+    "peak_rss_mb": 2699,
+    "factor_values_mb": 106.0,
+    "sessions": 2732,
+    "last_session_loaded": "2015-12-31",
+    "securities": 452
+  }
+}

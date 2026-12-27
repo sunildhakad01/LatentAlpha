@@ -3,7 +3,10 @@
 import json
 from pathlib import Path
 
+import polars as pl
+
 from latentalpha.config import load_config
+from latentalpha.factors.registry import REGISTRY, VERSION
 
 ROOT = Path(__file__).parents[2]
 
@@ -33,3 +36,25 @@ def test_quality_reports_were_built_from_the_current_configuration():
         report = json.loads((ROOT / f"artifacts/data_quality/{profile}.json").read_text())
         config = load_config(ROOT / f"configs/{profile}.yaml")
         assert report["config_sha256"] == config.fingerprint()
+
+
+def test_published_factor_results_match_the_code_and_the_documentation():
+    folder = ROOT / "artifacts/public/factors"
+    published = json.loads((folder / "factor_registry.json").read_text(encoding="utf-8"))
+    config = load_config(ROOT / "configs/research.yaml")
+    assert published["config_sha256"] == config.fingerprint()
+    assert published["registry_version"] == VERSION
+    assert [(f["id"], f["definition"]) for f in published["factors"]] == [
+        (f.id, f.definition) for f in REGISTRY
+    ]
+    assert published["performance"]["last_session_loaded"] < "2016-01-04"
+
+    statistics = pl.read_parquet(folder / "factor_statistics.parquet")
+    primary = statistics.filter(pl.col("sample") == "test_windows", pl.col("horizon") == 5)
+    assert primary.height == 60
+    # README: no factor passes H1.
+    assert primary.filter((pl.col("hac_t").abs() > 3) & (pl.col("q_bh") < 0.05)).is_empty()
+    assert not any(f["h1"]["passes"] for f in published["factors"])
+    report = (folder / "factor_research_report.md").read_text(encoding="utf-8")
+    assert "H1 is not supported" in report
+    assert "survivorship bias" in report

@@ -5,7 +5,7 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | ID | Risk | L | I | Control | State |
 |---|---|---|---|---|---|
 | R1 | Survivorship bias inflates results | Certain | H | Notice on every result; no absolute performance claims; prefer model comparisons | **Open: cannot be fixed with approved data** |
-| R2 | Adjusted prices leak later splits and dividends | H | H | Factors must ignore price scale; no price-level filters | Rule set; factor test due Stage 03 |
+| R2 | Adjusted prices leak later splits and dividends | H | H | Factors must ignore price scale; no price-level filters | Controlled: tested for every factor |
 | R3 | Overlapping labels leak between periods | H | H | Purge and embargo, with leakage tests | Controlled |
 | R4 | Holdout used for tuning | M | H | Shared fixed date; opened once; hidden by default in DuckDB | Controlled by default; raw files can still be read directly |
 | R5 | False discoveries from many trials | H | H | t > 3, false-discovery control, overfitting probability, trial log | Designed |
@@ -24,3 +24,5 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R18 | Dividends missing before March 2011 bias returns and alpha | Certain | M | Rows labelled; H5 limited to later dates; IC reported on both sides | Accepted; cannot be fixed with approved data |
 | R19 | Volume adjusted twice for some splits misranks liquidity | L | M | Shift check in the quality report; AIG and BRK-B documented | Accepted |
 | R20 | Wrong company joined to fundamentals | H | H | Fundamentals cannot be enabled | Controlled |
+| R21 | Short-term reversal is lost to trading costs | H | H | Costs are part of H5; break-even shown in the factor report | Open: for `rev_1`, break-even is about 9 bps one way over the development period but only 4 in the test windows |
+| R22 | Factors come from published research already filtered for success | H | M | Untouched holdout; no claim beyond the correction made | Accepted |

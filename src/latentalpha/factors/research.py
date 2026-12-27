@@ -10,6 +10,7 @@ import argparse
 import json
 import resource
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -50,7 +51,7 @@ def load_market(store: Path, config: ResearchConfig) -> MarketPanel:
     connection = connect(store, holdout_start=config.validation.holdout_start)
 
     def read(query: str) -> pl.DataFrame:
-        return pl.from_arrow(connection.execute(query).to_arrow_table())
+        return pl.from_arrow(connection.sql(query).to_arrow_table())
 
     columns = "session_date, open, high, low, close, volume"
     days = sessions(config.data.start, config.validation.holdout_start)["session_date"]
@@ -129,6 +130,11 @@ def evaluate(m: MarketPanel, config: ResearchConfig) -> dict:
     members = m.member.sum(axis=0)
 
     raw, statistics, quantiles, decay, rolling = {}, [], [], [], []
+    # Only members matter to an IC. Dropping empty rows makes ranking twice as fast.
+    pack = np.argsort(~m.member, axis=0, kind="stable")[: members.max()]
+    packed = {
+        id(v): np.take_along_axis(v.forward, pack, 0) for v in (*labels.values(), *weekly.values())
+    }
     ics = np.full((len(ids), len(m.dates)), np.nan)
     coverage = np.full_like(ics, np.nan)
     turnovers = np.full_like(ics, np.nan)
@@ -136,16 +142,19 @@ def evaluate(m: MarketPanel, config: ResearchConfig) -> dict:
     session_of_cell = np.nonzero(cells)[1]
     scores = np.full((len(ids), len(session_of_cell)), np.nan)
 
-    for i, factor in enumerate(factors):
-        key = {"factor_id": factor.id, "family": factor.family}
+    def study(i: int, factor: registry.Factor) -> tuple[list, list, list, list]:
+        """Evaluate one factor. Array writes go to its own row, so threads never collide."""
+        statistics, quantiles, decay, rolling = [], [], [], []
         value = masked(factor.compute(m), m.member)
+        dense = np.take_along_axis(value, pack, 0)
+        key = {"factor_id": factor.id, "family": factor.family}
         raw[factor.id] = value
         scores[i] = percentile_rank(value)[cells]
         coverage[i] = np.isfinite(value).sum(axis=0) / np.where(members == 0, np.nan, members)
         group = evaluation.quantile_groups(value)
         turnovers[i] = evaluation.turnover(group, primary)
         for horizon, label in labels.items():
-            ic = evaluation.rank_ic(value, label.forward)
+            ic = evaluation.rank_ic(dense, packed[id(label)])
             returns = evaluation.quantile_returns(group, label.forward)
             excess = evaluation.quantile_returns(group, label.excess)
             if horizon == primary:
@@ -172,7 +181,7 @@ def evaluate(m: MarketPanel, config: ResearchConfig) -> dict:
                     for q in range(5)
                 ]
         for week, label in weekly.items():
-            ic = evaluation.rank_ic(value, label.forward)[development]
+            ic = evaluation.rank_ic(dense, packed[id(label)])[development]
             fit = inference.hac_mean(ic, 5)
             decay.append(key | {"week": week, "mean_ic": fit["mean"], "hac_t": fit["t"]})
         smooth = rolling_mean(np.where(development, ics[i], np.nan))
@@ -186,6 +195,13 @@ def evaluate(m: MarketPanel, config: ResearchConfig) -> dict:
             for j in month_ends
             if np.isfinite(smooth[j])
         ]
+        return statistics, quantiles, decay, rolling
+
+    with ThreadPoolExecutor(config.compute.threads) as pool:
+        for part in pool.map(study, range(len(factors)), factors):  # keeps registry order
+            for table_rows, new in zip((statistics, quantiles, decay, rolling), part, strict=True):
+                table_rows += new
+    raw = {factor: raw[factor] for factor in ids}
 
     table = pl.DataFrame(statistics)
     # One family per horizon and sample: every registered factor, whatever its result.

@@ -28,6 +28,19 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 
 "Boundary only" means a package with a one-line statement of responsibility and no code.
 
+## Factor study
+
+`latentalpha-factors` reads the store and never loads holdout prices.
+
+| Output | Contents | Location |
+|---|---|---|
+| `factor_values.parquet`, `labels.parquet`, `factor_ic_daily.parquet` | Factor values, targets with entry and exit times, daily IC | `data/research/<profile>/`, local only |
+| `factor_registry.json` | Definitions, rationale, selection result for every factor | `artifacts/public/factors/` |
+| `factor_statistics`, `_quantiles`, `_correlations`, `_decay`, `_rolling_ic` (Parquet) | Aggregate results | `artifacts/public/factors/` |
+| `factor_research_report.md` | Generated report | `artifacts/public/factors/` |
+
+The research profile takes about 30 seconds on 4 threads, with 2.7 GB of memory.
+
 ## Data store
 
 Built by `latentalpha-data` under `data/`, which Git ignores.

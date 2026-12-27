@@ -4,7 +4,9 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 02, data pipeline.** The price panel and stock universe are built and validated. There are no research results yet.
+**Status: Stage 03, factor research.** Sixty factors have been tested on development data up to 2015. **None passed the pre-set test (H1 is not supported).** Short-term reversal and 12-month momentum came closest. The [factor report](artifacts/public/factors/factor_research_report.md) lists every factor.
+
+> *Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.*
 
 > **Read this before trusting any future result.** The source dataset holds only companies still trading in 2017. Failed and acquired companies are missing, so results describe survivors and are not achievable historical returns. See [data sources](docs/DATA_SOURCES.md).
 
@@ -37,6 +39,12 @@ uv run latentalpha-data acquire
 ```bash
 uv run latentalpha-data build
 ```
+
+```bash
+uv run latentalpha-factors
+```
+
+The last command evaluates the factors in about 30 seconds.
 
 If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. Optional extras are `latentalpha-data factors` and `latentalpha-data fundamentals <CIK>`; the second needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
 

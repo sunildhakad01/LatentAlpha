@@ -16,7 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 st.set_page_config(page_title="latentAlpha", layout="wide")
 st.title("latentAlpha")
 st.caption("Cross-sectional US equity alpha research. Research only; not investment advice.")
-st.info("Stage 02: data pipeline. No research results exist yet, so none are shown.")
+FACTORS = ROOT / "artifacts/public/factors"
+registry = json.loads((FACTORS / "factor_registry.json").read_text(encoding="utf-8"))
+passing = sum(f["h1"]["passes"] for f in registry["factors"])
+st.info(
+    f"Stage 03: factor research. {passing} of {len(registry['factors'])} factors pass the "
+    "pre-set test on development data (2006 to 2015)."
+)
 
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")

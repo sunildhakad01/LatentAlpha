@@ -71,3 +71,21 @@ Rebuilding pre-2011 dividends would need corporate-action records that no approv
 
 ### ADR-023: Demo memory budget raised from 2 GB to 8 GB
 Choosing the 30 most liquid stocks requires reading all of them. The demo build was measured at about 5 GB.
+
+### ADR-024: Labels run from open to open
+A signal computed after the close of *t* can first trade at the open of *t+1*. This follows the owner's Stage 03 specification and replaces the draft close-to-close label.
+
+### ADR-025: Factors computed on security-by-session matrices
+One row per security makes it impossible for a window to cross securities, and gives all windows the same exchange calendar. Each window is summed separately. Running totals would be faster, but let a changed value leave rounding traces in other windows.
+
+### ADR-026: Benchmark-relative momentum is adjusted for beta
+Subtracting the same SPY return from every stock changes no cross-sectional rank, so it would only copy plain momentum. Subtracting beta × SPY return gives a different factor.
+
+### ADR-027: Newey–West with 2h lags
+Labels overlap for h−1 sessions. Newey–West gives less weight to longer lags, so h−1 lags would miss about 40% of the overlap covariance at h = 5. In a simulation with no true effect, ordinary errors reject more than 25% of the time at the 5% level; this rule stays below 11%.
+
+### ADR-028: Selection repeated inside every training window
+Selecting once on the whole development period would let models see their own test windows.
+
+### ADR-029: Public factor tables are aggregates only
+`factor_values.parquet` and the labels hold security-level data and stay in `data/research/`. A test rejects any public table with a security column.
