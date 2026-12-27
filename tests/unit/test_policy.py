@@ -4,6 +4,7 @@ import ast
 import subprocess
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 ROOT = Path(__file__).parents[2]
@@ -47,4 +48,11 @@ def test_no_market_data_is_tracked():
         ["git", "ls-files"], cwd=ROOT, check=True, capture_output=True, text=True
     ).stdout.splitlines()
     raw_suffixes = (".us.txt", ".zip", ".duckdb", ".parquet")
-    assert [f for f in tracked if f.endswith(raw_suffixes)] == []
+    raw = [f for f in tracked if f.endswith(raw_suffixes) and "artifacts/public/" not in f]
+    assert raw == []
+
+
+def test_public_tables_hold_no_security_level_data():
+    for path in (ROOT / "artifacts/public").rglob("*.parquet"):
+        assert not {"security_id", "symbol", "ticker"} & set(pl.read_parquet_schema(path)), path
+        assert path.stat().st_size < 500_000, path

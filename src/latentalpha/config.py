@@ -68,7 +68,7 @@ class FactorConfig(_Strict):
 
 
 class LabelConfig(_Strict):
-    """Forward return from close[t + execution_lag] to close[t + execution_lag + horizon]."""
+    """Forward return from open[t + execution_lag] to open[t + execution_lag + horizon]."""
 
     horizons_days: tuple[Positive, ...] = Field(min_length=1)
     primary_horizon_days: Positive

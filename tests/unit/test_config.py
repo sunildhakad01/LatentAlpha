@@ -46,7 +46,7 @@ def test_profiles_share_one_holdout():
         ("validation", "holdout_start", "2018-01-02"),
         ("validation", "n_folds", 1),
         ("labels", "execution_lag_days", 0),
-        ("labels", "primary_horizon_days", 10),
+        ("labels", "primary_horizon_days", 7),
         ("labels", "horizons_days", [5, 1, 21]),
         ("universe", "min_securities", 500),
         ("universe", "min_history_days", 10),

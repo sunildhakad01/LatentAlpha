@@ -1,6 +1,6 @@
 # Research protocol
 
-**Status: draft.** It is frozen, with a dated commit, before any Stage 03 model is fitted. Later changes are listed as amendments.
+**Status: frozen on 2026-12-27, before any factor was evaluated.** The Git commit that adds this line contains the factor definitions and evaluation code. Later changes are listed under [amendments](#amendments).
 
 ## Question and scope
 
@@ -17,25 +17,25 @@ Survivorship limits what may be claimed. Conclusions apply to this survivor samp
 | Eligibility | 252 days of history and a price on the formation date, allowing 3 missing days; no preferred shares, warrants, units or ETFs; one share class per company | Supports one-year factors |
 | First membership | 2006-02-27 | After one year of history |
 | Re-formation | Every 63 trading days | Limits turnover from membership changes |
-| Label | Return from close *t+1* to close *t+1+h* | A signal at close *t* cannot trade at that close |
-| Horizons | 1, 5 and 21 days; **5 is primary** | Tests H4 without choosing the best horizon afterwards |
-| Label for ranking | Cross-sectional rank within date | Removes market direction and tames outliers |
+| Label | Open(*t+1+h*) / Open(*t+1*) − 1 | A signal known at close *t* can first trade at the next open |
+| Horizons | 5, 10 and 20 sessions; **5 is primary** | Tests H4 without choosing the best horizon afterwards |
+| Label for ranking | Cross-sectional rank within date, and five even levels from 0 to 4 | Removes market direction and tames outliers |
 | Holdout | From 2016-01-04 (470 trading days) | Opened once |
 
 ## Validation
 
-Expanding walk-forward. Training stops 43 trading days before each test window: a 22-day label span (1-day lag plus 21-day horizon) and a 21-day embargo. The last 22 days before the holdout are dropped so that no label uses holdout prices.
+Expanding walk-forward. Training stops 42 trading days before each test window: a 21-day label span (1-day lag plus 20-day horizon) and a 21-day embargo. The last 21 days before the holdout are dropped so that no label uses holdout prices.
 
 Folds on the actual trading calendar, before the first year is lost to factor warm-up:
 
 | Profile | Fold | Last training day | Test window |
 |---|---|---|---|
-| Research | 1 | 2009-09-25 | 2009-11-27 to 2011-05-27 |
-| Research | 2 | 2011-03-28 | 2011-05-31 to 2012-11-28 |
-| Research | 3 | 2012-09-25 | 2012-11-29 to 2014-06-02 |
-| Research | 4 | 2014-03-31 | 2014-06-03 to 2015-11-30 |
-| Demo | 1 | 2013-09-27 | 2013-11-29 to 2014-11-28 |
-| Demo | 2 | 2014-09-29 | 2014-12-01 to 2015-11-30 |
+| Research | 1 | 2009-09-29 | 2009-11-30 to 2011-05-31 |
+| Research | 2 | 2011-03-30 | 2011-06-01 to 2012-11-29 |
+| Research | 3 | 2012-09-27 | 2012-11-30 to 2014-06-03 |
+| Research | 4 | 2014-04-02 | 2014-06-04 to 2015-12-01 |
+| Demo | 1 | 2013-10-01 | 2013-12-02 to 2014-12-01 |
+| Demo | 2 | 2014-10-01 | 2014-12-02 to 2015-12-01 |
 
 Factor selection, preprocessing, Optuna tuning and genetic search all happen inside each training window, using a later part of that window for inner validation. Test windows only score.
 
@@ -51,7 +51,7 @@ Returns exclude dividends before 2011-03-11 and include them afterwards ([detail
 
 ## Hypotheses and decision rules
 
-The primary metric is the mean daily Spearman rank correlation (IC) between score and 5-day forward return, pooled over the research test windows. Standard errors allow for overlapping labels (Newey–West, at least 5 lags), with a block bootstrap as a check.
+The primary metric is the mean daily Spearman rank correlation (IC) between score and 5-day forward return, pooled over the research test windows. Standard errors use Newey–West with max(2h, ⌊4(T/100)^(2/9)⌋) lags, with a moving-block bootstrap (blocks of at least 4h) as a check.
 
 | | Supported if | Rejected or unproven if |
 |---|---|---|
@@ -81,7 +81,27 @@ A lower bound on noise is the sampling error of a rank correlation, 1/√(N−1)
 1. Rolling windows end at *t*. No centred windows and no backfilling.
 2. Factors must not change if a stock's whole price history is multiplied by a constant. This removes the leak from later price adjustment, and a test will enforce it.
 3. Cross-sectional ranking and winsorising use one date at a time.
-4. Initial families: momentum, reversal, volatility, liquidity, volume, price range and market beta. No fundamentals.
+4. The 60 initial factors are those in `latentalpha.factors.registry` version 1.0.0. No fundamentals.
+5. A window needs 90% of its observations. Missing prices are never filled. Statistics drop missing pairs; a neutral score may be used only as a model input.
+
+## Factor evaluation
+
+**Development period:** universe sessions from 2006-02-27, stopping 21 sessions before the holdout. Descriptive statistics use all of it.
+
+**H1** uses only the pooled test windows and the 5-session horizon, with the three conditions in the table above. The multiple-testing family is all 60 factors. Benjamini–Yekutieli values are shown as a stricter check but do not decide H1.
+
+**Selection** applies these rules in order, to one window of history:
+
+| Rule | Threshold |
+|---|---|
+| Coverage of universe members | At least 90% |
+| Newey–West \|t\| of mean IC | At least 1. Loose on purpose: models combine weak signals |
+| Sign of mean IC across four equal subperiods | At least 3 agree with the whole window |
+| Rank correlation with an already chosen, stronger factor | At most 0.8 in size |
+
+Turnover, and whether the sign matches the stated rationale, are reported but do not exclude a factor. Selection runs separately inside each training window; models use those lists. A list from the full development period is kept for the final model.
+
+**Family stability** is the median, across a family's factors, of the share of calendar years whose mean IC has the sign of the whole period. Ties go to the higher median absolute IC divided by its standard deviation.
 
 ## Symbolic search
 
@@ -103,3 +123,14 @@ Opened once, after the protocol, features, models and parameters are frozen and 
 | Harvey, Liu, Zhu (2016), *Review of Financial Studies* 29(1), 5–68. [doi:10.1093/rfs/hhv059](https://doi.org/10.1093/rfs/hhv059) | Threshold of \|t\| > 3 instead of 2, plus correction across all factors tried |
 
 **How far these were checked.** The arXiv record was opened directly. For the others, titles, authors, venues and DOIs were confirmed through search results from publishers, NBER, RePEc and university repositories; DOI links could not be opened from the development environment and full texts were not read. Sources give 2016 or 2017 for the Bailey et al. issue. Formulas must be checked against the originals when implemented.
+
+## Amendments
+
+Changes to the Stage 01 draft, all made before freezing and before any result was seen:
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-27 | Label moved from close-to-close to open-to-open | Owner's Stage 03 specification |
+| 2026-12-27 | Horizons changed from 1, 5 and 21 to 5, 10 and 20 sessions | Owner's Stage 03 specification |
+| 2026-12-27 | Results split at 2011-03-11, and H5 limited to later dates | Missing dividends found in Stage 02 |
+| 2026-12-27 | Factor evaluation, selection and stability rules added | Needed before the first evaluation |

@@ -32,7 +32,7 @@ factors:
   max_count: 150
 
 labels:
-  horizons_days: [1, 5, 21]
+  horizons_days: [5, 10, 20]
   primary_horizon_days: 5
   execution_lag_days: 1
 
