@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 st.set_page_config(page_title="latentAlpha", layout="wide")
 st.title("latentAlpha")
 st.caption("Cross-sectional US equity alpha research. Research only; not investment advice.")
-st.info("Stage 01: foundation. No research results exist yet, so none are shown.")
+st.info("Stage 02: data pipeline. No research results exist yet, so none are shown.")
 
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")
@@ -42,6 +42,15 @@ figure.update_layout(
     yaxis_title="Securities",
 )
 st.plotly_chart(figure)
+
+quality = json.loads((ROOT / "artifacts/data_quality/research.json").read_text(encoding="utf-8"))
+st.subheader("Validated panel")
+st.warning("Returns exclude dividends before March 2011 and include them afterwards.")
+left, middle, right = st.columns(3)
+left.metric("Rows in panel", f"{quality['panel']['rows']:,}")
+middle.metric("Rows quarantined", f"{quality['quarantined_rows']:,}")
+right.metric("Stocks ever in universe", quality["universe"]["distinct_securities"])
+st.dataframe(quality["checks"], hide_index=True)
 
 st.subheader("Configuration profiles")
 for column, name in zip(st.columns(2), ("demo", "research"), strict=True):

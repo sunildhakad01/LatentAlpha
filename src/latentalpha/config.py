@@ -38,9 +38,17 @@ class UniverseConfig(_Strict):
     reform_every_days: Positive
     liquidity_lookback_days: Positive
     min_history_days: Positive
+    max_missing_days: Annotated[int, Field(ge=0, le=10)]
+    eligible_security_types: tuple[Literal["unclassified", "share_class"], ...] = Field(
+        min_length=1
+    )
+    # Share classes whose tickers do not reveal the link. Only the most liquid is held.
+    share_class_groups: dict[str, tuple[str, ...]]
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        if self.liquidity_lookback_days <= self.max_missing_days:
+            raise ValueError("universe.max_missing_days must be below liquidity_lookback_days")
         if self.min_securities > self.max_securities:
             raise ValueError("universe.min_securities exceeds max_securities")
         if self.min_history_days < self.liquidity_lookback_days:
@@ -99,6 +107,11 @@ class DiscoveryConfig(_Strict):
     max_depth: Annotated[int, Field(gt=0, le=4)]
 
 
+class FundamentalsConfig(_Strict):
+    # Cannot be enabled until historical symbol-to-CIK links are verified (ADR-019).
+    enabled: Literal[False]
+
+
 class CostConfig(_Strict):
     """One-way cost scenarios. The zero-cost case is never reported alone."""
 
@@ -124,6 +137,7 @@ class ResearchConfig(_Strict):
     seed: Annotated[int, Field(ge=0)]
     data: DataConfig
     universe: UniverseConfig
+    fundamentals: FundamentalsConfig
     factors: FactorConfig
     labels: LabelConfig
     validation: ValidationConfig

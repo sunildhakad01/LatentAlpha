@@ -11,7 +11,7 @@ from pathlib import Path
 
 import polars as pl
 
-from latentalpha.data.kaggle_us import integrity_flags, scan_raw_files
+from latentalpha.data.kaggle_us import scan_raw_files
 
 # Large US companies that stopped trading before the 2017-11 snapshot.
 DELISTED_PROBES = {
@@ -23,6 +23,19 @@ DELISTED_PROBES = {
     "emc": "EMC",
     "java": "Sun Microsystems",
     "yhoo": "Yahoo (file exists under successor ticker aaba)",
+}
+
+
+UPPER, LOWER = 1 + 1e-4, 1 - 1e-4
+INTEGRITY_FLAGS = {
+    "high_below_low": pl.col("high") < pl.col("low"),
+    "open_or_close_outside_range": (
+        (pl.max_horizontal("open", "close") > pl.col("high") * UPPER)
+        | (pl.min_horizontal("open", "close") < pl.col("low") * LOWER)
+    ),
+    "non_positive_price": pl.min_horizontal("open", "high", "low", "close") <= 0,
+    "non_positive_volume": pl.col("volume") <= 0,
+    "weekend_date": pl.col("date").dt.weekday() > 5,
 }
 
 
@@ -84,7 +97,7 @@ def main(root: Path, out: Path) -> None:
         ),
         "duplicate_ticker_dates": df.height - df.select("ticker", "date").n_unique(),
         "integrity_violations": {
-            k: int(df.select(e.sum()).item()) for k, e in integrity_flags().items()
+            k: int(df.select(e.sum()).item()) for k, e in INTEGRITY_FLAGS.items()
         },
         "absolute_daily_return_above_50pct": int(
             (returns.is_finite() & (returns.abs() > 0.5)).sum()

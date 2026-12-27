@@ -6,7 +6,7 @@ Checked on 2026-12-27. "Verified" means tested directly from the development env
 |---|---|---|---|---|
 | Kaggle US stocks | Primary prices and volumes | Verified; no login needed | Treat as **not allowed** | Usable, with serious limits |
 | Kenneth French library | Risk factors, trading calendar | Verified; no login needed | **Prohibited** by its terms | Usable |
-| SEC `data.sec.gov` | Filings and fundamentals | Verified | Not reviewed | Usable for later work |
+| SEC `data.sec.gov` | Company fundamentals | Verified | Not reviewed | Adapter built; optional, not joined to prices |
 | SEC `www.sec.gov` | Ticker-to-CIK file | **Refused** (HTTP 403) | Not reviewed | Needs contact details |
 | yfinance | Optional personal adapter | Not implemented | Not allowed | Deferred |
 
@@ -58,9 +58,45 @@ Tickers are those in use in 2017. Yahoo's history, for example, appears under `a
 
 ### Limitation 4: back-adjusted prices
 
-Prices are adjusted using splits and dividends that happened later, so an absolute price level contains future information. A "price above $5" filter would leak.
+Prices are adjusted using splits and dividends that happened later, so an absolute price level contains future information. A "price above $5" filter would leak. Prices are research proxies, not prices anyone could have traded at. No unadjusted prices or corporate-action records are available, and none are invented.
 
-Dollar volume appears safe. For AAPL on 2014-06-06, close × volume was within about 0.1% of the same product from a second vendor (Financial Modeling Prep). This suggests volume is adjusted inversely to price. It is one check on one stock; Stage 02 must extend it.
+### Limitation 5: dividends are missing before about March 2011
+
+**The publisher says prices are adjusted for dividends. That is only true from about March 2011.** Kaggle prices were compared with a second vendor (Financial Modeling Prep) around ex-dividend dates:
+
+| Security | Ex-dividend date | Dividend reflected? |
+|---|---|---|
+| XOM | November 2010 | No |
+| KO | November 2010 | No |
+| SPY | December 2010 | No |
+| XOM | February 2011 | No |
+| KO | 2011-03-11 | Yes |
+| SPY | 2011-03-18 | Yes |
+| SPY | 2014-09-19 | Yes |
+
+SPY's adjustment factor is the same in March 2006 and March 2010, although it paid dividends throughout. From March 2006 to September 2014, growth in SPY, KO, MSFT, XOM and JPM falls short of dividend-adjusted growth by 1.1 to 1.7% a year.
+
+Returns before 2011-03-11 therefore exclude dividends, and later ones include them. Splits are handled throughout. The change was tested on three securities and is assumed to apply to all. `adjustment_status` marks each row:
+
+| Value | Meaning |
+|---|---|
+| `split_adjusted_dividends_not_reflected` | Before 2011-03-11: price return |
+| `split_and_dividend_adjusted` | From 2011-03-11: total return |
+
+Never add dividends to later returns: that would count them twice.
+
+### Traded value
+
+Close × volume is safe for ranking liquidity. On 2008-10-01 it matched the second vendor within 0.2% for all 14 stocks that could be compared, including Citigroup and GE, which had reverse splits later. AAPL and SPY also matched in 2014.
+
+Two universe members are clear exceptions, where the source appears to have adjusted volume twice for a split:
+
+| Security | Period | Error | Effect on universe |
+|---|---|---|---|
+| AIG | About September 2008 to June 2009 | Traded value about 20 times too low | Absent for three quarters, probably wrongly |
+| BRK-B | Before the January 2010 split | Traded value about 30 to 50 times too high | Ranked near the top; might not qualify on true volume |
+
+They are left as they are. Volume-based factors for both are unreliable in those periods.
 
 ### Licence
 
@@ -84,9 +120,16 @@ These factors are built from CRSP data that includes delisted companies, while t
 
 `data.sec.gov` submissions and XBRL endpoints returned data without a key. `www.sec.gov` returned "Request Rate Threshold Exceeded" to a client that gave no contact details. The SEC [asks clients to declare a user agent](https://www.sec.gov/os/accessing-edgar-data) with a name and email, and limits traffic to 10 requests per second.
 
-No personal email was sent. The Stage 02 client should read the value from a `LATENTALPHA_SEC_USER_AGENT` environment variable that each user sets.
+No personal email was sent. The client requires a `LATENTALPHA_SEC_USER_AGENT` environment variable and sends at most two requests per second.
 
-Fundamentals are not in the first factor set. If added, values must be dated by filing date, not fiscal period end.
+**Adapter.** `latentalpha.data.edgar` stores revenue, net income, assets, liabilities, equity and operating cash flow with their filing date, period, accession number and form. A filing becomes usable at the next session's open. The first reported value for a period is kept; restatements are stored but never replace it. For example, after Apple's restated 10-K/A of January 2010, the join still returns the revenue filed in October 2009.
+
+**Limits.**
+
+- Structured data starts in 2009, so nothing is available for earlier decisions.
+- The first *structured* report of an older period can be a later comparative. This delays information but does not leak it.
+- Companies change tags, and three tags are combined for revenue. Coverage varies by company.
+- No historical ticker-to-CIK mapping is verified. Configuration does not allow fundamentals to be enabled.
 
 ## yfinance
 

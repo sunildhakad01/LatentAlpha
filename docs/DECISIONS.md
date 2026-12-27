@@ -16,7 +16,7 @@ Research and development share `uv.lock`. CI installs with `--locked`, so an out
 Pydantic models reject unknown keys and unsafe values. Shuffled validation, a zero execution lag, zero-cost-only reporting and budgets above the agreed caps cannot be expressed. Each configuration has a SHA-256 fingerprint.
 
 ### ADR-005: Kaggle data accepted for development, with limited claims
-It is the only approved price source, downloads without login and passes integrity checks well enough to use. It contains no delisted companies, so absolute performance claims are barred. *Needs owner confirmation.*
+It is the only approved price source, downloads without login and passes integrity checks well enough to use. It contains no delisted companies, so absolute performance claims are barred. *Accepted by the owner on 2026-12-27.*
 
 ### ADR-006: Separate dashboard dependencies
 Streamlit Cloud would otherwise install the full research environment from the root `uv.lock`. A three-package `dashboard/requirements.txt` takes priority. A test keeps its versions equal to the lock.
@@ -44,3 +44,30 @@ Tags can be moved; commit hashes cannot. The workflow has read-only permissions.
 
 ### ADR-014: yfinance deferred
 It is optional and nothing needs it yet, so no unused dependency or adapter was added.
+
+### ADR-015: Dataset pinned by checksum
+The archive must match one SHA-256 value. Files are written under a temporary name and renamed only once verified, because an interrupted copy otherwise looks complete. This happened during development.
+
+### ADR-016: Quarantine, never repair
+Rows that break a rule move to `quarantine.parquet` with a reason. Nothing is corrected or forward-filled. Rules use only the row itself: misplaced decimals such as a 0.90 close against an 89.84 low are caught the same day, so cleaning needs no future prices.
+
+### ADR-017: Large moves are reported, not removed
+Moves above 50% inside the universe were listed and reviewed: all ten fall on known 2007–2009 financial-crisis dates. Removing such rows automatically would delete real events.
+
+### ADR-018: Dataset-scoped security identifiers
+`security_id` is `kus:<file name>`. It is stable within one dataset version and is not a permanent identifier. Types come from ticker suffixes, so unsuffixed foreign listings and closed-end funds remain "unclassified" and eligible.
+
+### ADR-019: Fundamentals cannot be enabled yet
+Joining by today's ticker would attach the wrong company to some past dates. The configuration accepts only `enabled: false` until historical links are verified.
+
+### ADR-020: First-reported fundamentals
+A restatement never replaces the first value, even after it is published. This follows the project brief. It ignores information that real investors would have had, but it cannot leak.
+
+### ADR-021: Holdout hidden by default
+`store.connect` filters dated tables to before 2016-01-04 unless `include_holdout=True`, and the stored universe stops there. Data-quality counts cover all dates, but use no returns as results.
+
+### ADR-022: Dividend gap marked, not filled
+Rebuilding pre-2011 dividends would need corporate-action records that no approved source provides. Rows are labelled and the protocol limits which tests cross the boundary.
+
+### ADR-023: Demo memory budget raised from 2 GB to 8 GB
+Choosing the 30 most liquid stocks requires reading all of them. The demo build was measured at about 5 GB.

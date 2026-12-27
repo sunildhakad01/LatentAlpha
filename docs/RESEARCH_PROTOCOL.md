@@ -14,7 +14,8 @@ Survivorship limits what may be claimed. Conclusions apply to this survivor samp
 |---|---|---|
 | Sample | 2005-02-25 to 2017-11-10 | First date with a broad cross-section |
 | Universe | Top 200 by trailing 63-day median dollar volume | Liquid names; uses past data only |
-| Eligibility | 252 days of history | Supports one-year factors |
+| Eligibility | 252 days of history and a price on the formation date, allowing 3 missing days; no preferred shares, warrants, units or ETFs; one share class per company | Supports one-year factors |
+| First membership | 2006-02-27 | After one year of history |
 | Re-formation | Every 63 trading days | Limits turnover from membership changes |
 | Label | Return from close *t+1* to close *t+1+h* | A signal at close *t* cannot trade at that close |
 | Horizons | 1, 5 and 21 days; **5 is primary** | Tests H4 without choosing the best horizon afterwards |
@@ -39,6 +40,14 @@ Folds on the actual trading calendar, before the first year is lost to factor wa
 Factor selection, preprocessing, Optuna tuning and genetic search all happen inside each training window, using a later part of that window for inner validation. Test windows only score.
 
 **Known gap:** the 2008 crisis falls in training data only. H4 can compare calm and volatile periods, but cannot test crisis behaviour out of sample.
+
+## Return convention
+
+Returns exclude dividends before 2011-03-11 and include them afterwards ([details](DATA_SOURCES.md)). So:
+
+- Rank IC (H1 to H4) is reported for all test dates and separately on each side of that date. The missing dividends are small next to weekly price moves, but they fall more on high-yield stocks.
+- Risk-adjusted alpha (H5) uses test dates from 2011-03-11 only, because the French factors include dividends throughout.
+- SPY has the same convention as the stocks, so it is a valid like-for-like comparison. It is **not** a total-return benchmark before that date.
 
 ## Hypotheses and decision rules
 

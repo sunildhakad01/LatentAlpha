@@ -1,0 +1,131 @@
+{
+  "dataset_version": "3+d9317c8fb2d6",
+  "profile": "demo",
+  "config_sha256": "a1265e5be5fdd8a793040b2304505a27ac22bf7821c347bf0e4a20472936d10b",
+  "raw_stock_files": 7195,
+  "raw_rows": 14887665,
+  "panel": {
+    "rows": 14887471,
+    "securities": 7163,
+    "sessions": 14063,
+    "first_session": "1962-01-02",
+    "last_session": "2017-11-10"
+  },
+  "security_files_by_type": {
+    "called": 23,
+    "etf": 1344,
+    "preferred": 471,
+    "share_class": 37,
+    "unclassified": 6618,
+    "unit": 7,
+    "warrant": 39
+  },
+  "quarantined_rows": 194,
+  "quarantine_reasons": {
+    "invalid_ohlc": 109,
+    "not_a_session": 57,
+    "non_positive_price": 28
+  },
+  "checks": [
+    {
+      "name": "duplicate_security_date",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "inconsistent_identifiers",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "wrong_availability_time",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "missing_value",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "not_a_session",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "non_positive_price",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "invalid_ohlc",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "negative_volume",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
+      "name": "missing_sessions",
+      "severity": "warning",
+      "failures": 372402,
+      "detail": "security-days absent inside a listing, in 5188 securities; never filled"
+    },
+    {
+      "name": "gap_over_5_sessions",
+      "severity": "warning",
+      "failures": 904,
+      "detail": "securities"
+    },
+    {
+      "name": "short_history",
+      "severity": "warning",
+      "failures": 984,
+      "detail": "securities with fewer than 252 rows"
+    },
+    {
+      "name": "zero_volume",
+      "severity": "warning",
+      "failures": 24624,
+      "detail": "rows with a price but no trading"
+    },
+    {
+      "name": "daily_move_over_50pct",
+      "severity": "warning",
+      "failures": 3589,
+      "detail": "rows; real events and possible errors"
+    },
+    {
+      "name": "traded_value_shift_over_10x",
+      "severity": "warning",
+      "failures": 210,
+      "detail": "securities with a lasting tenfold change at over $10M a day"
+    }
+  ],
+  "universe": {
+    "formations": 20,
+    "first_effective": "2011-01-03",
+    "last_effective": "2015-12-31",
+    "members_min": 30,
+    "members_max": 30,
+    "distinct_securities": 62,
+    "lowest_median_dollar_volume": 444320941
+  },
+  "benchmark_included": true,
+  "performance": {
+    "build_seconds": 14.7,
+    "peak_rss_mb": 5103,
+    "store_mb": 248.5,
+    "store_files": 60
+  }
+}

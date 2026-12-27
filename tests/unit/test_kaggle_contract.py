@@ -1,40 +1,87 @@
-"""Rows below are hand-written format fixtures, not market data."""
-
+import polars as pl
 import pytest
 
-from latentalpha.data.kaggle_us import integrity_flags, scan_raw_files
+from latentalpha.data import kaggle_us
+from latentalpha.data.panel import PANEL_COLUMNS, build_panel
+from latentalpha.data.securities import build_metadata, classify
 
-HEADER = "Date,Open,High,Low,Close,Volume,OpenInt\n"
-
-
-def test_reads_canonical_columns_and_skips_empty_files(tmp_path):
-    good, empty = tmp_path / "zz-a.us.txt", tmp_path / "empty.us.txt"
-    good.write_text(HEADER + "2010-01-04,10,11,9,10.5,100,0\n")
-    empty.touch()
-    df = scan_raw_files([good, empty]).collect()
-    assert df.columns == ["ticker", "date", "open", "high", "low", "close", "volume"]
-    assert df["ticker"].to_list() == ["zz-a"]
+GOOD = "2015-12-01,10,11,9,10.5,100,0"
 
 
-def test_rejects_unexpected_header(tmp_path):
+def test_csv_ingestion_produces_the_standard_schema(write_csv):
+    panel, quarantine = build_panel([write_csv("zz-a", [GOOD]), write_csv("empty", [])])
+    assert tuple(panel.columns) == PANEL_COLUMNS
+    assert quarantine.is_empty()
+    row = panel.row(0, named=True)
+    assert (row["security_id"], row["symbol"], row["close"], row["volume"]) == (
+        "kus:zz-a",
+        "ZZ-A",
+        10.5,
+        100,
+    )
+    assert row["dataset_version"] == kaggle_us.DATASET_VERSION
+
+
+def test_unexpected_header_is_rejected(tmp_path):
     path = tmp_path / "zz.us.txt"
-    path.write_text("Date,Close\n2010-01-04,10\n")
+    path.write_text("Date,Close\n2015-12-01,10\n")
     with pytest.raises(ValueError, match="unexpected header"):
-        scan_raw_files([path])
+        build_panel([path])
 
 
 @pytest.mark.parametrize(
-    ("row", "flag"),
+    ("row", "reason"),
     [
-        ("2010-01-04,10,9,11,10,100,0", "high_below_low"),
-        ("2010-01-04,10,11,9,12,100,0", "open_or_close_outside_range"),
-        ("2010-01-04,10,11,0,10,100,0", "non_positive_price"),
-        ("2010-01-04,10,11,9,10,0,0", "non_positive_volume"),
-        ("2010-01-02,10,11,9,10,100,0", "weekend_date"),
+        ("2015-12-02,10,9,11,10,100,0", "invalid_ohlc"),
+        ("2015-12-02,90.6,90.8,89.8,0.9,100,0", "invalid_ohlc"),  # misplaced decimal point
+        ("2015-12-02,10,11,0,10,100,0", "non_positive_price"),
+        ("2015-12-02,10,11,9,10,-1,0", "negative_volume"),
+        ("2015-12-02,10,11,9,,100,0", "missing_value"),
+        ("2015-12-05,10,11,9,10,100,0", "not_a_session"),  # Saturday
+        ("2015-12-25,10,11,9,10,100,0", "not_a_session"),  # Christmas
     ],
 )
-def test_integrity_flags_fire(tmp_path, row, flag):
-    path = tmp_path / "zz.us.txt"
-    path.write_text(HEADER + row + "\n2010-01-05,10,11,9,10,100,0\n")
-    flags = scan_raw_files([path]).select(**integrity_flags()).collect()
-    assert flags[flag].to_list() == [True, False]
+def test_bad_rows_are_quarantined_with_a_reason(write_csv, row, reason):
+    later = "2015-12-28,10,11,9,10,100,0"
+    panel, quarantine = build_panel([write_csv("zz", [GOOD, row, later])])
+    assert quarantine["reasons"].to_list() == [reason]
+    assert panel.height + quarantine.height == 3  # no raw row is lost
+
+
+def test_dividend_convention_is_marked_on_each_row(write_csv):
+    rows = ["2011-03-10,10,11,9,10,1,0", "2011-03-11,10,11,9,10,1,0"]
+    panel, _ = build_panel([write_csv("zz", rows)])
+    assert panel["adjustment_status"].to_list() == [
+        kaggle_us.STATUS_PRICE_RETURN,
+        kaggle_us.STATUS_TOTAL_RETURN,
+    ]
+
+
+@pytest.mark.parametrize(
+    ("folder", "ticker", "expected"),
+    [
+        ("Stocks", "aapl", "unclassified"),
+        ("Stocks", "brk-b", "share_class"),
+        ("Stocks", "bac_l", "preferred"),
+        ("Stocks", "mtl_", "preferred"),
+        ("Stocks", "bac-ws-a", "warrant"),
+        ("Stocks", "cic-u", "unit"),
+        ("Stocks", "jpm_d-cl", "called"),
+        ("ETFs", "spy", "etf"),
+    ],
+)
+def test_security_classification(folder, ticker, expected):
+    frame = pl.DataFrame({"f": [folder], "t": [ticker]})
+    assert frame.select(classify(pl.col("f"), pl.col("t"))).item() == expected
+
+
+def test_share_classes_resolve_to_one_issuer_and_empty_files_are_listed():
+    tickers = ["goog", "googl", "brk-a", "brk-b", "gone"]
+    files = pl.DataFrame({"folder": ["Stocks"] * 5, "ticker": tickers})
+    coverage = pl.DataFrame({"security_id": [f"kus:{t}" for t in tickers[:4]], "rows": [1] * 4})
+    meta = build_metadata(files, coverage, {"ALPHABET": ("GOOG", "GOOGL")})
+    groups = dict(meta.select("symbol", "issuer_group").rows())
+    assert groups["GOOG"] == groups["GOOGL"] == "ALPHABET"
+    assert groups["BRK-A"] == groups["BRK-B"] == "BRK"
+    assert meta.filter(pl.col("symbol") == "GONE")["rows"].item() is None
+    assert meta["cik"].null_count() == 5

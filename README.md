@@ -4,7 +4,7 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 01, foundation.** There are no research results yet. The data pipeline starts in Stage 02.
+**Status: Stage 02, data pipeline.** The price panel and stock universe are built and validated. There are no research results yet.
 
 > **Read this before trusting any future result.** The source dataset holds only companies still trading in 2017. Failed and acquired companies are missing, so results describe survivors and are not achievable historical returns. See [data sources](docs/DATA_SOURCES.md).
 
@@ -26,12 +26,27 @@ uv run streamlit run dashboard/app.py
 
 No account, API key or market data is needed for any of these.
 
+## Build the data
+
+About 2 GB of disk and 5 GB of memory are needed. The first command downloads 516 MB from Kaggle without a login.
+
+```bash
+uv run latentalpha-data acquire
+```
+
+```bash
+uv run latentalpha-data build
+```
+
+If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. Optional extras are `latentalpha-data factors` and `latentalpha-data fundamentals <CIK>`; the second needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
+
 ## Documentation
 
 | Document | Contents |
 |---|---|
 | [Research protocol](docs/RESEARCH_PROTOCOL.md) | Hypotheses, tests, validation design, literature |
 | [Data sources](docs/DATA_SOURCES.md) | What was verified, licences, known defects |
+| [Data quality](docs/DATA_QUALITY.md) | Measured size, coverage, failures and universe |
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow, compute and storage budgets |
 | [Decisions](docs/DECISIONS.md) | Engineering decisions and reasons |
 | [Risk register](docs/RISK_REGISTER.md) | Risks and controls |

@@ -18,7 +18,7 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | Module | Responsibility | Exists now |
 |---|---|---|
 | `config` | Strict typed settings and fingerprint | Yes |
-| `data` | Source contracts, acquisition, point-in-time universe | Raw-file contract only |
+| `data` | Acquisition, panel, quality checks, universe, DuckDB access, French and SEC adapters | Yes |
 | `validation` | Purged walk-forward splits, holdout protection | Splits |
 | `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Boundary only |
 | `models` | Momentum, linear and LightGBM models | Boundary only |
@@ -27,6 +27,25 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | `explainability`, `monitoring` | SHAP; decay and regime diagnostics | Boundary only |
 
 "Boundary only" means a package with a one-line statement of responsibility and no code.
+
+## Data store
+
+Built by `latentalpha-data` under `data/`, which Git ignores.
+
+| Path | Contents |
+|---|---|
+| `raw/` | Verified archive, `manifest.json` with provenance, cached SEC responses |
+| `extracted/<checksum>/` | Source CSV files |
+| `store/<profile>/panel/year=*/` | Daily panel, sorted by security and date within each year |
+| `store/<profile>/securities.parquet` | One row per source file, with type and coverage |
+| `store/<profile>/universe.parquet` | Membership periods, up to the holdout |
+| `store/<profile>/quarantine.parquet` | Rejected rows and reasons |
+| `store/<profile>/benchmark.parquet` | SPY, in the same schema |
+| `store/french/`, `store/fundamentals.parquet` | Risk factors; SEC facts |
+
+`latentalpha.data.store.connect` opens these as DuckDB views and hides the holdout. A build replaces the previous store only after every critical check passes.
+
+`available_at` is the session's closing time in UTC, including early closes. Decisions made at that moment trade no earlier than the next session.
 
 ## Rules between layers
 

@@ -7,15 +7,34 @@ not a permanent identifier, and the set contains no security delisted before the
 from __future__ import annotations
 
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 import polars as pl
 
+SOURCE = "kaggle_us_stocks"
 ARCHIVE_URL = (
     "https://www.kaggle.com/api/v1/datasets/download/"
     "borismarjanovic/price-volume-data-for-all-us-stocks-etfs"
 )
 ARCHIVE_SHA256 = "d9317c8fb2d63b9b00db5f933b6c9639d2bf7ea3b918169bb5cec5903dce85a1"
+DATASET_VERSION = f"3+{ARCHIVE_SHA256[:12]}"
+PROVENANCE = {
+    "source": SOURCE,
+    "title": "Huge Stock Market Dataset (Boris Marjanovic, Kaggle)",
+    "page": "https://www.kaggle.com/borismarjanovic/price-volume-data-for-all-us-stocks-etfs/",
+    "license_declared": "CC0: Public Domain (declared by uploader; original source not named)",
+    "redistribution": "not permitted by project policy: origin rights unverified",
+    "adjustment": "prices back-adjusted for splits throughout, but for dividends only from about "
+    "2011-03, contrary to the publisher's description; volume adjusted inversely, so "
+    "close * volume approximates traded value",
+}
+# Measured against a second vendor on ex-dividend dates of SPY, KO and XOM: none is
+# reflected up to 2011-02-09, and all tested are from 2011-03-11. Returns before this
+# date therefore exclude dividends. See docs/DATA_SOURCES.md.
+DIVIDENDS_REFLECTED_FROM = date(2011, 3, 11)
+STATUS_PRICE_RETURN = "split_adjusted_dividends_not_reflected"
+STATUS_TOTAL_RETURN = "split_and_dividend_adjusted"
 
 RAW_SCHEMA = {
     "Date": pl.Date,
@@ -27,7 +46,7 @@ RAW_SCHEMA = {
     "OpenInt": pl.Int64,
 }
 PRICE_COLUMNS = ("open", "high", "low", "close")
-_RELATIVE_TOLERANCE = 1e-4  # stored prices are rounded, so allow rounding-sized breaches
+SUFFIX = ".us.txt"
 
 
 def scan_raw_files(paths: Sequence[Path]) -> pl.LazyFrame:
@@ -47,18 +66,3 @@ def scan_raw_files(paths: Sequence[Path]) -> pl.LazyFrame:
         *(pl.col(c.capitalize()).alias(c) for c in PRICE_COLUMNS),
         pl.col("Volume").alias("volume"),
     )
-
-
-def integrity_flags() -> dict[str, pl.Expr]:
-    """Row-level integrity violations, keyed by name. True means the row is suspect."""
-    upper, lower = 1 + _RELATIVE_TOLERANCE, 1 - _RELATIVE_TOLERANCE
-    return {
-        "high_below_low": pl.col("high") < pl.col("low"),
-        "open_or_close_outside_range": (
-            (pl.max_horizontal("open", "close") > pl.col("high") * upper)
-            | (pl.min_horizontal("open", "close") < pl.col("low") * lower)
-        ),
-        "non_positive_price": pl.min_horizontal(*PRICE_COLUMNS) <= 0,
-        "non_positive_volume": pl.col("volume") <= 0,
-        "weekend_date": pl.col("date").dt.weekday() > 5,
-    }

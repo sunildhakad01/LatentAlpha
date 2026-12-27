@@ -10,6 +10,8 @@ dependencies = [
     "cvxpy>=1.10",
     "deap>=1.4.4",
     "duckdb>=2.0",
+    "exchange-calendars>=4.13.4",
+    "httpx>=0.29.0",
     "lightgbm>=4.7",
     "numpy>=2.4,<2.5",
     "optuna>=5.1",
@@ -26,6 +28,9 @@ dependencies = [
     "streamlit>=1.69",
 ]
 
+[project.scripts]
+latentalpha-data = "latentalpha.data.cli:main"
+
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
 
@@ -38,6 +43,7 @@ packages = ["src/latentalpha"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
 addopts = "-ra --strict-markers --import-mode=importlib"
 markers = ["network: contacts an external data source; excluded from CI"]
 
