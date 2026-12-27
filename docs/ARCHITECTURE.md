@@ -20,9 +20,9 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | `config` | Strict typed settings and fingerprint | Yes |
 | `data` | Acquisition, panel, quality checks, universe, DuckDB access, French and SEC adapters | Yes |
 | `validation` | Purged walk-forward splits, holdout protection | Splits |
-| `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Boundary only |
-| `models` | Momentum, linear and LightGBM models | Boundary only |
-| `statistics` | IC inference, multiple testing, overfitting | Boundary only |
+| `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Yes |
+| `models` | Momentum, linear and LightGBM models | Yes |
+| `statistics` | IC inference, multiple testing, overfitting | Yes, except overfitting |
 | `portfolio`, `backtesting` | Constrained weights; cost-aware simulation | Boundary only |
 | `explainability`, `monitoring` | SHAP; decay and regime diagnostics | Boundary only |
 
@@ -118,3 +118,16 @@ Measured on 4 cores and 16 GB, the same shape as a public GitHub runner. The ben
 - Dependency files beside the entrypoint take priority over the root, so `dashboard/requirements.txt` is used and `uv.lock` is not.
 - The person deploying needs admin rights on the repository.
 - Apps sleep after 12 hours without visitors. Resource limits are dated February 2024 and may change.
+
+## Symbolic discovery
+
+`latentalpha-discover` needs the split manifest and model parameters from the model comparison. It searches the first training window, freezes the result, then compares on the validation years.
+
+| Output | Contents | Location |
+|---|---|---|
+| `symbolic_factor_values.parquet` | Value of each kept expression for every stock and session | `data/research/<profile>/`, local only |
+| `discovered_expressions.json` | Kept expressions with their metrics, search settings, counts, controls and the H3 decision | `artifacts/public/discovery/` |
+| `candidate_statistics`, `evolution_history`, `symbolic_model_metrics` (Parquet) | Every distinct candidate; progress of all 28 searches; model comparison | `artifacts/public/discovery/` |
+| `symbolic_discovery_report.md` | Generated report | `artifacts/public/discovery/` |
+
+It takes 9 to 11 minutes with four single-threaded workers: about 1.9 GB for the main process and 1.4 GB per worker. The main search alone takes about a minute.

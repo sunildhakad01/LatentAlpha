@@ -28,3 +28,5 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R22 | Factors come from published research already filtered for success | H | M | Untouched holdout; no claim beyond the correction made | Accepted |
 | R23 | The momentum candidate benefits from survivorship | M | H | Warning on every figure; later stages compare against it, not against zero | Open: cannot be measured with this data |
 | R24 | NDCG rewards models that merely pick volatile stocks | H | M | NDCG is supplementary; the report shows best and worst shares of the top decile | Observed with LambdaRank |
+| R25 | Evolutionary search fits noise or one market regime | Certain | H | Search years separate from test years; noise controls; all attempts counted | Observed: average IC fell from 0.028 to 0.003 |
+| R26 | A value depends on whether later data exists, not on its content | L | H | Values computed for the whole universe; test covers members without a label | Found and fixed in Stage 05 (ADR-042) |

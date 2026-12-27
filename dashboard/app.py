@@ -31,6 +31,14 @@ st.info(
     f"Stage 04: model comparison. LightGBM {outcome} the simple models on 2011 to 2014. "
     f"Candidate kept: {experiment['decision']['candidate']}."
 )
+discovery = json.loads(
+    (ROOT / "artifacts/public/discovery/discovered_expressions.json").read_text(encoding="utf-8")
+)
+outcome = "helped" if discovery["decision"]["h3_supported"] else "did not reliably help"
+st.info(
+    f"Stage 05: symbolic discovery. {discovery['counts']['attempted']:,} candidates were "
+    f"attempted. The expressions kept {outcome} on 2011 to 2014."
+)
 
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")

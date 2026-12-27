@@ -6,6 +6,7 @@ from pathlib import Path
 import polars as pl
 
 from latentalpha.config import load_config
+from latentalpha.discovery.expression import expression_hash, parse
 from latentalpha.factors.registry import REGISTRY, VERSION
 
 ROOT = Path(__file__).parents[2]
@@ -76,4 +77,37 @@ def test_published_model_results_match_the_code_and_the_documentation():
     assert metrics["model"][0] == "momentum_12_1"
     report = (folder / "model_comparison_report.md").read_text(encoding="utf-8")
     assert "H2 is not supported" in report
+    assert "survivorship bias" in report
+
+
+def test_published_discovery_matches_the_code_and_the_documentation():
+    folder = ROOT / "artifacts/public/discovery"
+    record = json.loads((folder / "discovered_expressions.json").read_text(encoding="utf-8"))
+    config = load_config(ROOT / "configs/research.yaml")
+    assert record["config_sha256"] == config.fingerprint()
+    assert not record["uncommitted_changes"]
+    assert not record["timed_out"]
+    assert record["search_window"] == ["2006-02-27", "2010-11-22"]
+    assert record["performance"]["last_session_loaded"] < "2015-01-02"
+
+    counts = record["counts"]
+    candidates = pl.read_parquet(folder / "candidate_statistics.parquet")
+    assert counts["attempted"] == config.discovery.budget == 2060
+    assert counts["attempted"] == counts["duplicates"] + counts["distinct"]
+    assert counts["distinct"] == candidates.height == candidates["hash"].n_unique()
+    assert sum(counts["by_status"].values()) == counts["distinct"]
+    assert candidates["nodes"].max() <= 25
+    assert candidates["depth"].max() <= 4
+    for item in record["expressions"]:
+        tree = parse(item["definition"], record["input_features"])
+        assert expression_hash(tree) == item["hash"]
+
+    # README: H3 fails, and IC falls from 0.028 to 0.003.
+    assert not record["decision"]["h3_supported"]
+    assert record["decision"]["candidate"] == "momentum_12_1"
+    for part, value in (("search", 0.028), ("validation", 0.003)):
+        ics = [e[part]["mean_ic"] for e in record["expressions"]]
+        assert round(sum(ics) / len(ics), 3) == value
+    report = (folder / "symbolic_discovery_report.md").read_text(encoding="utf-8")
+    assert "H3 is not supported" in report
     assert "survivorship bias" in report
