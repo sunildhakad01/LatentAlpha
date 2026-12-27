@@ -13,8 +13,10 @@ Each stage ends with a review. No stage starts until the previous exit criteria 
 | **07 Audit and holdout** (done) | Adversarial audit, negative controls, corrections, protocol freeze, one holdout run | Met: six defects fixed; freeze committed before opening; result published although negative |
 | **08 Explanations and monitoring** (done) | SHAP and linear contributions, decay, drift, market regimes, warnings and promotion rules, dashboard page | Met: published scores reproduced exactly before explaining; no holdout prices reloaded; false-alarm rates measured; page loads files only |
 | **09 Research terminal** (done) | Nine pages in Streamlit, precomputed exploratory portfolios, checks of every file | Met: every control tested; loss of any single file handled; 16 studio portfolios equal the published ones; memory below 250 MB |
+| **10 Automation and deployment** | CI in four jobs, research and release workflows, bundles with manifests, deployment guide | Workflows run on GitHub; the clean start is tested. **Open: public address not deployed or verified** |
 
 ## What is left
 
-1. The public terminal is ready to deploy. Deployment needs the owner's account.
-2. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).
+1. The public terminal is ready but not deployed. The owner must sign in to Streamlit; the steps are in [deployment](DEPLOYMENT.md).
+2. The two manual workflows appear in GitHub's menu once they are on the default branch.
+3. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).

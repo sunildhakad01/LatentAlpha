@@ -30,7 +30,7 @@ from latentalpha.models.experiment import FAMILIES
 MANIFEST_VERSION = "1.0.0"
 MANIFEST, NOTICE = "MANIFEST.json", "NOTICE.md"
 MAX_BUNDLE_BYTES = 100_000_000
-MAX_FILE_BYTES = 2_000_000
+MAX_FILE_BYTES = 5_000_000
 VERSION_PATTERN = re.compile(r"[a-z0-9][a-z0-9.-]{0,60}")
 SECURITY_ID = re.compile(r"\bkus:[A-Za-z0-9]")
 FORBIDDEN_COLUMNS = frozenset(

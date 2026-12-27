@@ -294,3 +294,12 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 08 | Section on monitoring and explanation added | Owner's Stage 08 specification; written before the first run, knowing the holdout result |
 | 2026-12-27, Stage 08, after the first run | The regime test is repeated with the regime calendar shifted against the ICs (100 circular shifts). Episodes are counted only where a model has ICs. No threshold changed | The first run flagged 5 of 60 factors. Market spells are long, so the test may see patterns in noise |
 | 2026-12-27, Stage 09 | 80 portfolios for the terminal's Backtesting Studio: four scores, 10 to 50 names, weekly or monthly, three weightings. Development window only. 16 repeat published ones; 64 are new and add to the number of configurations tried | Owner's Stage 09 specification. Exploration only: no hypothesis, model or strategy is decided with them |
+| 2026-12-27, Stage 10 | Runs from the research workflow may use other horizons and a single model family. They are exploratory, decide no hypothesis and are logged below | Owner's Stage 10 specification |
+
+## Log of exploratory workflow runs
+
+Add a line for every run whose settings differ from the published ones, whatever its result.
+
+| Date | Run | Settings | Purpose and result |
+|---|---|---|---|
+| 2026-12-27 | [52157441347](https://github.com/sunildhakad01/LatentAlpha/actions/runs/52157441347) | demo, 10 sessions, linear models, symbolic search | Test of the workflow. It finished. Its figures were not read and support nothing |

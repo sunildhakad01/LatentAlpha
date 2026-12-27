@@ -4,7 +4,7 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 09, research terminal. The research is complete, and no reliable advantage was found.**
+**Status: Stage 10, automation and deployment. The research is complete, and no reliable advantage was found.** The terminal is ready for Streamlit Community Cloud but not deployed yet.
 
 | Hypothesis | Conclusion |
 |---|---|
@@ -139,6 +139,7 @@ If the download is blocked, get the zip yourself and add `--archive path/to/arch
 | [Data quality](docs/DATA_QUALITY.md) | Measured size, coverage, failures and universe |
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow, compute and storage budgets |
 | [Decisions](docs/DECISIONS.md) | Engineering decisions and reasons |
+| [Deployment](docs/DEPLOYMENT.md) | Workflows, releases, hosting, rollback and limits |
 | [Risk register](docs/RISK_REGISTER.md) | Risks and controls |
 | [Implementation plan](docs/IMPLEMENTATION_PLAN.md) | Stages and exit criteria |
 | [AGENTS.md](AGENTS.md) | Rules for every contributor, human or AI |

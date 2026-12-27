@@ -18,7 +18,7 @@ Pydantic models reject unknown keys and unsafe values. Shuffled validation, a ze
 ### ADR-005: Kaggle data accepted for development, with limited claims
 It is the only approved price source, downloads without login and passes integrity checks well enough to use. It contains no delisted companies, so absolute performance claims are barred. *Accepted by the owner on 2026-12-27.*
 
-### ADR-006: Separate dashboard dependencies
+### ADR-006: Separate dashboard dependencies (extended by ADR-071)
 Streamlit Cloud would otherwise install the full research environment from the root `uv.lock`. A three-package `dashboard/requirements.txt` takes priority. A test keeps its versions equal to the lock.
 
 ### ADR-007: Sample starts on 2005-02-25
@@ -206,3 +206,24 @@ The French risk-free series and SPY's daily returns may not be republished. The 
 
 ### ADR-068: Pages are files in `dashboard/views/`, opened by `st.navigation`
 Only the chosen page runs. The folder is not called `pages/`, because Streamlit would then also run its files directly, without the survivorship notice. Series use the brand's teal and blue, followed by orange and pink. Slightly darker versions of the teal and blue pass every colour-blindness and contrast check; the exact brand colours were kept, so every chart with several series also has a legend.
+
+### ADR-069: CI runs in four parallel jobs and proves the pipeline on noise
+One job could not show which kind of check failed. The end-to-end test writes invented price files and runs the same commands as the research workflow, with tiny budgets, in about 25 seconds. No market data is downloaded, so CI also works when Kaggle does not.
+
+### ADR-070: The deployed package is `dashboard/terminal`, not `latentalpha`
+The brief asks that the repository package can be imported on the server. The app only needs `terminal`, which Python finds beside `app.py`. Installing `latentalpha` would add the whole research environment of about 1.1 GB for no use. The smoke test proves both sides: the terminal works, and the research packages are absent.
+
+### ADR-071: The public requirements are exported from the lock with every indirect package
+This replaces the three lines of ADR-006. Pinning only three packages would let the server pick newer versions of the others, which nobody tested. Users of Streamlit Cloud have [reported a failure of this kind](https://discuss.streamlit.io/t/community-cloud-installs-incompatible-streamlit-starlette-versions-causing-gzipresponder-typeerror-on-startup/122128). A dependency group in `pyproject.toml` names the three direct packages, and CI compares the export with the file.
+
+### ADR-072: Research runs change only the horizon, the family and the symbolic search
+A run writes its own configuration file, so its fingerprint differs from the published one and no result can be mixed up. The holdout dates cannot be changed by an input. A single family leaves H2 undecided instead of testing it against fewer rivals. Bundles from other settings are marked exploratory on every report.
+
+### ADR-073: Releases are drafts, made in two separate jobs
+The first job builds and checks with read-only rights. The second may write, but runs no code from the repository and only creates a draft. A person publishes. So neither a mistake nor a changed file can publish something by itself.
+
+### ADR-074: Bundles hold listed files only, and their contents are searched
+A list of names is safer than a list of exclusions, because a new kind of file is refused until somebody adds it. Stock identifiers, price columns and French factor columns stop the bundle. Model files are left out: a reader would have to trust them, and the parameters are enough to train them again.
+
+### ADR-075: No data-update workflow
+The Kaggle file is frozen, French data may not be redistributed, SEC data cannot be linked to the tickers, and Yahoo does not clearly permit automated access. A scheduled job would refresh nothing that a result uses.

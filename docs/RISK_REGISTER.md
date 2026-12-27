@@ -41,3 +41,8 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R35 | Visitors pick the best portfolio in the studio and believe it | H | H | Labelled exploratory; development years only; 64 portfolios counted as tried; frozen holdout result on the same page | Controlled |
 | R36 | Rankings of real stocks are read as advice | M | H | Kept off the public site; local view labelled as historical, with the later return beside each score | Controlled |
 | R37 | The terminal shows files from different research versions | L | H | Checksums and version checks before use; test compares the manifest with the repository | Controlled |
+| R38 | A release contains restricted data | L | H | List of permitted files, search of contents, draft read by a person | Controlled |
+| R39 | Repeated runs from the workflow become an uncounted search for a good result | M | H | Started by hand; marked exploratory; each run logged in the protocol | Depends on the owner logging runs |
+| R40 | A changed package breaks the public server | M | M | Every package pinned from the lock; clean start tested in CI | Controlled |
+| R41 | Kaggle or the French library is offline during a run | M | L | Checksum; run stops with an error; private copy can be used | Accepted |
+| R42 | An input or a third-party action runs unwanted code | L | H | Inputs are fixed choices and never placed in scripts; actions pinned to commits; read-only rights | Controlled |

@@ -109,12 +109,12 @@ Measured on 4 cores and 16 GB, the same shape as a public GitHub runner. The ben
 
 ## Platforms
 
-**GitHub Actions.** Standard runners are [free for public repositories](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), with 4 vCPUs, 16 GB of memory and 14 GB of disk. Jobs stop after [6 hours](https://docs.github.com/en/actions/reference/limits). Ordinary CI downloads no market data. If the repository becomes private, runners drop to 2 vCPUs and 8 GB and use paid minutes after the free allowance.
+**GitHub Actions.** Standard runners are [free for public repositories](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), with 4 vCPUs, 16 GB of memory and 14 GB of disk. Jobs stop after [6 hours](https://docs.github.com/en/actions/reference/limits). CI downloads no market data. Workflows, limits and recovery are described in [deployment](DEPLOYMENT.md). If the repository becomes private, runners drop to 2 vCPUs and 8 GB and use paid minutes after the free allowance.
 
 **Streamlit Community Cloud.** Its [documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud) (source read at commit `d2e93fa`) sets these requirements:
 
 - Entrypoint: `dashboard/app.py`.
-- Choose **Python 3.11** in advanced settings; the default is 3.12.
+- Choose **Python 3.11** in advanced settings, because it is not the default.
 - Dependency files beside the entrypoint take priority over the root, so `dashboard/requirements.txt` is used and `uv.lock` is not.
 - The person deploying needs admin rights on the repository.
 - Apps sleep after 12 hours without visitors. Resource limits are dated February 2024 and may change.
