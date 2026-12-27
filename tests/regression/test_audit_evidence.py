@@ -5,7 +5,7 @@ from pathlib import Path
 
 import polars as pl
 
-from latentalpha.config import load_config
+from latentalpha.config import load_config, load_portfolio_config
 from latentalpha.discovery.expression import expression_hash, parse
 from latentalpha.factors.registry import REGISTRY, VERSION
 
@@ -111,3 +111,38 @@ def test_published_discovery_matches_the_code_and_the_documentation():
     report = (folder / "symbolic_discovery_report.md").read_text(encoding="utf-8")
     assert "H3 is not supported" in report
     assert "survivorship bias" in report
+
+
+def test_published_portfolio_results_match_the_code_and_the_documentation():
+    folder = ROOT / "artifacts/public/portfolio"
+    record = json.loads((folder / "risk_metrics.json").read_text(encoding="utf-8"))
+    settings = load_portfolio_config(ROOT / "configs/portfolio.yaml")
+    assert record["config_sha256"] == load_config(ROOT / "configs/research.yaml").fingerprint()
+    assert record["portfolio_config_sha256"] == settings.fingerprint()
+    assert not record["uncommitted_changes"]
+    assert record["performance"]["last_session_loaded"] < "2015-01-02"
+    assert record["configurations_simulated"] == 24
+
+    # Published curves reproduce the published metrics, and SPY prices are not among them.
+    curves = pl.read_parquet(folder / "equity_curves.parquet")
+    assert "spy" not in curves["portfolio"].unique()
+    assert curves["portfolio"].n_unique() == 25
+    for (name,), curve in curves.sort("session_date").group_by("portfolio"):
+        total = curve["net_value"][-1] - 1
+        assert abs(total - record["portfolios"][name]["cumulative_return"]) < 1e-6
+
+    # README: the choice, its returns and the hypotheses.
+    assert record["selected"] == "momentum_12_1|top_10"
+    rounded = {k: round(v["cagr"], 3) for k, v in record["portfolios"].items()}
+    assert rounded["momentum_12_1|top_10"] == 0.231
+    assert (rounded["universe_equal_weight"], rounded["spy"]) == (0.12, 0.153)
+    active = record["portfolios"][record["selected"]]["active_return"]
+    assert (round(active["ci_low"], 3), round(active["ci_high"], 3)) == (-0.048, 0.287)
+    assert not record["h4"]["supported"]
+    assert record["h5"]["supported"]
+    assert not record["h5"]["supported_by_risk_exposure"]
+    factors = json.loads((folder / "factor_attribution.json").read_text(encoding="utf-8"))
+    for model in ("three_factor", "five_factor_momentum"):
+        found = factors["portfolios"]
+        assert all(v[model].get("alpha_q_bh", 1) > 0.05 for v in found.values())
+    assert "survivorship bias" in (folder / "portfolio_report.md").read_text(encoding="utf-8")

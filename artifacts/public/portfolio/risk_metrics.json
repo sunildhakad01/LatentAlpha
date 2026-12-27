@@ -1,0 +1,1102 @@
+{
+ "dataset_version": "3+d9317c8fb2d6",
+ "registry_version": "1.0.0",
+ "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
+ "portfolio_config_sha256": "4c640f62a93afcaa5dab27b89434605c763ae6ff05ab33c7808bddbc9219a140",
+ "git_commit": "4fd24cf617811b15d38b044516d3da4613737b52",
+ "uncommitted_changes": false,
+ "return_type": "adjusted_price_research_return",
+ "window": [
+  "2011-01-10",
+  "2014-12-31"
+ ],
+ "rebalances": 208,
+ "settings": {
+  "initial_capital": 1000000.0,
+  "sessions_per_year": 252,
+  "long_only_names": [
+   10,
+   20
+  ],
+  "risk_adjusted_names": 20,
+  "max_weight": 0.1,
+  "volatility_days": 63,
+  "covariance_days": 252,
+  "long_short_names": 20,
+  "long_exposure": 0.5,
+  "short_exposure": 0.5,
+  "beta_days": 252,
+  "max_turnover": null,
+  "costs": {
+   "one_way_bps": [
+    0.0,
+    5.0,
+    10.0,
+    20.0,
+    25.0,
+    50.0
+   ],
+   "primary_one_way_bps": 10.0
+  },
+  "borrow_rate": 0.005,
+  "financing_rate": 0.03,
+  "cash_rate": 0.0
+ },
+ "conventions": {
+  "annualisation": "252 sessions; means x 252, deviations x sqrt(252)",
+  "turnover": "half of all notional traded, as a share of equity, per year",
+  "var_cvar": "daily, historical, 95%, positive numbers are losses",
+  "beta": "against SPY, in excess of the risk-free rate",
+  "information_ratio": "against the equal-weight universe",
+  "gross_return": "net return with trading, borrowing and financing charges added back",
+  "undefined": "null"
+ },
+ "selected": "momentum_12_1|top_10",
+ "configurations_simulated": 24,
+ "h4": {
+  "level_per_test": 0.01,
+  "supported": false,
+  "by_score": {
+   "momentum_12_1": {
+    "regimes": {
+     "turbulent_sessions": 138,
+     "calm_sessions": 862,
+     "calm_ic": 0.04767734319331582,
+     "turbulent_ic": -0.0179382086284684,
+     "p": 0.13810830208188865
+    },
+    "horizons": {
+     "sessions": 985,
+     "mean_ic": {
+      "5": 0.03899019076884969,
+      "10": 0.04681857974538884,
+      "20": 0.05600847445071429
+     },
+     "wald": 1.5999768200483804,
+     "p": 0.4493341718592252
+    }
+   },
+   "ridge": {
+    "regimes": {
+     "turbulent_sessions": 138,
+     "calm_sessions": 862,
+     "calm_ic": 0.007201748221032228,
+     "turbulent_ic": 0.039606792100338004,
+     "p": 0.28263212859787734
+    },
+    "horizons": {
+     "sessions": 985,
+     "mean_ic": {
+      "5": 0.010769954540863599,
+      "10": 0.001665606923514764,
+      "20": -0.0002775701943145025
+     },
+     "wald": 1.9230624312687459,
+     "p": 0.3823070430422108
+    }
+   },
+   "lgbm_regressor_tuned": {
+    "regimes": {
+     "turbulent_sessions": 138,
+     "calm_sessions": 862,
+     "calm_ic": 0.021296166601457528,
+     "turbulent_ic": 0.044103114611769925,
+     "p": 0.45369321828593634
+    },
+    "horizons": {
+     "sessions": 985,
+     "mean_ic": {
+      "5": 0.023411414265576344,
+      "10": 0.014375845076024808,
+      "20": 0.014926615688965047
+     },
+     "wald": 1.5558394983602886,
+     "p": 0.4593606033372515
+    }
+   },
+   "symbolic": {
+    "regimes": {
+     "turbulent_sessions": 138,
+     "calm_sessions": 862,
+     "calm_ic": -0.0035046732983933723,
+     "turbulent_ic": 0.03157669455197456,
+     "p": 0.1940097416314308
+    },
+    "horizons": {
+     "sessions": 985,
+     "mean_ic": {
+      "5": 0.000742021367478547,
+      "10": -0.00340193796682691,
+      "20": -0.0058483760500752085
+     },
+     "wald": 0.944061619355068,
+     "p": 0.6237342955692001
+    }
+   }
+  }
+ },
+ "h5": {
+  "net_minus_gross_annual": {
+   "difference": -0.018234416863374986,
+   "ci_low": -0.020445699196957993,
+   "ci_high": -0.01609102405101196
+  },
+  "alpha_minus_gross_annual": {
+   "difference": -0.20269231831331821,
+   "ci_low": -0.39275530878148734,
+   "ci_high": 0.008709121589318478
+  },
+  "supported": true,
+  "supported_by_risk_exposure": false
+ },
+ "overfitting": {
+  "pbo_sharpe": {
+   "probability": 0.36876456876456876,
+   "splits": 12870,
+   "configurations": 24,
+   "median_rank_share": 0.64
+  },
+  "pbo_active_return": {
+   "probability": 0.15268065268065267,
+   "splits": 12870,
+   "configurations": 24,
+   "median_rank_share": 0.8
+  },
+  "deflated_active_sharpe": [
+   {
+    "trials": 24,
+    "sharpe_annual": 0.7007728135507478,
+    "luck_threshold_annual": 0.9645626821242527,
+    "probability": 0.300893627346911
+   },
+   {
+    "trials": 2197,
+    "sharpe_annual": 0.7007728135507478,
+    "luck_threshold_annual": 1.6918891988752807,
+    "probability": 0.024960659671212682
+   }
+  ]
+ },
+ "performance": {
+  "run_seconds": 52.7,
+  "peak_rss_mb": 1643,
+  "last_session_loaded": "2014-12-31"
+ },
+ "portfolios": {
+  "momentum_12_1|top_10": {
+   "sessions": 1001,
+   "cumulative_return": 1.2828328015583828,
+   "cagr": 0.23096365142170194,
+   "annual_volatility": 0.26652046666843143,
+   "sharpe": 0.9135221956638603,
+   "sortino": 1.3017869621626081,
+   "max_drawdown": -0.3248333363132965,
+   "calmar": 0.7110220091417626,
+   "information_ratio": 0.7007728135507478,
+   "beta": 1.322128535979471,
+   "var_95": 0.027969667895527683,
+   "cvar_95": 0.03898952500306526,
+   "annual_turnover": 9.117208431687725,
+   "transaction_costs": 97299.22300711874,
+   "transaction_costs_share_of_capital": 0.09729922300711874,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 10,
+   "insolvent": false,
+   "active_return": {
+    "annual": 0.11441591829034696,
+    "hac_t": 1.395089876497874,
+    "q_bh": 0.4889662157446182,
+    "ci_low": -0.04814752132606268,
+    "ci_high": 0.28698159604852247
+   },
+   "break_even_bps": 81.4393590256671,
+   "ex_ante_beta": 1.3619470306450816,
+   "construction": {
+    "full": 208
+   }
+  },
+  "momentum_12_1|top_20": {
+   "sessions": 1001,
+   "cumulative_return": 0.9269202365385203,
+   "cagr": 0.17954346261926069,
+   "annual_volatility": 0.23400427940304544,
+   "sharpe": 0.8232078237488568,
+   "sortino": 1.1540119159665687,
+   "max_drawdown": -0.2945625871947556,
+   "calmar": 0.6095256846062129,
+   "information_ratio": 0.5330089794361036,
+   "beta": 1.2680986801815834,
+   "var_95": 0.02434601791866431,
+   "cvar_95": 0.03439124000809923,
+   "annual_turnover": 8.177709684758918,
+   "transaction_costs": 84391.59194736229,
+   "transaction_costs_share_of_capital": 0.08439159194736229,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 14,
+   "insolvent": false,
+   "active_return": {
+    "annual": 0.06357770998534529,
+    "hac_t": 1.083667315165131,
+    "q_bh": 0.6076632709727245,
+    "ci_low": -0.05053871195869916,
+    "ci_high": 0.18414365129384516
+   },
+   "break_even_bps": 54.964433771647876,
+   "ex_ante_beta": 1.309617943148436,
+   "construction": {
+    "full": 208
+   }
+  },
+  "momentum_12_1|inverse_volatility": {
+   "sessions": 1001,
+   "cumulative_return": 0.8341190315658022,
+   "cagr": 0.164977176294417,
+   "annual_volatility": 0.22187155266400768,
+   "sharpe": 0.7996933964655348,
+   "sortino": 1.1190968011504603,
+   "max_drawdown": -0.2883939316397195,
+   "calmar": 0.5720549505199618,
+   "information_ratio": 0.4468755571352541,
+   "beta": 1.226061990004818,
+   "var_95": 0.023154639725974313,
+   "cvar_95": 0.03268305302113579,
+   "annual_turnover": 9.694543180030523,
+   "transaction_costs": 100508.68480575632,
+   "transaction_costs_share_of_capital": 0.10050868480575632,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 14,
+   "insolvent": false,
+   "active_return": {
+    "annual": 0.04837277191900688,
+    "hac_t": 0.8963466401667194,
+    "q_bh": 0.6433457801828281,
+    "ci_low": -0.05457184545278157,
+    "ci_high": 0.15928674805286464
+   },
+   "break_even_bps": 38.165672774301036,
+   "ex_ante_beta": 1.255486902243549,
+   "construction": {
+    "full": 208
+   }
+  },
+  "momentum_12_1|minimum_variance": {
+   "sessions": 1001,
+   "cumulative_return": 0.702540637368575,
+   "cagr": 0.14334787325752907,
+   "annual_volatility": 0.20573687883294894,
+   "sharpe": 0.754410740252902,
+   "sortino": 1.0610043270436622,
+   "max_drawdown": -0.2798520048138792,
+   "calmar": 0.5122274301835545,
+   "information_ratio": 0.24141588129084657,
+   "beta": 1.115232455480477,
+   "var_95": 0.020631815236647255,
+   "cvar_95": 0.03008236993611664,
+   "annual_turnover": 11.969199269540237,
+   "transaction_costs": 123454.28827595196,
+   "transaction_costs_share_of_capital": 0.12345428827595195,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9999999560478355,
+   "average_net_exposure": 0.9999999560478355,
+   "largest_absolute_net_exposure": 1.0000000000000002,
+   "stale_valuations": 8,
+   "insolvent": false,
+   "active_return": {
+    "annual": 0.026153667447731368,
+    "hac_t": 0.4646582677844179,
+    "q_bh": 0.733915655094963,
+    "ci_low": -0.08216673628737187,
+    "ci_high": 0.14916461320631696
+   },
+   "break_even_bps": 22.035360149691172,
+   "ex_ante_beta": 1.0783975119210987,
+   "construction": {
+    "optimal": 208
+   }
+  },
+  "momentum_12_1|long_short": {
+   "sessions": 1001,
+   "cumulative_return": 0.5527340890039272,
+   "cagr": 0.11714194318419557,
+   "annual_volatility": 0.10062771714725975,
+   "sharpe": 1.1513837393548472,
+   "sortino": 1.6515937848846498,
+   "max_drawdown": -0.10641040127965629,
+   "calmar": 1.1008504974653353,
+   "information_ratio": -0.06341193607658312,
+   "beta": -0.020034054959981607,
+   "var_95": 0.011052247960938288,
+   "cvar_95": 0.014086789798662964,
+   "annual_turnover": 8.457220250719695,
+   "transaction_costs": 81530.33903906394,
+   "transaction_costs_share_of_capital": 0.08153033903906394,
+   "borrowing_costs": 12089.608989082493,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9986698747391176,
+   "average_net_exposure": 0.0013969888692995803,
+   "largest_absolute_net_exposure": 0.03789569996059828,
+   "stale_valuations": 23,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.013195326358201389,
+    "hac_t": -0.13653393746106174,
+    "q_bh": 0.93015568437768,
+    "ci_low": -0.18739015354718722,
+    "ci_high": 0.18310577095497968
+   },
+   "break_even_bps": 1.031497233120327,
+   "ex_ante_beta": 0.05270909461043241,
+   "construction": {
+    "full": 208
+   }
+  },
+  "momentum_12_1|long_short_beta_neutral": {
+   "sessions": 1001,
+   "cumulative_return": 0.27557871340619133,
+   "cagr": 0.06319180076983821,
+   "annual_volatility": 0.08414773424768082,
+   "sharpe": 0.7703528426273936,
+   "sortino": 1.0895197780451584,
+   "max_drawdown": -0.10824413082313666,
+   "calmar": 0.58378962710772,
+   "information_ratio": -0.3261573473452845,
+   "beta": 0.006047180868629348,
+   "var_95": 0.008658699663843916,
+   "cvar_95": 0.012078011651973223,
+   "annual_turnover": 16.766276943084875,
+   "transaction_costs": 153548.7220384942,
+   "transaction_costs_share_of_capital": 0.15354872203849418,
+   "borrowing_costs": 11435.942939156073,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9992693271509062,
+   "average_net_exposure": 0.0008725999339830922,
+   "largest_absolute_net_exposure": 0.0445670197954157,
+   "stale_valuations": 16,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.06423299733159982,
+    "hac_t": -0.6944652423687946,
+    "q_bh": 0.6480790287080681,
+    "ci_low": -0.2280249399836765,
+    "ci_high": 0.12655034304039314
+   },
+   "break_even_bps": -10.507363876521097,
+   "ex_ante_beta": 0.001236736788680559,
+   "construction": {
+    "optimal": 207,
+    "infeasible": 1
+   }
+  },
+  "ridge|top_10": {
+   "sessions": 1001,
+   "cumulative_return": 0.29472096380226676,
+   "cagr": 0.0671860932445183,
+   "annual_volatility": 0.2536684724395768,
+   "sharpe": 0.3834435778158301,
+   "sortino": 0.5401756766362596,
+   "max_drawdown": -0.3347767478991155,
+   "calmar": 0.20068924638925262,
+   "information_ratio": -0.24462776656001936,
+   "beta": 1.3914468893991052,
+   "var_95": 0.02465356056810064,
+   "cvar_95": 0.03686064841004104,
+   "annual_turnover": 44.15393472488034,
+   "transaction_costs": 378090.2353707001,
+   "transaction_costs_share_of_capital": 0.3780902353707001,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 6,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.03178889695864758,
+    "hac_t": -0.5227913417715062,
+    "q_bh": 0.7213433585763461,
+    "ci_low": -0.14666363581290331,
+    "ci_high": 0.08693746207858857
+   },
+   "break_even_bps": 6.290946351934889,
+   "ex_ante_beta": 1.2761317819072755,
+   "construction": {
+    "full": 208
+   }
+  },
+  "ridge|top_20": {
+   "sessions": 1001,
+   "cumulative_return": 0.3237058234092267,
+   "cagr": 0.07315089482444526,
+   "annual_volatility": 0.2324117973896027,
+   "sharpe": 0.42018639496658805,
+   "sortino": 0.5929670995064145,
+   "max_drawdown": -0.33035548006060034,
+   "calmar": 0.22143085021936512,
+   "information_ratio": -0.3267594177837845,
+   "beta": 1.3475652085028367,
+   "var_95": 0.022287128424173908,
+   "cvar_95": 0.03425231021942113,
+   "annual_turnover": 41.52552700304717,
+   "transaction_costs": 348485.0356994503,
+   "transaction_costs_share_of_capital": 0.3484850356994503,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 8,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.03140016831711299,
+    "hac_t": -0.7099777320402946,
+    "q_bh": 0.6480790287080681,
+    "ci_low": -0.12003181866781722,
+    "ci_high": 0.049306224392861336
+   },
+   "break_even_bps": 6.103425823995461,
+   "ex_ante_beta": 1.2390921624652458,
+   "construction": {
+    "full": 208
+   }
+  },
+  "ridge|inverse_volatility": {
+   "sessions": 1001,
+   "cumulative_return": 0.38089418817732934,
+   "cagr": 0.08463880008455726,
+   "annual_volatility": 0.21826830187988766,
+   "sharpe": 0.4815644571901162,
+   "sortino": 0.6830070569048723,
+   "max_drawdown": -0.31658573679859336,
+   "calmar": 0.2673487471054423,
+   "information_ratio": -0.2876867560684464,
+   "beta": 1.287333626896697,
+   "var_95": 0.02053108716915042,
+   "cvar_95": 0.032398025575832747,
+   "annual_turnover": 42.966614834054404,
+   "transaction_costs": 366310.1916059845,
+   "transaction_costs_share_of_capital": 0.36631019160598455,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 8,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.02394618729335869,
+    "hac_t": -0.6540764323040655,
+    "q_bh": 0.6480790287080681,
+    "ci_low": -0.09516840904116325,
+    "ci_high": 0.04147654997341157
+   },
+   "break_even_bps": 7.13008985505515,
+   "ex_ante_beta": 1.168737020539612,
+   "construction": {
+    "full": 208
+   }
+  },
+  "ridge|minimum_variance": {
+   "sessions": 1001,
+   "cumulative_return": 0.361954636801493,
+   "cagr": 0.08087434976894614,
+   "annual_volatility": 0.1989119658636894,
+   "sharpe": 0.4906101489193982,
+   "sortino": 0.6925458156845229,
+   "max_drawdown": -0.29821763022822223,
+   "calmar": 0.2711923829153025,
+   "information_ratio": -0.3724867737655794,
+   "beta": 1.1512657932574335,
+   "var_95": 0.018310746865548233,
+   "cvar_95": 0.02967341507177586,
+   "annual_turnover": 45.3754552618761,
+   "transaction_costs": 372414.910419049,
+   "transaction_costs_share_of_capital": 0.37241491041904895,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9999999396479635,
+   "average_net_exposure": 0.9999999396479635,
+   "largest_absolute_net_exposure": 1.0000000000000002,
+   "stale_valuations": 3,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.0314682144157203,
+    "hac_t": -0.8397097325101416,
+    "q_bh": 0.6433457801828281,
+    "ci_low": -0.10400039333421081,
+    "ci_high": 0.03198463733436131
+   },
+   "break_even_bps": 6.438924241858408,
+   "ex_ante_beta": 0.9822431008761784,
+   "construction": {
+    "optimal": 208
+   }
+  },
+  "ridge|long_short": {
+   "sessions": 1001,
+   "cumulative_return": -0.06299025171019901,
+   "cagr": -0.016245733527655015,
+   "annual_volatility": 0.07929775493178871,
+   "sharpe": -0.16694045478543737,
+   "sortino": -0.23589011815842492,
+   "max_drawdown": -0.16776098699399034,
+   "calmar": -0.09683856669391783,
+   "information_ratio": -0.8647636687073975,
+   "beta": 0.18035641739628014,
+   "var_95": 0.007499140178698349,
+   "cvar_95": 0.011112346107197656,
+   "annual_turnover": 41.35283290424183,
+   "transaction_costs": 318460.94913819025,
+   "transaction_costs_share_of_capital": 0.31846094913819023,
+   "borrowing_costs": 9586.860266839649,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9995600636330595,
+   "average_net_exposure": 0.0011196737872571907,
+   "largest_absolute_net_exposure": 0.0449517348628596,
+   "stale_valuations": 20,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.14229444688173215,
+    "hac_t": -2.074667527621916,
+    "q_bh": 0.30413887122346983,
+    "ci_low": -0.26637497771453383,
+    "ci_high": -0.010069634208878162
+   },
+   "break_even_bps": -7.681778968421386,
+   "ex_ante_beta": 0.055491834997025105,
+   "construction": {
+    "full": 208
+   }
+  },
+  "ridge|long_short_beta_neutral": {
+   "sessions": 1001,
+   "cumulative_return": -0.006683038005224851,
+   "cagr": -0.001686666200861775,
+   "annual_volatility": 0.05945609773792838,
+   "sharpe": 0.001274960033107538,
+   "sortino": 0.0018758956977837171,
+   "max_drawdown": -0.12102120693536522,
+   "calmar": -0.013936947445604194,
+   "information_ratio": -0.7736278319334279,
+   "beta": 0.12149657083901366,
+   "var_95": 0.005725307300777138,
+   "cvar_95": 0.008135887836776004,
+   "annual_turnover": 46.52473644486852,
+   "transaction_costs": 377361.19673089415,
+   "transaction_costs_share_of_capital": 0.37736119673089413,
+   "borrowing_costs": 10106.109999156033,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9999734590527631,
+   "average_net_exposure": 0.0011824122078481583,
+   "largest_absolute_net_exposure": 0.04495173486289147,
+   "stale_valuations": 18,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.12898063946161478,
+    "hac_t": -1.75142717957973,
+    "q_bh": 0.46726350733709526,
+    "ci_low": -0.2508734353952359,
+    "ci_high": 0.023149445199579295
+   },
+   "break_even_bps": -4.200871510504259,
+   "ex_ante_beta": 0.013394954599240701,
+   "construction": {
+    "optimal": 202,
+    "infeasible": 6
+   }
+  },
+  "lgbm_regressor_tuned|top_10": {
+   "sessions": 1001,
+   "cumulative_return": 0.730151895406046,
+   "cagr": 0.14798784408927967,
+   "annual_volatility": 0.23467973464544808,
+   "sharpe": 0.705537724633496,
+   "sortino": 1.020466505254615,
+   "max_drawdown": -0.2653088327028452,
+   "calmar": 0.5577946372220145,
+   "information_ratio": 0.33135409929398446,
+   "beta": 1.3255341874328241,
+   "var_95": 0.022336487576580577,
+   "cvar_95": 0.03362669838523902,
+   "annual_turnover": 44.719569231450606,
+   "transaction_costs": 449058.77880146494,
+   "transaction_costs_share_of_capital": 0.44905877880146494,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 4,
+   "insolvent": false,
+   "active_return": {
+    "annual": 0.036518962389386844,
+    "hac_t": 0.7950159042554669,
+    "q_bh": 0.6433457801828281,
+    "ci_low": -0.05587964172167625,
+    "ci_high": 0.11044691324328608
+   },
+   "break_even_bps": 14.179013836040168,
+   "ex_ante_beta": 1.2214993430033667,
+   "construction": {
+    "full": 208
+   }
+  },
+  "lgbm_regressor_tuned|top_20": {
+   "sessions": 1001,
+   "cumulative_return": 0.5077310535957198,
+   "cagr": 0.10890087196470377,
+   "annual_volatility": 0.22059461230504754,
+   "sharpe": 0.5790439686950066,
+   "sortino": 0.8228274370184309,
+   "max_drawdown": -0.3111641816663048,
+   "calmar": 0.34997881626841626,
+   "information_ratio": -0.015743051617422687,
+   "beta": 1.3062788579939133,
+   "var_95": 0.021008302312497062,
+   "cvar_95": 0.03244909191737432,
+   "annual_turnover": 42.98505199135312,
+   "transaction_costs": 393387.1750703905,
+   "transaction_costs_share_of_capital": 0.3933871750703905,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 5,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.0013224638281041363,
+    "hac_t": -0.034146779907758586,
+    "q_bh": 0.9727601052445595,
+    "ci_low": -0.0764505168348983,
+    "ci_high": 0.06488027188273733
+   },
+   "break_even_bps": 9.837532840140057,
+   "ex_ante_beta": 1.2024388714906638,
+   "construction": {
+    "full": 208
+   }
+  },
+  "lgbm_regressor_tuned|inverse_volatility": {
+   "sessions": 1001,
+   "cumulative_return": 0.4696247057700127,
+   "cagr": 0.10177757828886591,
+   "annual_volatility": 0.2059538994485316,
+   "sharpe": 0.5737254587491065,
+   "sortino": 0.8157949565897887,
+   "max_drawdown": -0.28281820772404376,
+   "calmar": 0.35986925703232686,
+   "information_ratio": -0.14869346934879552,
+   "beta": 1.2349655253480334,
+   "var_95": 0.01955269705327478,
+   "cvar_95": 0.030569822225639386,
+   "annual_turnover": 44.09079502721224,
+   "transaction_costs": 398444.509959482,
+   "transaction_costs_share_of_capital": 0.398444509959482,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 5,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.01089544816767906,
+    "hac_t": -0.3204221169062364,
+    "q_bh": 0.8167073037681682,
+    "ci_low": -0.07915303855594236,
+    "ci_high": 0.04891529940243117
+   },
+   "break_even_bps": 8.728599700169438,
+   "ex_ante_beta": 1.1301480262914385,
+   "construction": {
+    "full": 208
+   }
+  },
+  "lgbm_regressor_tuned|minimum_variance": {
+   "sessions": 1001,
+   "cumulative_return": 0.37025357217071764,
+   "cagr": 0.08252864772026136,
+   "annual_volatility": 0.18352778852380944,
+   "sharpe": 0.5239391906760151,
+   "sortino": 0.7430540476304114,
+   "max_drawdown": -0.26443060553834086,
+   "calmar": 0.31209945441922454,
+   "information_ratio": -0.4238940083499062,
+   "beta": 1.0783870931458224,
+   "var_95": 0.017022773903107358,
+   "cvar_95": 0.02709076826192812,
+   "annual_turnover": 45.717520689448065,
+   "transaction_costs": 398129.06637596345,
+   "transaction_costs_share_of_capital": 0.39812906637596346,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.999999948504385,
+   "average_net_exposure": 0.999999948504385,
+   "largest_absolute_net_exposure": 1.0000000000000002,
+   "stale_valuations": 1,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.03289904262423162,
+    "hac_t": -0.8173703385649526,
+    "q_bh": 0.6433457801828281,
+    "ci_low": -0.11528300240470628,
+    "ci_high": 0.04239572173796553
+   },
+   "break_even_bps": 6.310928242242231,
+   "ex_ante_beta": 0.9449320880162424,
+   "construction": {
+    "optimal": 208
+   }
+  },
+  "lgbm_regressor_tuned|long_short": {
+   "sessions": 1001,
+   "cumulative_return": 0.13718864585465274,
+   "cagr": 0.03289396042513104,
+   "annual_volatility": 0.0777950473821829,
+   "sharpe": 0.4548740847846819,
+   "sortino": 0.6714781984571779,
+   "max_drawdown": -0.11032864052690294,
+   "calmar": 0.2981452528376805,
+   "information_ratio": -0.5387088616007639,
+   "beta": 0.13607014406380083,
+   "var_95": 0.007926239560587134,
+   "cvar_95": 0.010559926876443146,
+   "annual_turnover": 40.01809140341916,
+   "transaction_costs": 329845.70925435144,
+   "transaction_costs_share_of_capital": 0.32984570925435147,
+   "borrowing_costs": 10265.582214447091,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9988479395014452,
+   "average_net_exposure": 0.0016853356112373678,
+   "largest_absolute_net_exposure": 0.041808844594748484,
+   "stale_valuations": 19,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.09366949263120379,
+    "hac_t": -1.2028389180159063,
+    "q_bh": 0.5496927870014259,
+    "ci_low": -0.2409085319426213,
+    "ci_high": 0.05757063996294994
+   },
+   "break_even_bps": -2.0328264028222685,
+   "ex_ante_beta": 0.031230385074174697,
+   "construction": {
+    "full": 208
+   }
+  },
+  "lgbm_regressor_tuned|long_short_beta_neutral": {
+   "sessions": 1001,
+   "cumulative_return": 0.03609316278754515,
+   "cagr": 0.008966212002200935,
+   "annual_volatility": 0.05934698336992691,
+   "sharpe": 0.1800002011154017,
+   "sortino": 0.27090119025621895,
+   "max_drawdown": -0.0933546618003509,
+   "calmar": 0.09604460912060454,
+   "information_ratio": -0.6942439820985254,
+   "beta": 0.1055616682579441,
+   "var_95": 0.005399555891432373,
+   "cvar_95": 0.007805772626009008,
+   "annual_turnover": 46.31932019628556,
+   "transaction_costs": 377584.48508912267,
+   "transaction_costs_share_of_capital": 0.3775844850891227,
+   "borrowing_costs": 10155.88676701554,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.9995665175744132,
+   "average_net_exposure": 0.0015560374753936187,
+   "largest_absolute_net_exposure": 0.041808844594748346,
+   "stale_valuations": 16,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.11837397466777595,
+    "hac_t": -1.5191409598177852,
+    "q_bh": 0.46726350733709526,
+    "ci_low": -0.2559941750788328,
+    "ci_high": 0.036779384087889846
+   },
+   "break_even_bps": -3.0863112716575207,
+   "ex_ante_beta": 0.010731575234506924,
+   "construction": {
+    "optimal": 203,
+    "infeasible": 5
+   }
+  },
+  "symbolic|top_10": {
+   "sessions": 1001,
+   "cumulative_return": 0.06460583702484546,
+   "cagr": 0.01588545817909459,
+   "annual_volatility": 0.2311963058246806,
+   "sharpe": 0.18394773772014902,
+   "sortino": 0.2585696266425602,
+   "max_drawdown": -0.2795183758951788,
+   "calmar": 0.056831534342671415,
+   "information_ratio": -0.7708661997724292,
+   "beta": 1.2762803376211165,
+   "var_95": 0.023358648777076718,
+   "cvar_95": 0.03391414605357852,
+   "annual_turnover": 26.31788649523314,
+   "transaction_costs": 209183.71272117272,
+   "transaction_costs_share_of_capital": 0.20918371272117273,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 5,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.08652840618424949,
+    "hac_t": -1.6481935068071456,
+    "q_bh": 0.46726350733709526,
+    "ci_low": -0.18533232803227737,
+    "ci_high": 0.025380513936998358
+   },
+   "break_even_bps": -7.184208617267139,
+   "ex_ante_beta": 1.2292804598933214,
+   "construction": {
+    "full": 208
+   }
+  },
+  "symbolic|top_20": {
+   "sessions": 1001,
+   "cumulative_return": 0.25671833812495315,
+   "cagr": 0.05921221632590412,
+   "annual_volatility": 0.21695738071434534,
+   "sharpe": 0.37374121948041644,
+   "sortino": 0.5303168686776838,
+   "max_drawdown": -0.27867327071193126,
+   "calmar": 0.2124789943959594,
+   "information_ratio": -0.6000200423369575,
+   "beta": 1.2775708413625853,
+   "var_95": 0.022166255217239583,
+   "cvar_95": 0.03216643297724373,
+   "annual_turnover": 24.473383034734127,
+   "transaction_costs": 202642.06008236101,
+   "transaction_costs_share_of_capital": 0.20264206008236102,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 8,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.0479705275664988,
+    "hac_t": -1.3034732527249715,
+    "q_bh": 0.5131019790684697,
+    "ci_low": -0.11505554727461734,
+    "ci_high": 0.02637909324148544
+   },
+   "break_even_bps": -0.2827203176779878,
+   "ex_ante_beta": 1.222209582700486,
+   "construction": {
+    "full": 208
+   }
+  },
+  "symbolic|inverse_volatility": {
+   "sessions": 1001,
+   "cumulative_return": 0.4143592881978444,
+   "cagr": 0.09119697420226824,
+   "annual_volatility": 0.19869448939315404,
+   "sharpe": 0.5387226512798668,
+   "sortino": 0.7694677316041763,
+   "max_drawdown": -0.2578642960660751,
+   "calmar": 0.35366266518300754,
+   "information_ratio": -0.3609345826510963,
+   "beta": 1.2060220901241316,
+   "var_95": 0.02024968222463308,
+   "cvar_95": 0.0294769079647752,
+   "annual_turnover": 23.423399980991494,
+   "transaction_costs": 204709.35540102184,
+   "transaction_costs_share_of_capital": 0.20470935540102184,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 8,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.022015221489375864,
+    "hac_t": -0.7910802099189209,
+    "q_bh": 0.6433457801828281,
+    "ci_low": -0.07133762319680785,
+    "ci_high": 0.031861244419056974
+   },
+   "break_even_bps": 5.056059943849917,
+   "ex_ante_beta": 1.1541736056664282,
+   "construction": {
+    "full": 208
+   }
+  },
+  "symbolic|minimum_variance": {
+   "sessions": 1001,
+   "cumulative_return": 0.29984320520918706,
+   "cagr": 0.06824741892334063,
+   "annual_volatility": 0.17840058183741897,
+   "sharpe": 0.45941582601515135,
+   "sortino": 0.6467754071788266,
+   "max_drawdown": -0.2398221453536592,
+   "calmar": 0.28457513305411397,
+   "information_ratio": -0.6703793336790665,
+   "beta": 1.0549306434548764,
+   "var_95": 0.01844432347519931,
+   "cvar_95": 0.026496404354927953,
+   "annual_turnover": 24.721801478410494,
+   "transaction_costs": 207707.0211908723,
+   "transaction_costs_share_of_capital": 0.2077070211908723,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 0.999999957931679,
+   "average_net_exposure": 0.999999957931679,
+   "largest_absolute_net_exposure": 1.0000000000000002,
+   "stale_valuations": 6,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.04709639294353375,
+    "hac_t": -1.4897682212278895,
+    "q_bh": 0.46726350733709526,
+    "ci_low": -0.10428922724715854,
+    "ci_high": 0.01927506941819301
+   },
+   "break_even_bps": 0.020603684808073404,
+   "ex_ante_beta": 0.9706168249786539,
+   "construction": {
+    "optimal": 208
+   }
+  },
+  "symbolic|long_short": {
+   "sessions": 1001,
+   "cumulative_return": -0.1658374275354918,
+   "cagr": -0.04462251689654695,
+   "annual_volatility": 0.06468638193194277,
+   "sharpe": -0.6733339077240564,
+   "sortino": -0.9541844597671402,
+   "max_drawdown": -0.19762771557168957,
+   "calmar": -0.22579078429088104,
+   "information_ratio": -1.0504079919203764,
+   "beta": 0.1383208829553,
+   "var_95": 0.006727604085604355,
+   "cvar_95": 0.009038890919044291,
+   "annual_turnover": 29.13740137505935,
+   "transaction_costs": 213494.55771666707,
+   "transaction_costs_share_of_capital": 0.21349455771666706,
+   "borrowing_costs": 9143.46698288553,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0003293967651092,
+   "average_net_exposure": 0.00018442430517608463,
+   "largest_absolute_net_exposure": 0.038419746823236824,
+   "stale_valuations": 16,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.17261197793272098,
+    "hac_t": -2.4658439325032497,
+    "q_bh": 0.22797326151892333,
+    "ci_low": -0.2976202560520389,
+    "ci_high": -0.026413058574082635
+   },
+   "break_even_bps": -20.800071851534693,
+   "ex_ante_beta": 0.0749441533111985,
+   "construction": {
+    "full": 208
+   }
+  },
+  "symbolic|long_short_beta_neutral": {
+   "sessions": 1001,
+   "cumulative_return": -0.19780154911364412,
+   "cagr": -0.0539739067257301,
+   "annual_volatility": 0.040809751077294676,
+   "sharpe": -1.3390681679004641,
+   "sortino": -1.782581249607379,
+   "max_drawdown": -0.2066772073111528,
+   "calmar": -0.2611507452995159,
+   "information_ratio": -1.0476047852009633,
+   "beta": 0.037946333528543326,
+   "var_95": 0.004455306525389502,
+   "cvar_95": 0.005794167969593172,
+   "annual_turnover": 32.3382425494819,
+   "transaction_costs": 227234.68147192226,
+   "transaction_costs_share_of_capital": 0.22723468147192227,
+   "borrowing_costs": 8764.493237924959,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0009554216788978,
+   "average_net_exposure": 0.00011882812861726222,
+   "largest_absolute_net_exposure": 0.018149256531234115,
+   "stale_valuations": 13,
+   "insolvent": false,
+   "active_return": {
+    "annual": -0.18370348221750216,
+    "hac_t": -2.345574690450203,
+    "q_bh": 0.22797326151892333,
+    "ci_low": -0.316692331431373,
+    "ci_high": -0.024284576659271036
+   },
+   "break_even_bps": -19.414537600617408,
+   "ex_ante_beta": 0.006781400322779482,
+   "construction": {
+    "optimal": 208
+   }
+  },
+  "universe_equal_weight": {
+   "sessions": 1001,
+   "cumulative_return": 0.5684417679307607,
+   "cagr": 0.11997628752529765,
+   "annual_volatility": 0.17713903391884403,
+   "sharpe": 0.7285601640408754,
+   "sortino": 1.0169340053524492,
+   "max_drawdown": -0.23995103443476662,
+   "calmar": 0.5000032102712796,
+   "information_ratio": null,
+   "beta": 1.1336974273587574,
+   "var_95": 0.017442261032030504,
+   "cvar_95": 0.026868183948617994,
+   "annual_turnover": 1.1082929019882328,
+   "transaction_costs": 10300.539309473948,
+   "transaction_costs_share_of_capital": 0.010300539309473949,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0000000000000004,
+   "stale_valuations": 64,
+   "insolvent": false
+  },
+  "spy": {
+   "sessions": 1001,
+   "cumulative_return": 0.7611843131023315,
+   "cagr": 0.153137062443514,
+   "annual_volatility": 0.15364198047459499,
+   "sharpe": 1.0046208836033457,
+   "sortino": 1.4141209061989521,
+   "max_drawdown": -0.18620140750670167,
+   "calmar": 0.8224269864233027,
+   "information_ratio": 0.6619467735376875,
+   "beta": 1.0,
+   "var_95": 0.01594592821051244,
+   "cvar_95": 0.023385338950921854,
+   "annual_turnover": 0.12574837749662937,
+   "transaction_costs": 999.000999001,
+   "transaction_costs_share_of_capital": 0.0009990009990009999,
+   "borrowing_costs": 0.0,
+   "financing_costs": 0.0,
+   "average_gross_exposure": 1.0,
+   "average_net_exposure": 1.0,
+   "largest_absolute_net_exposure": 1.0,
+   "stale_valuations": 1,
+   "insolvent": false
+  }
+ }
+}

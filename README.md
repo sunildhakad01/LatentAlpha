@@ -4,11 +4,16 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 05, symbolic discovery.** Three pre-set tests have been run on development data. None succeeded:
+**Status: Stage 06, portfolios and backtest.** All five hypotheses have been tested on development data. No reliable advantage was found:
 
 - **H1, single factors: not supported.** None of 60 factors passed. Twelve-month momentum came closest. [Factor report](artifacts/public/factors/factor_research_report.md)
 - **H2, LightGBM adds value: not supported.** Plain 12-1 month momentum ranked stocks better than every model in 2011 to 2014, though not by a statistically clear margin over LightGBM regression. It stays as the candidate. [Model report](artifacts/public/models/model_comparison_report.md)
 - **H3, evolved expressions help: not supported.** The best 20 of 2,060 candidates averaged an IC of 0.028 in the search years and 0.003 in 2011 to 2014. Adding them improved no model. [Discovery report](artifacts/public/discovery/symbolic_discovery_report.md)
+
+- **H4, effects vary by horizon or volatility: not supported.** The signal looked weaker in turbulent markets, but there were too few such days to be sure. [Portfolio report](artifacts/public/portfolio/portfolio_report.md)
+- **H5, costs and risk erode gains: supported**, but only on the cost part, which passes almost by construction. Costs took 1.8% a year from the chosen portfolio.
+
+The chosen portfolio, the top 10 stocks by 12-1 month momentum, returned 23.1% a year after costs in 2011 to 2014. Holding every eligible stock returned 12.0% and SPY 15.3%. That gap is not statistically reliable (95% interval -4.8% to 28.7% a year above the universe). Its Sharpe ratio was below SPY's, 0.91 against 1.00, and known risk factors explain most of its excess return.
 
 The final holdout has not been opened.
 
@@ -62,7 +67,17 @@ The symbolic search needs the model results and takes about 10 minutes:
 uv run latentalpha-discover --models artifacts/public/models --publish artifacts/public/discovery
 ```
 
-If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. Optional extras are `latentalpha-data factors` and `latentalpha-data fundamentals <CIK>`; the second needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
+The backtest needs both sets of results and the Kenneth French factors. It takes about a minute:
+
+```bash
+uv run latentalpha-data factors
+```
+
+```bash
+uv run latentalpha-backtest --publish artifacts/public/portfolio
+```
+
+If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. An optional extra is `latentalpha-data fundamentals <CIK>`, which needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
 
 ## Documentation
 

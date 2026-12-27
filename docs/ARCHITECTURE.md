@@ -22,8 +22,8 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | `validation` | Purged walk-forward splits, holdout protection | Splits |
 | `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Yes |
 | `models` | Momentum, linear and LightGBM models | Yes |
-| `statistics` | IC inference, multiple testing, overfitting | Yes, except overfitting |
-| `portfolio`, `backtesting` | Constrained weights; cost-aware simulation | Boundary only |
+| `statistics` | IC inference, multiple testing, regimes, overfitting | Yes |
+| `portfolio`, `backtesting` | Constrained weights; cost-aware simulation, metrics, attribution | Yes |
 | `explainability`, `monitoring` | SHAP; decay and regime diagnostics | Boundary only |
 
 "Boundary only" means a package with a one-line statement of responsibility and no code.
@@ -131,3 +131,16 @@ Measured on 4 cores and 16 GB, the same shape as a public GitHub runner. The ben
 | `symbolic_discovery_report.md` | Generated report | `artifacts/public/discovery/` |
 
 It takes 9 to 11 minutes with four single-threaded workers: about 1.9 GB for the main process and 1.4 GB per worker. The main search alone takes about a minute.
+
+## Portfolios and backtest
+
+`latentalpha-backtest` needs the results of the model comparison and symbolic discovery, and the French tables. It refits the models, scores every universe member, and simulates 24 portfolios and two benchmarks at six cost levels. It never loads prices from 2015 or later. Settings are in `configs/portfolio.yaml`.
+
+| Output | Contents | Location |
+|---|---|---|
+| `portfolio_weights.parquet`, `trades.parquet` | Target and executed weight, and every trade, by stock | `data/research/<profile>/`, local only |
+| `equity_curves.parquet` | Daily value, cash, exposure, returns before and after costs, notional and charges | Same folder; returns and growth only, without SPY, in `artifacts/public/portfolio/` |
+| `risk_metrics.json`, `factor_attribution.json`, `cost_sensitivity.parquet` | Metrics, H4, H5 and overfitting; factor regressions; results at each cost | `artifacts/public/portfolio/` |
+| `portfolio_report.md` | Generated report | `artifacts/public/portfolio/` |
+
+It takes about a minute and 1.6 GB of memory.

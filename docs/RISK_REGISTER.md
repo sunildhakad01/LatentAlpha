@@ -30,3 +30,6 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R24 | NDCG rewards models that merely pick volatile stocks | H | M | NDCG is supplementary; the report shows best and worst shares of the top decile | Observed with LambdaRank |
 | R25 | Evolutionary search fits noise or one market regime | Certain | H | Search years separate from test years; noise controls; all attempts counted | Observed: average IC fell from 0.028 to 0.003 |
 | R26 | A value depends on whether later data exists, not on its content | L | H | Values computed for the whole universe; test covers members without a label | Found and fixed in Stage 05 (ADR-042) |
+| R27 | Simulated fills at adjusted opens are read as real orders | M | H | Labelled in every report; no share counts claimed; no market impact modelled | Accepted |
+| R28 | The chosen portfolio is the best of several by luck | H | H | 24 portfolios and 2,173 earlier trials counted; overfitting probability and deflated Sharpe reported | Observed: 37% overfitting probability; 2% chance of beating luck once all trials are counted |
+| R29 | Long-short results are taken as attainable | M | H | Marked theoretical; cannot be chosen; borrow availability, margin and recalls stated as missing | Controlled |

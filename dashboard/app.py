@@ -39,6 +39,18 @@ st.info(
     f"Stage 05: symbolic discovery. {discovery['counts']['attempted']:,} candidates were "
     f"attempted. The expressions kept {outcome} on 2011 to 2014."
 )
+risk = json.loads(
+    (ROOT / "artifacts/public/portfolio/risk_metrics.json").read_text(encoding="utf-8")
+)
+chosen = risk["portfolios"][risk["selected"]]
+universe = risk["portfolios"]["universe_equal_weight"]
+low, high = (chosen["active_return"][k] for k in ("ci_low", "ci_high"))
+st.info(
+    f"Stage 06: simulated portfolios, 2011 to 2014. The chosen portfolio returned "
+    f"{chosen['cagr']:.1%} a year after costs, against {universe['cagr']:.1%} for all eligible "
+    f"stocks. The 95% interval for the difference is {low:.1%} to {high:.1%}. Survivorship bias "
+    "inflates both returns."
+)
 
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")
