@@ -41,6 +41,19 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 
 The research profile takes about 30 seconds on 4 threads, with 2.7 GB of memory.
 
+## Model comparison
+
+`latentalpha-models split` writes the split manifest. `latentalpha-models run` refuses to start if it differs, and never loads prices from 2015 or later.
+
+| Output | Contents | Location |
+|---|---|---|
+| `oof_predictions.parquet`, `trial_daily_ic.parquet`, `models/*.txt` | Out-of-fold scores, daily IC of every tuning trial, native LightGBM files | `data/research/<profile>/`, local only |
+| `experiment.json` | Parameters, feature order, windows, seed, commit and result of every model; all trials | `artifacts/public/models/` |
+| `model_metrics`, `model_comparisons`, `model_daily` (Parquet) | Aggregate results | `artifacts/public/models/` |
+| `model_comparison_report.md` | Generated report | `artifacts/public/models/` |
+
+The research profile takes about 7 minutes and 1.7 GB of memory. LightGBM uses two threads, with two searches side by side.
+
 ## Data store
 
 Built by `latentalpha-data` under `data/`, which Git ignores.

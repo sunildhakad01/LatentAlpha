@@ -58,3 +58,22 @@ def test_published_factor_results_match_the_code_and_the_documentation():
     report = (folder / "factor_research_report.md").read_text(encoding="utf-8")
     assert "H1 is not supported" in report
     assert "survivorship bias" in report
+
+
+def test_published_model_results_match_the_code_and_the_documentation():
+    folder = ROOT / "artifacts/public/models"
+    record = json.loads((folder / "experiment.json").read_text(encoding="utf-8"))
+    manifest = json.loads((folder / "split_manifest.json").read_text(encoding="utf-8"))
+    fingerprint = load_config(ROOT / "configs/research.yaml").fingerprint()
+    assert record["config_sha256"] == manifest["config_sha256"] == fingerprint
+    assert not record["uncommitted_changes"]
+    assert record["performance"]["last_session_loaded"] < manifest["holdout"]["first_session"]
+    assert max(record["configurations_tried"].values()) <= 20
+    # README: H2 fails and 12-1 month momentum has the highest IC.
+    assert not record["decision"]["h2_supported"]
+    assert record["decision"]["candidate"] == "momentum_12_1"
+    metrics = pl.read_parquet(folder / "model_metrics.parquet").sort("mean_ic", descending=True)
+    assert metrics["model"][0] == "momentum_12_1"
+    report = (folder / "model_comparison_report.md").read_text(encoding="utf-8")
+    assert "H2 is not supported" in report
+    assert "survivorship bias" in report

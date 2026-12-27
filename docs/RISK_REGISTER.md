@@ -26,3 +26,5 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R20 | Wrong company joined to fundamentals | H | H | Fundamentals cannot be enabled | Controlled |
 | R21 | Short-term reversal is lost to trading costs | H | H | Costs are part of H5; break-even shown in the factor report | Open: for `rev_1`, break-even is about 9 bps one way over the development period but only 4 in the test windows |
 | R22 | Factors come from published research already filtered for success | H | M | Untouched holdout; no claim beyond the correction made | Accepted |
+| R23 | The momentum candidate benefits from survivorship | M | H | Warning on every figure; later stages compare against it, not against zero | Open: cannot be measured with this data |
+| R24 | NDCG rewards models that merely pick volatile stocks | H | M | NDCG is supplementary; the report shows best and worst shares of the top decile | Observed with LambdaRank |

@@ -1,0 +1,4577 @@
+{
+ "split_version": "1.0.0",
+ "registry_version": "1.0.0",
+ "dataset_version": "3+d9317c8fb2d6",
+ "config_sha256": "8f0b49362d48606f088c137c2d77addaabc4eb888cb309f77cef3f461350583c",
+ "git_commit": "8c939da41ada3451f4808a64a7a705b4e1affc07",
+ "uncommitted_changes": false,
+ "seed": 20171110,
+ "horizon_sessions": 5,
+ "score_meaning": "Orders stocks within a session. Not an expected return.",
+ "decision": {
+  "h2_supported": false,
+  "h2_by_model": {
+   "lgbm_regressor_tuned": false,
+   "lgbm_ranker_tuned": false
+  },
+  "best_simple_model": "momentum_12_1",
+  "candidate": "momentum_12_1",
+  "candidate_interval_above_zero": true
+ },
+ "random_ic_range": [
+  -0.0038685988130018915,
+  0.003636014947775507
+ ],
+ "reference": {
+  "mae": 0.24999979432380046,
+  "rmse": 0.2886714949450743,
+  "r2_vs_middle_rank": 0.0,
+  "reference_mae": 0.24999979432380046,
+  "reference_rmse": 0.2886714949450743
+ },
+ "performance": {
+  "run_seconds": 398.8,
+  "peak_rss_mb": 1572,
+  "rows": 444254,
+  "last_session_loaded": "2014-12-31"
+ },
+ "configurations_tried": {
+  "ridge": 5,
+  "elastic_net": 8,
+  "lgbm_regressor": 20,
+  "lgbm_ranker": 20
+ },
+ "trials": {
+  "ridge": [
+   {
+    "trial": 0,
+    "params": {
+     "alpha": 100.0
+    },
+    "objective": -0.015603688316576173,
+    "mean_ic": 0.0025610678870086295,
+    "trees": null
+   },
+   {
+    "trial": 1,
+    "params": {
+     "alpha": 1000.0
+    },
+    "objective": -0.015409817513190524,
+    "mean_ic": 0.002667453800473702,
+    "trees": null
+   },
+   {
+    "trial": 2,
+    "params": {
+     "alpha": 10000.0
+    },
+    "objective": -0.013826520155062102,
+    "mean_ic": 0.003647587044407411,
+    "trees": null
+   },
+   {
+    "trial": 3,
+    "params": {
+     "alpha": 100000.0
+    },
+    "objective": -0.0068136982431803075,
+    "mean_ic": 0.007893822574552792,
+    "trees": null
+   },
+   {
+    "trial": 4,
+    "params": {
+     "alpha": 1000000.0
+    },
+    "objective": -0.002711565477920057,
+    "mean_ic": 0.010772861006256079,
+    "trees": null
+   }
+  ],
+  "elastic_net": [
+   {
+    "trial": 0,
+    "params": {
+     "alpha": 0.0001,
+     "l1_ratio": 0.2
+    },
+    "objective": -0.015591754333771921,
+    "mean_ic": 0.0025837499201160023,
+    "trees": null
+   },
+   {
+    "trial": 1,
+    "params": {
+     "alpha": 0.0001,
+     "l1_ratio": 0.8
+    },
+    "objective": -0.015388405249369498,
+    "mean_ic": 0.0027968048702432004,
+    "trees": null
+   },
+   {
+    "trial": 2,
+    "params": {
+     "alpha": 0.0003,
+     "l1_ratio": 0.2
+    },
+    "objective": -0.015442773894363097,
+    "mean_ic": 0.0027168016563315594,
+    "trees": null
+   },
+   {
+    "trial": 3,
+    "params": {
+     "alpha": 0.0003,
+     "l1_ratio": 0.8
+    },
+    "objective": -0.014943499835559537,
+    "mean_ic": 0.0032315922549259533,
+    "trees": null
+   },
+   {
+    "trial": 4,
+    "params": {
+     "alpha": 0.001,
+     "l1_ratio": 0.2
+    },
+    "objective": -0.01507886630717187,
+    "mean_ic": 0.003132162354512994,
+    "trees": null
+   },
+   {
+    "trial": 5,
+    "params": {
+     "alpha": 0.001,
+     "l1_ratio": 0.8
+    },
+    "objective": -0.013054128079698876,
+    "mean_ic": 0.004480649504365277,
+    "trees": null
+   },
+   {
+    "trial": 6,
+    "params": {
+     "alpha": 0.003,
+     "l1_ratio": 0.2
+    },
+    "objective": -0.013412904102139758,
+    "mean_ic": 0.004252184399422136,
+    "trees": null
+   },
+   {
+    "trial": 7,
+    "params": {
+     "alpha": 0.003,
+     "l1_ratio": 0.8
+    },
+    "objective": -0.007898105753791521,
+    "mean_ic": 0.00802058676897794,
+    "trees": null
+   }
+  ],
+  "lgbm_regressor": [
+   {
+    "trial": 0,
+    "params": {
+     "learning_rate": 0.05,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 6,
+     "min_child_samples": 50,
+     "colsample_bytree": 0.8,
+     "reg_alpha": 0.0,
+     "reg_lambda": 1.0
+    },
+    "objective": -0.00575171981709126,
+    "mean_ic": 0.007822296875714932,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 1,
+    "params": {
+     "learning_rate": 0.14207239250931408,
+     "n_estimators": 300,
+     "num_leaves": 33,
+     "max_depth": 2,
+     "min_child_samples": 76,
+     "colsample_bytree": 0.9978950098771578,
+     "reg_alpha": 0.8242469056519763,
+     "reg_lambda": 0.20733395522192946
+    },
+    "objective": -0.003008421913121154,
+    "mean_ic": 0.011864355783112282,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 2,
+    "params": {
+     "learning_rate": 0.04840953295342114,
+     "n_estimators": 300,
+     "num_leaves": 24,
+     "max_depth": 6,
+     "min_child_samples": 587,
+     "colsample_bytree": 0.43954175214564883,
+     "reg_alpha": 0.4432991905719996,
+     "reg_lambda": 0.024040246724973575
+    },
+    "objective": -0.000591595885785591,
+    "mean_ic": 0.010716176508245329,
+    "trees": [
+     20,
+     20,
+     25
+    ]
+   },
+   {
+    "trial": 3,
+    "params": {
+     "learning_rate": 0.012774453445984553,
+     "n_estimators": 300,
+     "num_leaves": 60,
+     "max_depth": 4,
+     "min_child_samples": 216,
+     "colsample_bytree": 0.4545747190774915,
+     "reg_alpha": 1.7175781654757594,
+     "reg_lambda": 1.6168767142628997
+    },
+    "objective": 0.0027413259886484367,
+    "mean_ic": 0.014994615332554565,
+    "trees": [
+     77,
+     51,
+     64
+    ]
+   },
+   {
+    "trial": 4,
+    "params": {
+     "learning_rate": 0.012983300828351673,
+     "n_estimators": 300,
+     "num_leaves": 61,
+     "max_depth": 4,
+     "min_child_samples": 94,
+     "colsample_bytree": 0.8829744352227205,
+     "reg_alpha": 8.029310688001122,
+     "reg_lambda": 0.42486525795185304
+    },
+    "objective": -0.005782222325356369,
+    "mean_ic": 0.01080305179720172,
+    "trees": [
+     68,
+     33,
+     93
+    ]
+   },
+   {
+    "trial": 5,
+    "params": {
+     "learning_rate": 0.014111764753658737,
+     "n_estimators": 300,
+     "num_leaves": 41,
+     "max_depth": 3,
+     "min_child_samples": 454,
+     "colsample_bytree": 0.6493008700006679,
+     "reg_alpha": 2.0457497834523544,
+     "reg_lambda": 0.9224909486343013
+    },
+    "objective": 0.0030672095549850384,
+    "mean_ic": 0.01610075648771376,
+    "trees": [
+     74,
+     34,
+     63
+    ]
+   },
+   {
+    "trial": 6,
+    "params": {
+     "learning_rate": 0.036239923921628406,
+     "n_estimators": 300,
+     "num_leaves": 35,
+     "max_depth": 5,
+     "min_child_samples": 158,
+     "colsample_bytree": 0.6477474809335665,
+     "reg_alpha": 3.8081048862226483,
+     "reg_lambda": 1.144257611274591
+    },
+    "objective": -0.0022417857510782947,
+    "mean_ic": 0.012349029546010325,
+    "trees": [
+     23,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 7,
+    "params": {
+     "learning_rate": 0.09869425331268922,
+     "n_estimators": 300,
+     "num_leaves": 61,
+     "max_depth": 4,
+     "min_child_samples": 431,
+     "colsample_bytree": 0.448299773914706,
+     "reg_alpha": 0.811432841746963,
+     "reg_lambda": 3.0307520894242086
+    },
+    "objective": -0.0015249859222261752,
+    "mean_ic": 0.01095088190843479,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 8,
+    "params": {
+     "learning_rate": 0.010647965385994143,
+     "n_estimators": 300,
+     "num_leaves": 22,
+     "max_depth": 5,
+     "min_child_samples": 72,
+     "colsample_bytree": 0.6775640142166643,
+     "reg_alpha": 8.763608938248343,
+     "reg_lambda": 0.1292796154139907
+    },
+    "objective": -0.0032625841549836342,
+    "mean_ic": 0.011653769021831838,
+    "trees": [
+     87,
+     31,
+     59
+    ]
+   },
+   {
+    "trial": 9,
+    "params": {
+     "learning_rate": 0.018714738879780743,
+     "n_estimators": 300,
+     "num_leaves": 53,
+     "max_depth": 5,
+     "min_child_samples": 148,
+     "colsample_bytree": 0.9812927531260616,
+     "reg_alpha": 6.082872834608376,
+     "reg_lambda": 0.16929271854926378
+    },
+    "objective": -0.006023531430396679,
+    "mean_ic": 0.009910795912211199,
+    "trees": [
+     24,
+     20,
+     53
+    ]
+   },
+   {
+    "trial": 10,
+    "params": {
+     "learning_rate": 0.010048753071852972,
+     "n_estimators": 300,
+     "num_leaves": 33,
+     "max_depth": 2,
+     "min_child_samples": 526,
+     "colsample_bytree": 0.45147841013689305,
+     "reg_alpha": 8.50423718703734,
+     "reg_lambda": 0.659201964178168
+    },
+    "objective": 0.011672848562859568,
+    "mean_ic": 0.0206346356204507,
+    "trees": [
+     235,
+     76,
+     123
+    ]
+   },
+   {
+    "trial": 11,
+    "params": {
+     "learning_rate": 0.011655639975295505,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 2,
+     "min_child_samples": 819,
+     "colsample_bytree": 0.6270393269834583,
+     "reg_alpha": 3.5300546032710383,
+     "reg_lambda": 1.2675226030687299
+    },
+    "objective": 0.011258151549857124,
+    "mean_ic": 0.021216230286122257,
+    "trees": [
+     169,
+     59,
+     57
+    ]
+   },
+   {
+    "trial": 12,
+    "params": {
+     "learning_rate": 0.013455732225870598,
+     "n_estimators": 300,
+     "num_leaves": 35,
+     "max_depth": 2,
+     "min_child_samples": 1469,
+     "colsample_bytree": 0.4377731934559423,
+     "reg_alpha": 1.2012227729686908,
+     "reg_lambda": 0.5127117684196398
+    },
+    "objective": 0.009921892454825965,
+    "mean_ic": 0.019521292867322633,
+    "trees": [
+     142,
+     71,
+     57
+    ]
+   },
+   {
+    "trial": 13,
+    "params": {
+     "learning_rate": 0.010391025822461339,
+     "n_estimators": 300,
+     "num_leaves": 23,
+     "max_depth": 3,
+     "min_child_samples": 1375,
+     "colsample_bytree": 0.5656417125764631,
+     "reg_alpha": 8.736205498632517,
+     "reg_lambda": 4.589803937818454
+    },
+    "objective": 0.0027699510273731572,
+    "mean_ic": 0.015877591917813,
+    "trees": [
+     122,
+     71,
+     78
+    ]
+   },
+   {
+    "trial": 14,
+    "params": {
+     "learning_rate": 0.01100291430812797,
+     "n_estimators": 300,
+     "num_leaves": 22,
+     "max_depth": 2,
+     "min_child_samples": 324,
+     "colsample_bytree": 0.4926682392087234,
+     "reg_alpha": 4.782969473524203,
+     "reg_lambda": 0.09329121171530254
+    },
+    "objective": 0.011548719427289002,
+    "mean_ic": 0.020458618245847972,
+    "trees": [
+     181,
+     75,
+     123
+    ]
+   },
+   {
+    "trial": 15,
+    "params": {
+     "learning_rate": 0.02222202402637728,
+     "n_estimators": 300,
+     "num_leaves": 32,
+     "max_depth": 2,
+     "min_child_samples": 1070,
+     "colsample_bytree": 0.4687015715739336,
+     "reg_alpha": 8.739459889057073,
+     "reg_lambda": 0.12432019713378517
+    },
+    "objective": 0.01020134265307526,
+    "mean_ic": 0.02011901569480898,
+    "trees": [
+     116,
+     39,
+     60
+    ]
+   },
+   {
+    "trial": 16,
+    "params": {
+     "learning_rate": 0.012580587911680713,
+     "n_estimators": 300,
+     "num_leaves": 27,
+     "max_depth": 2,
+     "min_child_samples": 243,
+     "colsample_bytree": 0.5617726402451151,
+     "reg_alpha": 3.670203772762754,
+     "reg_lambda": 0.012738002482129935
+    },
+    "objective": 0.011794109571060887,
+    "mean_ic": 0.021485308185499246,
+    "trees": [
+     170,
+     59,
+     57
+    ]
+   },
+   {
+    "trial": 17,
+    "params": {
+     "learning_rate": 0.01540525252165196,
+     "n_estimators": 300,
+     "num_leaves": 26,
+     "max_depth": 3,
+     "min_child_samples": 610,
+     "colsample_bytree": 0.5353030261085507,
+     "reg_alpha": 8.841384691279718,
+     "reg_lambda": 0.8445259314003928
+    },
+    "objective": 0.0028516182207367156,
+    "mean_ic": 0.015615553741293017,
+    "trees": [
+     89,
+     54,
+     60
+    ]
+   },
+   {
+    "trial": 18,
+    "params": {
+     "learning_rate": 0.0181280401292042,
+     "n_estimators": 300,
+     "num_leaves": 40,
+     "max_depth": 2,
+     "min_child_samples": 402,
+     "colsample_bytree": 0.5058762931871953,
+     "reg_alpha": 7.081367342068661,
+     "reg_lambda": 0.11447229141995803
+    },
+    "objective": 0.01149704313801191,
+    "mean_ic": 0.021325878419960923,
+    "trees": [
+     113,
+     39,
+     57
+    ]
+   },
+   {
+    "trial": 19,
+    "params": {
+     "learning_rate": 0.01621738191606238,
+     "n_estimators": 300,
+     "num_leaves": 23,
+     "max_depth": 2,
+     "min_child_samples": 238,
+     "colsample_bytree": 0.658675568229656,
+     "reg_alpha": 9.399711082588631,
+     "reg_lambda": 0.06742109677646875
+    },
+    "objective": 0.0014022626302046034,
+    "mean_ic": 0.014672440883324938,
+    "trees": [
+     107,
+     128,
+     57
+    ]
+   }
+  ],
+  "lgbm_ranker": [
+   {
+    "trial": 0,
+    "params": {
+     "learning_rate": 0.05,
+     "n_estimators": 300,
+     "num_leaves": 31,
+     "max_depth": 6,
+     "min_child_samples": 50,
+     "colsample_bytree": 0.8,
+     "reg_alpha": 0.0,
+     "reg_lambda": 1.0
+    },
+    "objective": -0.0006974485867143852,
+    "mean_ic": 0.011069331515194519,
+    "trees": [
+     20,
+     39,
+     63
+    ]
+   },
+   {
+    "trial": 1,
+    "params": {
+     "learning_rate": 0.14207239250931408,
+     "n_estimators": 300,
+     "num_leaves": 33,
+     "max_depth": 2,
+     "min_child_samples": 76,
+     "colsample_bytree": 0.9978950098771578,
+     "reg_alpha": 0.8242469056519763,
+     "reg_lambda": 0.20733395522192946
+    },
+    "objective": 0.0018744523163234175,
+    "mean_ic": 0.01525425802125722,
+    "trees": [
+     84,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 2,
+    "params": {
+     "learning_rate": 0.04840953295342114,
+     "n_estimators": 300,
+     "num_leaves": 24,
+     "max_depth": 6,
+     "min_child_samples": 587,
+     "colsample_bytree": 0.43954175214564883,
+     "reg_alpha": 0.4432991905719996,
+     "reg_lambda": 0.024040246724973575
+    },
+    "objective": 0.003805372554654192,
+    "mean_ic": 0.015055689454547022,
+    "trees": [
+     31,
+     108,
+     20
+    ]
+   },
+   {
+    "trial": 3,
+    "params": {
+     "learning_rate": 0.012774453445984553,
+     "n_estimators": 300,
+     "num_leaves": 60,
+     "max_depth": 4,
+     "min_child_samples": 216,
+     "colsample_bytree": 0.4545747190774915,
+     "reg_alpha": 1.7175781654757594,
+     "reg_lambda": 1.6168767142628997
+    },
+    "objective": 0.01080467320394449,
+    "mean_ic": 0.016156837142329974,
+    "trees": [
+     32,
+     65,
+     22
+    ]
+   },
+   {
+    "trial": 4,
+    "params": {
+     "learning_rate": 0.012983300828351673,
+     "n_estimators": 300,
+     "num_leaves": 61,
+     "max_depth": 4,
+     "min_child_samples": 94,
+     "colsample_bytree": 0.8829744352227205,
+     "reg_alpha": 8.029310688001122,
+     "reg_lambda": 0.42486525795185304
+    },
+    "objective": 0.0027843879806120353,
+    "mean_ic": 0.011253818945977268,
+    "trees": [
+     74,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 5,
+    "params": {
+     "learning_rate": 0.014111764753658737,
+     "n_estimators": 300,
+     "num_leaves": 41,
+     "max_depth": 3,
+     "min_child_samples": 454,
+     "colsample_bytree": 0.6493008700006679,
+     "reg_alpha": 2.0457497834523544,
+     "reg_lambda": 0.9224909486343013
+    },
+    "objective": 0.004821188495826486,
+    "mean_ic": 0.013896928377701174,
+    "trees": [
+     57,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 6,
+    "params": {
+     "learning_rate": 0.036239923921628406,
+     "n_estimators": 300,
+     "num_leaves": 35,
+     "max_depth": 5,
+     "min_child_samples": 158,
+     "colsample_bytree": 0.6477474809335665,
+     "reg_alpha": 3.8081048862226483,
+     "reg_lambda": 1.144257611274591
+    },
+    "objective": 0.0010945840222964867,
+    "mean_ic": 0.011386493068086178,
+    "trees": [
+     25,
+     29,
+     20
+    ]
+   },
+   {
+    "trial": 7,
+    "params": {
+     "learning_rate": 0.09869425331268922,
+     "n_estimators": 300,
+     "num_leaves": 61,
+     "max_depth": 4,
+     "min_child_samples": 431,
+     "colsample_bytree": 0.448299773914706,
+     "reg_alpha": 0.811432841746963,
+     "reg_lambda": 3.0307520894242086
+    },
+    "objective": 0.007703545226898206,
+    "mean_ic": 0.016419655500940752,
+    "trees": [
+     30,
+     31,
+     20
+    ]
+   },
+   {
+    "trial": 8,
+    "params": {
+     "learning_rate": 0.010647965385994143,
+     "n_estimators": 300,
+     "num_leaves": 22,
+     "max_depth": 5,
+     "min_child_samples": 72,
+     "colsample_bytree": 0.6775640142166643,
+     "reg_alpha": 8.763608938248343,
+     "reg_lambda": 0.1292796154139907
+    },
+    "objective": -0.0006031166538329972,
+    "mean_ic": 0.009880114858372488,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 9,
+    "params": {
+     "learning_rate": 0.018714738879780743,
+     "n_estimators": 300,
+     "num_leaves": 53,
+     "max_depth": 5,
+     "min_child_samples": 148,
+     "colsample_bytree": 0.9812927531260616,
+     "reg_alpha": 6.082872834608376,
+     "reg_lambda": 0.16929271854926378
+    },
+    "objective": -0.0023812809722152904,
+    "mean_ic": 0.007928993254856824,
+    "trees": [
+     46,
+     78,
+     23
+    ]
+   },
+   {
+    "trial": 10,
+    "params": {
+     "learning_rate": 0.013410934534489233,
+     "n_estimators": 300,
+     "num_leaves": 60,
+     "max_depth": 7,
+     "min_child_samples": 54,
+     "colsample_bytree": 0.48049224104244914,
+     "reg_alpha": 5.255896996235512,
+     "reg_lambda": 8.012155710227098
+    },
+    "objective": 0.003783662504524764,
+    "mean_ic": 0.016578395399505643,
+    "trees": [
+     92,
+     30,
+     27
+    ]
+   },
+   {
+    "trial": 11,
+    "params": {
+     "learning_rate": 0.0782247293778409,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 5,
+     "min_child_samples": 260,
+     "colsample_bytree": 0.4071221316818353,
+     "reg_alpha": 1.1992395208926208,
+     "reg_lambda": 28.19842094380361
+    },
+    "objective": -0.0018475337704918372,
+    "mean_ic": 0.00926726068561545,
+    "trees": [
+     33,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 12,
+    "params": {
+     "learning_rate": 0.14210930707364874,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 4,
+     "min_child_samples": 342,
+     "colsample_bytree": 0.617806542139373,
+     "reg_alpha": 2.624603717749511,
+     "reg_lambda": 0.5950237986678832
+    },
+    "objective": -0.0013653796185389023,
+    "mean_ic": 0.009145108296552391,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 13,
+    "params": {
+     "learning_rate": 0.011935472430510878,
+     "n_estimators": 300,
+     "num_leaves": 49,
+     "max_depth": 5,
+     "min_child_samples": 638,
+     "colsample_bytree": 0.42251136628756614,
+     "reg_alpha": 0.7448951551186201,
+     "reg_lambda": 0.93965047308059
+    },
+    "objective": 0.013541495377079979,
+    "mean_ic": 0.020096149728134827,
+    "trees": [
+     25,
+     32,
+     20
+    ]
+   },
+   {
+    "trial": 14,
+    "params": {
+     "learning_rate": 0.015667065592730497,
+     "n_estimators": 300,
+     "num_leaves": 51,
+     "max_depth": 4,
+     "min_child_samples": 472,
+     "colsample_bytree": 0.5122643070799571,
+     "reg_alpha": 0.128148743343087,
+     "reg_lambda": 0.15451030132687013
+    },
+    "objective": -0.004329377495137916,
+    "mean_ic": 0.009425727484016466,
+    "trees": [
+     154,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 15,
+    "params": {
+     "learning_rate": 0.014291283453169011,
+     "n_estimators": 300,
+     "num_leaves": 58,
+     "max_depth": 6,
+     "min_child_samples": 604,
+     "colsample_bytree": 0.508873216154396,
+     "reg_alpha": 1.3050385597448177,
+     "reg_lambda": 10.867677445646086
+    },
+    "objective": -0.002245398533357191,
+    "mean_ic": 0.00949220971636131,
+    "trees": [
+     30,
+     72,
+     20
+    ]
+   },
+   {
+    "trial": 16,
+    "params": {
+     "learning_rate": 0.02439028608143029,
+     "n_estimators": 300,
+     "num_leaves": 59,
+     "max_depth": 2,
+     "min_child_samples": 518,
+     "colsample_bytree": 0.5241839257150437,
+     "reg_alpha": 2.6428114991087788,
+     "reg_lambda": 1.455452575316189
+    },
+    "objective": -0.0032535288448356375,
+    "mean_ic": 0.007941379095667703,
+    "trees": [
+     73,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 17,
+    "params": {
+     "learning_rate": 0.014662569849443974,
+     "n_estimators": 300,
+     "num_leaves": 48,
+     "max_depth": 5,
+     "min_child_samples": 83,
+     "colsample_bytree": 0.4150961714915723,
+     "reg_alpha": 1.9154139422038514,
+     "reg_lambda": 13.904148792145167
+    },
+    "objective": 0.007613511034660765,
+    "mean_ic": 0.01466831468000758,
+    "trees": [
+     31,
+     29,
+     20
+    ]
+   },
+   {
+    "trial": 18,
+    "params": {
+     "learning_rate": 0.019756231875531063,
+     "n_estimators": 300,
+     "num_leaves": 56,
+     "max_depth": 3,
+     "min_child_samples": 137,
+     "colsample_bytree": 0.5067287038560019,
+     "reg_alpha": 0.2745848425693389,
+     "reg_lambda": 2.7869766608878654
+    },
+    "objective": -0.0050810112247007475,
+    "mean_ic": 0.0062710318020997614,
+    "trees": [
+     20,
+     20,
+     20
+    ]
+   },
+   {
+    "trial": 19,
+    "params": {
+     "learning_rate": 0.01410108947251088,
+     "n_estimators": 300,
+     "num_leaves": 57,
+     "max_depth": 6,
+     "min_child_samples": 754,
+     "colsample_bytree": 0.461982505443503,
+     "reg_alpha": 1.861806600553507,
+     "reg_lambda": 0.2562515136065331
+    },
+    "objective": 0.005611191694341294,
+    "mean_ic": 0.014902096525238759,
+    "trees": [
+     142,
+     51,
+     20
+    ]
+   }
+  ]
+ },
+ "models": [
+  {
+   "model": "ridge",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.021077059407620852
+  },
+  {
+   "model": "ridge",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.009171639593928891
+  },
+  {
+   "model": "ridge",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.03206943202178502
+  },
+  {
+   "model": "ridge",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0023318631489771063
+  },
+  {
+   "model": "elastic_net",
+   "kind": "elastic_net",
+   "params": {
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.02138878896327524
+  },
+  {
+   "model": "elastic_net",
+   "kind": "elastic_net",
+   "params": {
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.0018841144425009676
+  },
+  {
+   "model": "elastic_net",
+   "kind": "elastic_net",
+   "params": {
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.04363739746755957
+  },
+  {
+   "model": "elastic_net",
+   "kind": "elastic_net",
+   "params": {
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.012118961307306974
+  },
+  {
+   "model": "lgbm_regressor",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.027540038469969923
+  },
+  {
+   "model": "lgbm_regressor",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.0006373729626373974
+  },
+  {
+   "model": "lgbm_regressor",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.04602914127681058
+  },
+  {
+   "model": "lgbm_regressor",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0247954078018421
+  },
+  {
+   "model": "lgbm_ranker",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": -0.013926496811586895
+  },
+  {
+   "model": "lgbm_ranker",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.01521682568216079
+  },
+  {
+   "model": "lgbm_ranker",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.006361894701937098
+  },
+  {
+   "model": "lgbm_ranker",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": -0.010128859016139063
+  },
+  {
+   "model": "lgbm_regressor_tuned",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.012580587911680713,
+    "n_estimators": 300,
+    "num_leaves": 27,
+    "max_depth": 2,
+    "min_child_samples": 243,
+    "colsample_bytree": 0.5617726402451151,
+    "reg_alpha": 3.670203772762754,
+    "reg_lambda": 0.012738002482129935
+   },
+   "pca": false,
+   "trees": 179,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.027858742707722248
+  },
+  {
+   "model": "lgbm_regressor_tuned",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.012580587911680713,
+    "n_estimators": 300,
+    "num_leaves": 27,
+    "max_depth": 2,
+    "min_child_samples": 243,
+    "colsample_bytree": 0.5617726402451151,
+    "reg_alpha": 3.670203772762754,
+    "reg_lambda": 0.012738002482129935
+   },
+   "pca": false,
+   "trees": 45,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.002736088273709628
+  },
+  {
+   "model": "lgbm_regressor_tuned",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.012580587911680713,
+    "n_estimators": 300,
+    "num_leaves": 27,
+    "max_depth": 2,
+    "min_child_samples": 243,
+    "colsample_bytree": 0.5617726402451151,
+    "reg_alpha": 3.670203772762754,
+    "reg_lambda": 0.012738002482129935
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.04626555588889744
+  },
+  {
+   "model": "lgbm_regressor_tuned",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.012580587911680713,
+    "n_estimators": 300,
+    "num_leaves": 27,
+    "max_depth": 2,
+    "min_child_samples": 243,
+    "colsample_bytree": 0.5617726402451151,
+    "reg_alpha": 3.670203772762754,
+    "reg_lambda": 0.012738002482129935
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.026212293694958855
+  },
+  {
+   "model": "lgbm_ranker_tuned",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.011935472430510878,
+    "n_estimators": 300,
+    "num_leaves": 49,
+    "max_depth": 5,
+    "min_child_samples": 638,
+    "colsample_bytree": 0.42251136628756614,
+    "reg_alpha": 0.7448951551186201,
+    "reg_lambda": 0.93965047308059
+   },
+   "pca": false,
+   "trees": 263,
+   "features_in_order": [
+    "mom_5",
+    "mom_20",
+    "rev_1",
+    "rsi_7",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": -0.005078608203654572
+  },
+  {
+   "model": "lgbm_ranker_tuned",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.011935472430510878,
+    "n_estimators": 300,
+    "num_leaves": 49,
+    "max_depth": 5,
+    "min_child_samples": 638,
+    "colsample_bytree": 0.42251136628756614,
+    "reg_alpha": 0.7448951551186201,
+    "reg_lambda": 0.93965047308059
+   },
+   "pca": false,
+   "trees": 20,
+   "features_in_order": [
+    "mom_5",
+    "ramom_20",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.015783972907981607
+  },
+  {
+   "model": "lgbm_ranker_tuned",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.011935472430510878,
+    "n_estimators": 300,
+    "num_leaves": 49,
+    "max_depth": 5,
+    "min_child_samples": 638,
+    "colsample_bytree": 0.42251136628756614,
+    "reg_alpha": 0.7448951551186201,
+    "reg_lambda": 0.93965047308059
+   },
+   "pca": false,
+   "trees": 105,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.008231702397698703
+  },
+  {
+   "model": "lgbm_ranker_tuned",
+   "kind": "lgbm_ranker",
+   "params": {
+    "learning_rate": 0.011935472430510878,
+    "n_estimators": 300,
+    "num_leaves": 49,
+    "max_depth": 5,
+    "min_child_samples": 638,
+    "colsample_bytree": 0.42251136628756614,
+    "reg_alpha": 0.7448951551186201,
+    "reg_lambda": 0.93965047308059
+   },
+   "pca": false,
+   "trees": 46,
+   "features_in_order": [
+    "mom_5",
+    "mom_252_21",
+    "rev_1",
+    "rsi_7",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": -0.017262481270172655
+  },
+  {
+   "model": "ridge|approved",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.023800276606046136
+  },
+  {
+   "model": "ridge|approved",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.01197267437874589
+  },
+  {
+   "model": "ridge|approved",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.029644429473948533
+  },
+  {
+   "model": "ridge|approved",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "volz_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.002819915636890578
+  },
+  {
+   "model": "ridge|all_families",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.02811847088191886
+  },
+  {
+   "model": "ridge|all_families",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.001906021639368945
+  },
+  {
+   "model": "ridge|all_families",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.027378424765350125
+  },
+  {
+   "model": "ridge|all_families",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.01834558184792101
+  },
+  {
+   "model": "ridge|family_momentum",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.032414223990548746
+  },
+  {
+   "model": "ridge|family_momentum",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.00831848321602903
+  },
+  {
+   "model": "ridge|family_momentum",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.031133109083633637
+  },
+  {
+   "model": "ridge|family_momentum",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.009849520490913727
+  },
+  {
+   "model": "ridge|family_mean_reversion",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.024200432278266796
+  },
+  {
+   "model": "ridge|family_mean_reversion",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.008555974465724673
+  },
+  {
+   "model": "ridge|family_mean_reversion",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.02161651730173872
+  },
+  {
+   "model": "ridge|family_mean_reversion",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0025476283806571617
+  },
+  {
+   "model": "ridge|family_volatility",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": -0.003185259014779087
+  },
+  {
+   "model": "ridge|family_volatility",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.018282773097590833
+  },
+  {
+   "model": "ridge|family_volatility",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": -0.015183915774686203
+  },
+  {
+   "model": "ridge|family_volatility",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.03970507651218916
+  },
+  {
+   "model": "ridge|family_volume_liquidity",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.0031485055808544785
+  },
+  {
+   "model": "ridge|family_volume_liquidity",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.004661279555333737
+  },
+  {
+   "model": "ridge|family_volume_liquidity",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.006161511055112325
+  },
+  {
+   "model": "ridge|family_volume_liquidity",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.002890535518184408
+  },
+  {
+   "model": "ridge|family_statistical",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": -0.0334429938330009
+  },
+  {
+   "model": "ridge|family_statistical",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.007043357965912012
+  },
+  {
+   "model": "ridge|family_statistical",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": -0.00877020112420762
+  },
+  {
+   "model": "ridge|family_statistical",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": false,
+   "trees": null,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0129755872535039
+  },
+  {
+   "model": "ridge|pca",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": true,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.023412835545639228
+  },
+  {
+   "model": "ridge|pca",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": true,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.012104940302016925
+  },
+  {
+   "model": "ridge|pca",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": true,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.030057674995292327
+  },
+  {
+   "model": "ridge|pca",
+   "kind": "ridge",
+   "params": {
+    "alpha": 1000000.0
+   },
+   "pca": true,
+   "trees": null,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "volz_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0014388591720393444
+  },
+  {
+   "model": "lgbm_regressor|approved",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.03392263313521641
+  },
+  {
+   "model": "lgbm_regressor|approved",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.007369008173837403
+  },
+  {
+   "model": "lgbm_regressor|approved",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.04625343373684371
+  },
+  {
+   "model": "lgbm_regressor|approved",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "volz_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.02825568924731819
+  },
+  {
+   "model": "lgbm_regressor|all_families",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.041039012305229904
+  },
+  {
+   "model": "lgbm_regressor|all_families",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.010236374291812239
+  },
+  {
+   "model": "lgbm_regressor|all_families",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.03295909684452042
+  },
+  {
+   "model": "lgbm_regressor|all_families",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60",
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60",
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.028019612857148487
+  },
+  {
+   "model": "lgbm_regressor|family_momentum",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.03269792927123233
+  },
+  {
+   "model": "lgbm_regressor|family_momentum",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.021534606655170926
+  },
+  {
+   "model": "lgbm_regressor|family_momentum",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.025578614251537526
+  },
+  {
+   "model": "lgbm_regressor|family_momentum",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "mom_60",
+    "mom_120",
+    "mom_120_20",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "madev_50",
+    "madev_100",
+    "resmom_20",
+    "resmom_60",
+    "resmom_120",
+    "ramom_20",
+    "ramom_60",
+    "ramom_120",
+    "high_252"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.02929149844654533
+  },
+  {
+   "model": "lgbm_regressor|family_mean_reversion",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.03655898216291506
+  },
+  {
+   "model": "lgbm_regressor|family_mean_reversion",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.012338045656178525
+  },
+  {
+   "model": "lgbm_regressor|family_mean_reversion",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.036238159517580075
+  },
+  {
+   "model": "lgbm_regressor|family_mean_reversion",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.022385092669385227
+  },
+  {
+   "model": "lgbm_regressor|family_volatility",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.005417567094683685
+  },
+  {
+   "model": "lgbm_regressor|family_volatility",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.013782266806206884
+  },
+  {
+   "model": "lgbm_regressor|family_volatility",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": -0.002674973317882283
+  },
+  {
+   "model": "lgbm_regressor|family_volatility",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "rvol_10",
+    "rvol_20",
+    "rvol_60",
+    "downvol_20",
+    "downvol_60",
+    "park_20",
+    "gk_20",
+    "atr_14",
+    "volofvol_60",
+    "volratio_10_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.0014405010505657572
+  },
+  {
+   "model": "lgbm_regressor|family_volume_liquidity",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.004637430267890955
+  },
+  {
+   "model": "lgbm_regressor|family_volume_liquidity",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": -0.006474814704597486
+  },
+  {
+   "model": "lgbm_regressor|family_volume_liquidity",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.00823815519707805
+  },
+  {
+   "model": "lgbm_regressor|family_volume_liquidity",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "relvol_1_20",
+    "relvol_5_60",
+    "volz_20",
+    "volz_60",
+    "voltrend_20",
+    "voltrend_60",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20",
+    "obv_60",
+    "amihud_20",
+    "amihud_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.00027519563260498635
+  },
+  {
+   "model": "lgbm_regressor|family_statistical",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.011938991663046825
+  },
+  {
+   "model": "lgbm_regressor|family_statistical",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.01406493086603393
+  },
+  {
+   "model": "lgbm_regressor|family_statistical",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": -0.0037198881748759165
+  },
+  {
+   "model": "lgbm_regressor|family_statistical",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": false,
+   "trees": 300,
+   "features_in_order": [
+    "skew_20",
+    "skew_60",
+    "kurt_60",
+    "acf1_20",
+    "acf1_60",
+    "beta_60",
+    "beta_120",
+    "idiovol_60",
+    "corrinstab_60",
+    "rs_composite"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": -0.0014937122411164418
+  },
+  {
+   "model": "lgbm_regressor|pca",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": true,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "bbpos_50",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2010-11-22"
+   ],
+   "validation_window": [
+    "2011-01-03",
+    "2011-12-30"
+   ],
+   "validation_mean_ic": 0.02625234424560536
+  },
+  {
+   "model": "lgbm_regressor|pca",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": true,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "madev_10",
+    "madev_20",
+    "ramom_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "obv_20"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2011-11-21"
+   ],
+   "validation_window": [
+    "2012-01-03",
+    "2012-12-31"
+   ],
+   "validation_mean_ic": 0.0018924774831445541
+  },
+  {
+   "model": "lgbm_regressor|pca",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": true,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "skew_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2012-11-20"
+   ],
+   "validation_window": [
+    "2013-01-02",
+    "2013-12-31"
+   ],
+   "validation_mean_ic": 0.036271411516600995
+  },
+  {
+   "model": "lgbm_regressor|pca",
+   "kind": "lgbm_regressor",
+   "params": {
+    "learning_rate": 0.05,
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+   },
+   "pca": true,
+   "trees": 300,
+   "features_in_order": [
+    "mom_5",
+    "mom_10",
+    "mom_252_21",
+    "madev_10",
+    "madev_20",
+    "rev_1",
+    "rev_3",
+    "retz_20",
+    "retz_60",
+    "rsi_7",
+    "rsi_14",
+    "bbpos_20",
+    "vwapdev_5",
+    "vwapdev_20",
+    "relvol_1_20",
+    "volz_20",
+    "voltrend_20",
+    "pvcorr_20",
+    "pvcorr_60",
+    "acf1_60",
+    "corrinstab_60"
+   ],
+   "train_window": [
+    "2006-02-27",
+    "2013-11-20"
+   ],
+   "validation_window": [
+    "2014-01-02",
+    "2014-12-22"
+   ],
+   "validation_mean_ic": 0.02694505121142161
+  }
+ ]
+}

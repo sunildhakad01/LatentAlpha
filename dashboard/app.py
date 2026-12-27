@@ -23,6 +23,14 @@ st.info(
     f"Stage 03: factor research. {passing} of {len(registry['factors'])} factors pass the "
     "pre-set test on development data (2006 to 2015)."
 )
+experiment = json.loads(
+    (ROOT / "artifacts/public/models/experiment.json").read_text(encoding="utf-8")
+)
+outcome = "beat" if experiment["decision"]["h2_supported"] else "did not reliably beat"
+st.info(
+    f"Stage 04: model comparison. LightGBM {outcome} the simple models on 2011 to 2014. "
+    f"Candidate kept: {experiment['decision']['candidate']}."
+)
 
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")

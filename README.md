@@ -4,7 +4,12 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 03, factor research.** Sixty factors have been tested on development data up to 2015. **None passed the pre-set test (H1 is not supported).** Short-term reversal and 12-month momentum came closest. The [factor report](artifacts/public/factors/factor_research_report.md) lists every factor.
+**Status: Stage 04, model comparison.** Two pre-set tests have been run on development data. Neither succeeded:
+
+- **H1, single factors: not supported.** None of 60 factors passed. Twelve-month momentum came closest. [Factor report](artifacts/public/factors/factor_research_report.md)
+- **H2, LightGBM adds value: not supported.** Plain 12-1 month momentum ranked stocks better than every model in 2011 to 2014, though not by a statistically clear margin over LightGBM regression. It stays as the candidate. [Model report](artifacts/public/models/model_comparison_report.md)
+
+The final holdout has not been opened.
 
 > *Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.*
 
@@ -44,7 +49,11 @@ uv run latentalpha-data build
 uv run latentalpha-factors
 ```
 
-The last command evaluates the factors in about 30 seconds.
+The last command evaluates the factors in about 30 seconds. The model comparison takes about 7 minutes:
+
+```bash
+uv run latentalpha-models run --publish artifacts/public/models
+```
 
 If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. Optional extras are `latentalpha-data factors` and `latentalpha-data fundamentals <CIK>`; the second needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
 
