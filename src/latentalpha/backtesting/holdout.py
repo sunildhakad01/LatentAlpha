@@ -626,7 +626,11 @@ def main(argv: list[str] | None = None) -> None:
     def period(name: str) -> dict:
         years, end = PERIODS[name]
         m = load_period(store, config, end)
-        return evaluate_period(m, french, config, portfolio, manifest["choices"], years)
+        done = evaluate_period(m, french, config, portfolio, manifest["choices"], years)
+        # Security-level weights and trades stay on this machine, for independent checks.
+        local = args.data_dir / "research" / f"holdout_{name}"
+        portfolios.write_local(m, done["result"], portfolio, local)
+        return done
 
     periods = {name: period(name) for name in PERIODS}
     run = {

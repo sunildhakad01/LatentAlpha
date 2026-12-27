@@ -1,11 +1,11 @@
 {
   "dataset_version": "3+d9317c8fb2d6",
   "profile": "demo",
-  "config_sha256": "6039506ee8fdcf9d94a08e613e34e103bb8d1852fb0ab57668874d6ee3a98d21",
+  "config_sha256": "d4e94db1fb11cd3dede26dbec51c7cfb97cfab84748995f6c0fafe12e5983c0c",
   "raw_stock_files": 7195,
   "raw_rows": 14887665,
   "panel": {
-    "rows": 14887471,
+    "rows": 14887394,
     "securities": 7163,
     "sessions": 14063,
     "first_session": "1962-01-02",
@@ -20,9 +20,10 @@
     "unit": 7,
     "warrant": 39
   },
-  "quarantined_rows": 194,
+  "quarantined_rows": 271,
   "quarantine_reasons": {
     "invalid_ohlc": 109,
+    "misplaced_decimal": 77,
     "not_a_session": 57,
     "non_positive_price": 28
   },
@@ -70,6 +71,12 @@
       "detail": "must be zero in the panel"
     },
     {
+      "name": "misplaced_decimal",
+      "severity": "critical",
+      "failures": 0,
+      "detail": "must be zero in the panel"
+    },
+    {
       "name": "negative_volume",
       "severity": "critical",
       "failures": 0,
@@ -78,8 +85,8 @@
     {
       "name": "missing_sessions",
       "severity": "warning",
-      "failures": 372402,
-      "detail": "security-days absent inside a listing, in 5188 securities; never filled"
+      "failures": 372478,
+      "detail": "security-days absent inside a listing, in 5189 securities; never filled"
     },
     {
       "name": "gap_over_5_sessions",
@@ -102,7 +109,7 @@
     {
       "name": "daily_move_over_50pct",
       "severity": "warning",
-      "failures": 3589,
+      "failures": 3588,
       "detail": "rows; real events and possible errors"
     },
     {
@@ -123,8 +130,8 @@
   },
   "benchmark_included": true,
   "performance": {
-    "build_seconds": 14.4,
-    "peak_rss_mb": 4770,
+    "build_seconds": 16.9,
+    "peak_rss_mb": 5043,
     "store_mb": 248.5,
     "store_files": 60
   }

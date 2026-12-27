@@ -1,5 +1,6 @@
 {
   "registry_version": "1.0.0",
+  "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
   "dataset_version": "3+d9317c8fb2d6",
   "return_type": "adjusted_price_research_return",
   "notation": "O H L C V: adjusted open, high, low, close, volume; r: daily close return; t: signal session; sd: sample standard deviation",
@@ -110,7 +111,7 @@
       "availability": "close of session t (available_at)",
       "observed_sign": 1,
       "selected": false,
-      "selection_reason": "redundant with resmom_120",
+      "selection_reason": "|t| below 1",
       "selected_in_fold": [
         false,
         false,
@@ -710,7 +711,7 @@
       "availability": "close of session t (available_at)",
       "observed_sign": -1,
       "selected": false,
-      "selection_reason": "redundant with idiovol_60",
+      "selection_reason": "redundant with rvol_10",
       "selected_in_fold": [
         false,
         false,
@@ -854,7 +855,7 @@
       "availability": "close of session t (available_at)",
       "observed_sign": -1,
       "selected": false,
-      "selection_reason": "redundant with idiovol_60",
+      "selection_reason": "redundant with rvol_10",
       "selected_in_fold": [
         false,
         false,
@@ -887,8 +888,8 @@
       ],
       "annual_sign_stability": 0.4,
       "h1": {
-        "folds_agreeing": 1,
-        "conditions_met": 0,
+        "folds_agreeing": 3,
+        "conditions_met": 1,
         "passes": false
       }
     },
@@ -1077,7 +1078,7 @@
         true,
         true
       ],
-      "annual_sign_stability": 0.7,
+      "annual_sign_stability": 0.6,
       "h1": {
         "folds_agreeing": 2,
         "conditions_met": 0,
@@ -1125,7 +1126,7 @@
         false,
         false
       ],
-      "annual_sign_stability": 0.6,
+      "annual_sign_stability": 0.5,
       "h1": {
         "folds_agreeing": 3,
         "conditions_met": 1,
@@ -1269,7 +1270,7 @@
         false,
         false
       ],
-      "annual_sign_stability": 0.3,
+      "annual_sign_stability": 0.4,
       "h1": {
         "folds_agreeing": 3,
         "conditions_met": 1,
@@ -1310,7 +1311,7 @@
       "availability": "close of session t (available_at)",
       "observed_sign": -1,
       "selected": false,
-      "selection_reason": "sign agrees in 2 of 4 subperiods",
+      "selection_reason": "|t| below 1",
       "selected_in_fold": [
         false,
         false,
@@ -1445,9 +1446,9 @@
       }
     }
   ],
-  "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
+  "config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
   "performance": {
-    "run_seconds": 28.8,
+    "run_seconds": 27.7,
     "peak_rss_mb": 2713,
     "factor_values_mb": 106.0,
     "sessions": 2732,

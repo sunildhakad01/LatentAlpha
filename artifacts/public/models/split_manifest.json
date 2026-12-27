@@ -1,7 +1,8 @@
 {
   "split_version": "1.0.0",
+  "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
   "dataset_version": "3+d9317c8fb2d6",
-  "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
+  "config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
   "horizon_sessions": 5,
   "tuning_folds": [
     {
@@ -14,7 +15,7 @@
       "validation_last_label_end": "2009-01-09",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 87598,
+      "train_rows": 87592,
       "validation_rows": 50600
     },
     {
@@ -27,7 +28,7 @@
       "validation_last_label_end": "2010-01-11",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 138198,
+      "train_rows": 138192,
       "validation_rows": 50400
     },
     {
@@ -40,7 +41,7 @@
       "validation_last_label_end": "2010-12-01",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 188598,
+      "train_rows": 188592,
       "validation_rows": 44984
     }
   ],
@@ -55,7 +56,7 @@
       "validation_last_label_end": "2012-01-10",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 238982,
+      "train_rows": 238976,
       "validation_rows": 50282
     },
     {
@@ -68,7 +69,7 @@
       "validation_last_label_end": "2013-01-09",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 289264,
+      "train_rows": 289258,
       "validation_rows": 49996
     },
     {
@@ -81,7 +82,7 @@
       "validation_last_label_end": "2014-01-09",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 339262,
+      "train_rows": 339256,
       "validation_rows": 50396
     },
     {
@@ -94,7 +95,7 @@
       "validation_last_label_end": "2014-12-31",
       "purged_sessions": 6,
       "embargoed_sessions": 21,
-      "train_rows": 389656,
+      "train_rows": 389650,
       "validation_rows": 49198
     }
   ],
