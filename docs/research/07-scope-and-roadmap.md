@@ -1,0 +1,62 @@
+# Scope and roadmap
+
+## MVP
+
+**Included**
+
+- NIFTY 50 current constituents, daily data, weekly predictions
+- Data validation with a corporate-action exceptions table
+- About 20 price and volume factors
+- Linear baseline and LightGBM
+- One budgeted formula search with noise controls
+- Long-only backtest with Indian costs
+- Trial log and verdicts for H1 to H6
+- Streamlit dashboard of aggregate results, plus a static report
+
+**Not included:** fundamentals, macro data, intraday data, deep learning, live trading, and stock recommendations.
+
+**The MVP succeeds if** the protocol runs from start to finish, passes its leakage checks and gives an honest verdict on each hypothesis. **Finding a profitable strategy is not a success criterion.**
+
+## Expanded research
+
+In priority order:
+
+1. Rebuilt historical NIFTY 50 membership
+2. NIFTY 100, once data for departed companies is verified
+3. Comparison of genetic, random and reinforcement-learning search
+4. Point-in-time fundamentals, if lawful access is found
+5. Release-dated macro indicators
+6. NIFTY 500, with a stronger liquidity and cost model
+
+## Phases and gates
+
+Phases are ordered by dependency. No calendar estimate is given because it depends on your available time and on Gate 1.
+
+| Phase | Work | Gate to continue |
+|---|---|---|
+| **0. Review** | Decide the three questions in the README; confirm licensing | Protocol approved |
+| **1. Data check** | Open data access; test 10 stocks with known splits, bonuses and demergers; compare two sources | **Gate 1:** all known events handled, and at least 99% of daily returns agree within 10 bps† after excluding explained differences |
+| **2. Foundation** | Repository, tests, data pipeline, publication filter; begin rebuilding membership | **Gate 2:** leakage tests catch planted errors; no price data in public outputs |
+| **3. Baselines** | Factors, IC analysis, linear model, LightGBM | **Gate 3:** shuffled data shows no signal; power table updated |
+| **4. Portfolio** | Costs, turnover control, stress tests | **Gate 4:** hand-calculated example matches exactly |
+| **5. Discovery** | Budgeted formula search and noise controls | **Gate 5:** full trial log; at most five formulas selected |
+| **6. Holdout** | Freeze everything, then open the holdout once | **Gate 6:** verdicts recorded, whatever they show |
+| **7. Release** | App, report, monitoring and forward test | **Gate 7:** licensing and publication checklist passed |
+
+† Project choice.
+
+**If Gate 1 fails:** try Angel One, then use `yfinance` for private prototyping only. If neither meets the gate, stop and reconsider the no-paid-data rule.
+
+**If H1 is not supported:** still complete the work on H5 and H6 for the record, but limit formula search to its noise-control experiment. Searching harder after a failed baseline mostly increases false discoveries.
+
+## Open items to verify
+
+| Item | Why it matters |
+|---|---|
+| Upstox: adjustment method, delisted stocks and VIX history | Decides Gate 1 |
+| Upstox: publication of aggregate statistics, and private cloud storage | Decides the architecture |
+| SEBI circular of 8 May 2026, original text | Decides what the app may show |
+| NSE and NSE Indices terms on manually downloaded data | Decides how membership and Total Return data may be used |
+| Dated history of Indian transaction costs | Needed for the backtest |
+| Third-party constituent datasets: contents and licence | Could shorten Phase 2 |
+| Full text of the core papers | Current review rests on abstracts and excerpts |
