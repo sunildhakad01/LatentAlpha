@@ -20,7 +20,7 @@ Survivorship limits what may be claimed. Conclusions apply to this survivor samp
 | Label | Open(*t+1+h*) / Open(*t+1*) − 1 | A signal known at close *t* can first trade at the next open |
 | Horizons | 5, 10 and 20 sessions; **5 is primary** | Tests H4 without choosing the best horizon afterwards |
 | Label for ranking | Cross-sectional rank within date, and five even levels from 0 to 4 | Removes market direction and tames outliers |
-| Holdout | From 2016-01-04 (470 trading days); for models, from 2015-01-02 | Opened once |
+| Holdout | From 2016-01-04 (470 trading days); for models, from 2015-01-02 | Opened once, on 2026-12-27 |
 
 ## Validation
 
@@ -261,3 +261,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 06 | Portfolio and backtest section added, with H4 and H5 made precise. Cost levels of 25 and 50 bps added. H4 thresholds set to 1% after a check on simulated noise. A three-factor model is reported next to the six-factor one | Owner's Stage 06 specification; written before the first simulation on real data |
 | 2026-12-27, Stage 07 | Universe: the median volume over the 63 days must be at least 100 adjusted units, and sessions with a volume known to be wrong (BRK-B before 2010-01-21, AIG from 2008-09-15 to 2009-06-30) count as untraded. Rows whose low or high is off by a factor of eight or more are quarantined | Defects D1, D2 and D5 in the [audit](RESEARCH_AUDIT.md). Every development experiment is run again under unchanged rules, and the holdout uses the corrected results |
 | 2026-12-27, Stage 07 | Holdout section made precise: periods, pass rule, conclusions and the check against random signals | Written before the holdout was opened |
+| 2026-12-27, Stage 07, after the holdout | None to rules, models or parameters. Only the layout of the generated report was corrected | See [experiment results](EXPERIMENT_RESULTS.md) |

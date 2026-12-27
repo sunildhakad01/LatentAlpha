@@ -4,22 +4,30 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 06, portfolios and backtest.** All five hypotheses have been tested on development data. No reliable advantage was found:
+**Status: Stage 07, audit and final evaluation. The research is complete, and no reliable advantage was found.**
 
-- **H1, single factors: not supported.** None of 60 factors passed. Twelve-month momentum came closest. [Factor report](artifacts/public/factors/factor_research_report.md)
-- **H2, LightGBM adds value: not supported.** Plain 12-1 month momentum ranked stocks better than every model in 2011 to 2014, though not by a statistically clear margin over LightGBM regression. It stays as the candidate. [Model report](artifacts/public/models/model_comparison_report.md)
-- **H3, evolved expressions help: not supported.** The best 20 of 2,060 candidates averaged an IC of 0.024 in the search years and 0.004 in 2011 to 2014. Adding them improved no model. [Discovery report](artifacts/public/discovery/symbolic_discovery_report.md)
+| Hypothesis | Conclusion |
+|---|---|
+| H1: single factors predict returns | Not supported: 0 of 60 passed, in development and in the holdout |
+| H2: LightGBM adds value over simple models | Not supported |
+| H3: evolved expressions help | Not supported: average IC fell from 0.024 in the search years to 0.004 afterwards |
+| H4: effects vary by horizon or volatility | Not supported |
+| H5: costs and risk erode gains | Partially supported; the cost part passes almost by construction |
 
-- **H4, effects vary by horizon or volatility: not supported.** The signal looked weaker in turbulent markets, but there were too few such days to be sure. [Portfolio report](artifacts/public/portfolio/portfolio_report.md)
-- **H5, costs and risk erode gains: supported**, but only on the cost part, which passes almost by construction. Costs took 1.8% a year from the chosen portfolio.
+One strategy was frozen for the holdout: each week, the ten stocks with the best 12-1 month momentum. Returns after costs of 10 bps:
 
-The chosen portfolio, the top 10 stocks by 12-1 month momentum, returned 23.1% a year after costs in 2011 to 2014. Holding every eligible stock returned 12.0% and SPY 15.3%. That gap is not statistically reliable (95% interval -4.8% to 28.7% a year above the universe). Its Sharpe ratio was below SPY's, 0.91 against 1.00, and known risk factors explain most of its excess return.
+| | Strategy, a year | All eligible stocks | SPY |
+|---|---|---|---|
+| 2011 to 2014, development | 23.1% | 12.0% | 15.3% |
+| 2016 to November 2017, holdout | **14.7%** | **19.1%** | 19.3% |
 
-The final holdout has not been opened.
+Its ranking skill was also slightly negative in the holdout (IC -0.0095, 95% interval -0.049 to 0.026). The good development result did not hold.
+
+Read more: [results](docs/EXPERIMENT_RESULTS.md), [why it failed](docs/FAILURE_ANALYSIS.md), [audit](docs/RESEARCH_AUDIT.md), [holdout report](artifacts/public/holdout/holdout_report.md).
 
 > *Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.*
 
-> **Read this before trusting any future result.** The source dataset holds only companies still trading in 2017. Failed and acquired companies are missing, so results describe survivors and are not achievable historical returns. See [data sources](docs/DATA_SOURCES.md).
+> **Read this before using any result.** The source dataset holds only companies still trading in 2017. Failed and acquired companies are missing, so results describe survivors and are not achievable historical returns. See [data sources](docs/DATA_SOURCES.md).
 
 ## Quick start
 
@@ -77,6 +85,18 @@ uv run latentalpha-data factors
 uv run latentalpha-backtest --publish artifacts/public/portfolio
 ```
 
+The negative controls take about 20 minutes. The rehearsal repeats the development results through the holdout code in about 4 minutes:
+
+```bash
+uv run latentalpha-audit
+```
+
+```bash
+uv run latentalpha-holdout rehearse
+```
+
+`latentalpha-holdout open` was run once and refuses to run again.
+
 If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. An optional extra is `latentalpha-data fundamentals <CIK>`, which needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
 
 ## Documentation
@@ -84,6 +104,9 @@ If the download is blocked, get the zip yourself and add `--archive path/to/arch
 | Document | Contents |
 |---|---|
 | [Research protocol](docs/RESEARCH_PROTOCOL.md) | Hypotheses, tests, validation design, literature |
+| [Experiment results](docs/EXPERIMENT_RESULTS.md) | Every result and the conclusion on each hypothesis |
+| [Failure analysis](docs/FAILURE_ANALYSIS.md) | Why nothing worked, and what would be needed |
+| [Research audit](docs/RESEARCH_AUDIT.md) | Defects found and fixed, negative controls, limitations |
 | [Data sources](docs/DATA_SOURCES.md) | What was verified, licences, known defects |
 | [Data quality](docs/DATA_QUALITY.md) | Measured size, coverage, failures and universe |
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow, compute and storage budgets |

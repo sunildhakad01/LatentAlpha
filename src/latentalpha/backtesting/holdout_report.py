@@ -41,7 +41,7 @@ def _period(name: str, r: dict) -> str:
     rows = [
         [
             _name(n),
-            _percent(r["portfolios"][n]["cagr"]),
+            _percent(r["portfolios"][n]["cumulative_return"]),
             _percent(r["portfolios"][n]["annual_volatility"]),
             _number(r["portfolios"][n]["sharpe"]),
             _percent(r["portfolios"][n]["max_drawdown"]),
@@ -50,7 +50,11 @@ def _period(name: str, r: dict) -> str:
         for n in names
     ]
     models = [
-        [n, _number(v["mean_ic"], 4), f"{_number(v['ci_low'], 4)} to {_number(v['ci_high'], 4)}"]
+        [
+            n.replace("|", ", "),
+            _number(v["mean_ic"], 4),
+            f"{_number(v['ci_low'], 4)} to {_number(v['ci_high'], 4)}",
+        ]
         for n, v in r["models"].items()
     ]
     luck, active, alpha = s["random_signals"], s["active_return"], s["six_factor_alpha"]
@@ -61,7 +65,7 @@ def _period(name: str, r: dict) -> str:
     all_rows = [
         [
             _name(n),
-            _percent(r["portfolios"][n]["cagr"]),
+            _percent(r["portfolios"][n]["cumulative_return"]),
             _number(r["portfolios"][n]["sharpe"]),
             _percent(r["portfolios"][n]["active_return"]["annual"]),
             _number(r["attribution"][n]["five_factor_momentum"]["alpha_t"]),
@@ -89,7 +93,7 @@ Traded sessions {first} to {last}. Models trained up to {
     } to {_percent(active["ci_high"])}).
 - Six-factor alpha {_percent(alpha["alpha_annual"])} a year, t = {_number(alpha["alpha_t"])}.
 
-{_table(["Portfolio", "CAGR", "Volatility", "Sharpe", "Max drawdown", "Beta"], rows)}
+{_table(["Portfolio", "Total return", "Volatility", "Sharpe", "Max drawdown", "Beta"], rows)}
 
 ### Models
 
@@ -103,7 +107,7 @@ Factors that pass H1's rule here: {len(r["h1"]["passing"])} of {len(r["h1"]["fac
 
 Reported for completeness. None may replace the frozen strategy. Long-short results are theoretical.
 
-{_table(["Portfolio", "CAGR", "Sharpe", "Above universe", "Six-factor alpha t"], all_rows)}
+{_table(["Portfolio", "Total return", "Sharpe", "Above universe", "Six-factor alpha t"], all_rows)}
 """
 
 

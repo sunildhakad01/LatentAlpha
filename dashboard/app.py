@@ -52,6 +52,32 @@ st.info(
     "inflates both returns."
 )
 
+holdout = json.loads(
+    (ROOT / "artifacts/public/holdout/holdout_results.json").read_text(encoding="utf-8")
+)
+final = holdout["periods"]["2016_2017"]
+ours, everything = (
+    final["portfolios"][k]["cagr"] for k in (final["strategy"]["strategy"], "universe_equal_weight")
+)
+st.error(
+    f"Stage 07: final evaluation, 2016 to November 2017. The frozen strategy was "
+    f"{final['strategy']['verdict']}: {ours:.1%} a year after costs, against {everything:.1%} for "
+    "all eligible stocks. No reliable advantage was found."
+)
+labels = {
+    "h1": "H1: factors predict returns",
+    "h2": "H2: LightGBM adds value",
+    "h3": "H3: evolved expressions help",
+    "h4": "H4: effects vary by horizon or volatility",
+    "h5": "H5: costs and risk erode gains",
+}
+st.table(
+    [
+        {"Hypothesis": labels[k], "Conclusion": v["conclusion"]}
+        for k, v in holdout["hypotheses"].items()
+    ]
+)
+
 audit = json.loads(
     (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")
 )

@@ -1,6 +1,6 @@
 # Research audit
 
-Stage 07. The code, data and published results were reviewed as if they were wrong. Checks used source code, raw vendor files and separate recalculations, not the existing documentation. Development data only: the holdout was opened after this audit, once the defects below were fixed.
+Stage 07. The code, data and published results were reviewed as if they were wrong. Checks used source code, raw vendor files and separate recalculations, not the existing documentation. Development data only. The holdout was opened later, once the defects below were fixed.
 
 **Outcome.** Six defects confirmed, all fixed. One was serious for the research design, though its effect on results was small. No look-ahead was found in features, labels, models, portfolio decisions or fills. One weakness in the significance tests remains and is now measured.
 

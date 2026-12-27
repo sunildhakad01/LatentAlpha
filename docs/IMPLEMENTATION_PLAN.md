@@ -10,10 +10,9 @@ Each stage ends with a review. No stage starts until the previous exit criteria 
 | **04 Baselines and LightGBM** (done) | Momentum and linear models, LightGBM regression and ranking, bounded tuning, feature-set comparison | Met: H2 reported (not supported); trial log complete. SHAP moved to stage 07, because no LightGBM model was kept |
 | **05 Symbolic discovery** (done) | Grammar, interpreter, evolution, noise controls, comparison with models | Met: no code execution path; H3 reported (not supported); every attempt counted |
 | **06 Portfolio** (done) | Backtest engine, six portfolio rules, costs, benchmarks, risk attribution, overfitting probability | Met: design frozen first; every equity curve reproduced by a separate calculation; H4 (not supported) and H5 (supported through costs only) reported |
-| **07 Holdout and release** | One holdout run, SHAP, public dashboard | Tagged commit; result published whatever it shows |
+| **07 Audit and holdout** (done) | Adversarial audit, negative controls, corrections, protocol freeze, one holdout run | Met: six defects fixed; freeze committed before opening; result published although negative. SHAP was not needed, because no LightGBM model was kept |
 
-## Stage 07 starts with
+## What is left
 
-1. The strategy for the holdout is 12-1 month momentum: top 10, equal weight, weekly, 10 bps one way. Nothing about it may change after the holdout is opened.
-2. Before opening it, write down the pass rule. The development result is not significant, so a good holdout year alone should not count as proof.
-3. Loading prices from 2015 needs an explicit switch in the backtest command, which refuses them today.
+1. The public dashboard shows summaries only. Deployment needs the owner's account.
+2. Further research needs data with delisted companies and a new holdout. See the [failure analysis](FAILURE_ANALYSIS.md).

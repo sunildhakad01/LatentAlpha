@@ -5,6 +5,7 @@ from pathlib import Path
 
 import polars as pl
 
+from latentalpha.backtesting.holdout import classify, sha256
 from latentalpha.config import load_config, load_portfolio_config
 from latentalpha.discovery.expression import expression_hash, parse
 from latentalpha.factors.registry import REGISTRY, VERSION
@@ -146,3 +147,64 @@ def test_published_portfolio_results_match_the_code_and_the_documentation():
         found = factors["portfolios"]
         assert all(v[model].get("alpha_q_bh", 1) > 0.05 for v in found.values())
     assert "survivorship bias" in (folder / "portfolio_report.md").read_text(encoding="utf-8")
+
+
+def test_the_holdout_followed_the_frozen_manifest_and_the_documentation():
+    path = ROOT / "artifacts/final_evaluation_manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    folder = ROOT / "artifacts/public/holdout"
+    record = json.loads((folder / "holdout_results.json").read_text(encoding="utf-8"))
+    assert record["manifest_sha256"] == sha256(path)
+    assert record["run"]["opened_at"] > manifest["created_at"]
+    # The development results that were frozen are still the published ones.
+    for name, value in manifest["artifacts_sha256"].items():
+        assert sha256(ROOT / "artifacts/public" / name) == value, name
+    research = load_config(ROOT / "configs/research.yaml")
+    settings = load_portfolio_config(ROOT / "configs/portfolio.yaml")
+    assert manifest["configuration_sha256"] == {
+        "research": research.fingerprint(),
+        "portfolio": settings.fingerprint(),
+    }
+
+    final = record["periods"]["2016_2017"]
+    assert final["sessions"] == ["2016-01-11", "2017-11-10"]
+    assert max(final["training_ends"].values()) < "2017-01-01"
+    assert final["strategy"]["strategy"] == manifest["choices"]["strategy"]
+    # README and docs/EXPERIMENT_RESULTS.md.
+    assert final["strategy"]["verdict"] == "contradicted"
+    assert not any(final["strategy"]["conditions"].values())
+    assert round(final["strategy"]["ic"]["mean"], 4) == -0.0095
+    yearly = {k: round(v["cagr"], 3) for k, v in final["portfolios"].items()}
+    assert yearly["momentum_12_1|top_10"] == 0.147
+    assert (yearly["universe_equal_weight"], yearly["spy"]) == (0.191, 0.193)
+    assert not final["h1"]["passing"]
+    assert all(yearly[k] < 0.191 for k in yearly if "|" in k)
+    conclusions = {k: v["conclusion"] for k, v in record["hypotheses"].items()}
+    assert conclusions == dict.fromkeys(("h1", "h2", "h3", "h4"), "Not supported") | {
+        "h5": "Partially supported"
+    }
+    for item in record["hypotheses"].values():
+        assert classify(item["development"], item["holdout_2016_2017"]) == item["conclusion"]
+    assert "survivorship bias" in (folder / "holdout_report.md").read_text(encoding="utf-8")
+
+
+def test_negative_controls_match_the_documentation():
+    path = ROOT / "artifacts/public/audit/negative_controls.json"
+    controls = json.loads(path.read_text(encoding="utf-8"))
+    assert controls["last_session_loaded"] < "2015-01-02"
+    for row in controls["future_perturbation"]:
+        assert row["training_rows_identical"] and row["scores_identical"]
+        assert row["factor_choices_identical"] and row["later_inputs_differ"]
+        assert row["largest_target_weight_gap"] == 0
+    for kind in ("random_features", "permuted_labels"):
+        for model in ("ridge", "lgbm_regressor_tuned"):
+            assert abs(controls[kind][model]["control_mean"]) < 0.002
+            assert controls[kind][model]["controls_as_good_as_real"] == 0
+    found = {
+        r["planted_daily_return_per_unit"]: r["ridge"]["markets_with_t_above_3"]
+        + r["lgbm_regressor_tuned"]["markets_with_t_above_3"]
+        for r in controls["synthetic_markets_not_real_data"]
+    }
+    assert found == {0.0: 0, 0.0002: 3, 0.0005: 10}
+    slow = next(r for r in controls["calibration"] if r["signal_memory"] == "about a year")
+    assert (slow["beyond_t_1_96"], slow["beyond_t_3"]) == (0.1125, 0.0225)
