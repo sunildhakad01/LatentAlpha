@@ -59,7 +59,8 @@ from latentalpha.portfolio.signals import (
 )
 
 SCHEMA = "1.0.0"
-FREE_GAP = 1e-3  # largest accepted error of the shortcut for costs, in annual return
+DEAR_BPS = 50.0  # the highest cost the terminal offers
+FREE_GAP = 5e-4  # largest accepted error of the shortcut for costs, in annual return
 
 
 def monthly_schedule(dates: list, first: int) -> list[tuple[int, int]]:
@@ -128,13 +129,15 @@ def grid_plans(
     return out
 
 
-def shortcut(gross: Matrix, traded: Matrix, one_way: float) -> Matrix:
+def shortcut(gross: Matrix, traded: Matrix, traded_dear: Matrix, bps: float) -> Matrix:
     """Net returns from cost-free returns and the share of equity traded.
 
-    The terminal uses this instead of the engine, so that any cost can be chosen without
-    a new simulation. ``build`` measures the error against the engine.
+    Costs shrink the trades slightly, so the share is interpolated between a book without
+    costs and one at ``DEAR_BPS``. The terminal uses this instead of the engine, so that any
+    cost can be chosen without a new simulation. ``studio`` measures the error.
     """
-    return (1 + gross) * (1 - one_way * traded) - 1
+    share = traded + (traded_dear - traded) * bps / DEAR_BPS
+    return (1 + gross) * (1 - bps / 1e4 * share) - 1
 
 
 def annual(returns: Matrix) -> float:
@@ -153,7 +156,7 @@ def studio(
     makers = {"weekly": weekly_schedule, "monthly": monthly_schedule}
     schedules = {f: makers[f](m.dates, first) for f in settings.frequencies}
     pairs, start = offered(settings, config), schedules["weekly"][0][1]
-    levels = [b for b in config.costs.one_way_bps if b]
+    levels = [b for b in config.costs.one_way_bps if 0 < b <= DEAR_BPS]
 
     def study(job: tuple[str, str]) -> list[dict]:
         signal, frequency = job
@@ -175,10 +178,11 @@ def studio(
                     start=start,
                 )
 
-            free = run(0)
-            gross, share = free.net_returns, free.traded / free.before
+            free, dear = run(0), run(DEAR_BPS)
+            gross = free.net_returns
+            shares = free.traded / free.before, dear.traded / dear.before
             gap = max(
-                abs(annual(shortcut(gross, share, b / 1e4)) - annual(run(b).net_returns))
+                abs(annual(shortcut(gross, *shares, b)) - annual(run(b).net_returns))
                 for b in levels
             )
             rows.append(
@@ -188,7 +192,8 @@ def studio(
                     "top_k": k,
                     "allocation": allocation,
                     "gross": gross,
-                    "traded": share,
+                    "traded": shares[0],
+                    "traded_dear": shares[1],
                     "gap": gap,
                     "status": dict(plan.status),
                 }
@@ -208,7 +213,7 @@ def studio(
 def published_gap(books: list[dict], curves: pl.DataFrame, config: PortfolioConfig) -> float:
     """Largest difference from the published daily returns, where the settings coincide."""
     published = {n: g for (n,), g in curves.group_by("portfolio", maintain_order=True)}
-    cost = config.costs.primary_one_way_bps / 1e4
+    cost = config.costs.primary_one_way_bps
     gaps = []
     for b in books:
         if b["frequency"] != "weekly":
@@ -220,7 +225,9 @@ def published_gap(books: list[dict], curves: pl.DataFrame, config: PortfolioConf
         name = UNIVERSE if b["signal"] == UNIVERSE else name
         if name in published:
             theirs = published[name]["net_return"].to_numpy()
-            gaps.append(np.abs(shortcut(b["gross"], b["traded"], cost) - theirs).max())
+            gaps.append(
+                np.abs(shortcut(b["gross"], b["traded"], b["traded_dear"], cost) - theirs).max()
+            )
     if not gaps:
         raise ValueError("no portfolio of the grid was published before")
     return float(np.max(gaps))
@@ -462,6 +469,7 @@ def main(argv: list[str] | None = None) -> None:
                     "session_date": grid["dates"],
                     "gross_return": b["gross"].astype(np.float32),
                     "traded_share": b["traded"].astype(np.float32),
+                    "traded_share_50bps": b["traded_dear"].astype(np.float32),
                 }
             ).select(*(pl.lit(b[k]).alias(k) for k in keys), pl.all())
             for b in grid["books"]

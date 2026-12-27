@@ -62,11 +62,13 @@ def test_costs_added_afterwards_match_the_engine():
     opened = price * np.exp(RNG.normal(0, 0.005, price.shape))
     run = {
         c: simulate(opened, price, targets, Charges(one_way=c), capital=1e6, start=5)
-        for c in (0.0, 0.005)
+        for c in (0.0, 0.0025, 0.005)
     }
     free = run[0.0]
-    ours = build.shortcut(free.net_returns, free.traded / free.before, 0.005)
-    assert abs(build.annual(ours) - build.annual(run[0.005].net_returns)) < 1e-3
+    shares = [run[c].traded / run[c].before for c in (0.0, 0.005)]
+    for c, book in run.items():
+        ours = build.shortcut(free.net_returns, *shares, c * 1e4)
+        assert abs(build.annual(ours) - build.annual(book.net_returns)) < 5e-4
     assert build.annual(free.net_returns) - build.annual(ours) > 0.05
 
 
