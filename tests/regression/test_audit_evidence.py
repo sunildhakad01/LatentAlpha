@@ -24,9 +24,9 @@ def test_committed_audit_matches_documented_findings():
 def test_committed_quality_report_is_clean_and_matches_the_documentation():
     report = json.loads((ROOT / "artifacts/data_quality/research.json").read_text())
     critical = [c for c in report["checks"] if c["severity"] == "critical"]
-    assert len(critical) == 8
+    assert len(critical) == 9
     assert all(c["failures"] == 0 for c in critical)
-    assert report["panel"]["rows"] == 14_887_471
+    assert report["panel"]["rows"] == 14_887_394
     assert report["panel"]["rows"] + report["quarantined_rows"] == report["raw_rows"]
     assert report["universe"]["distinct_securities"] == 452
     assert report["universe"]["last_effective"] < "2016-01-04"
@@ -102,10 +102,10 @@ def test_published_discovery_matches_the_code_and_the_documentation():
         tree = parse(item["definition"], record["input_features"])
         assert expression_hash(tree) == item["hash"]
 
-    # README: H3 fails, and IC falls from 0.028 to 0.003.
+    # README: H3 fails, and IC falls from 0.024 to 0.004.
     assert not record["decision"]["h3_supported"]
     assert record["decision"]["candidate"] == "momentum_12_1"
-    for part, value in (("search", 0.028), ("validation", 0.003)):
+    for part, value in (("search", 0.024), ("validation", 0.004)):
         ics = [e[part]["mean_ic"] for e in record["expressions"]]
         assert round(sum(ics) / len(ics), 3) == value
     report = (folder / "symbolic_discovery_report.md").read_text(encoding="utf-8")

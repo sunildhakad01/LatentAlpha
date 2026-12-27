@@ -12,7 +12,7 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R6 | Kaggle licence invalid at origin | M | H | No raw or per-security data published | Controlled for data; origin unresolved |
 | R7 | French data redistributed by accident | M | M | Run-time download; ignored by Git; test on tracked files | Controlled |
 | R8 | Preferred shares, funds or duplicate share classes enter the universe | M | M | Suffix filter, issuer de-duplication, manual check of names | Mostly controlled; foreign listings remain |
-| R9 | Bad prints or missed splits create false signals | M | H | 194 rows quarantined; large universe moves reviewed | Controlled inside the universe; 3,589 large moves elsewhere not reviewed |
+| R9 | Bad prints or missed splits create false signals | M | H | 271 rows quarantined; large universe moves reviewed | Controlled inside the universe; 3,588 large moves elsewhere not reviewed |
 | R10 | Kaggle removes or changes the file | L | H | SHA-256 recorded; keep a private copy | Hash recorded; copy is the owner's task |
 | R11 | Python 3.11 and capped libraries go out of support | Certain | M | Move to 3.12 | Decision needed |
 | R12 | 2008 is not in any test window | Certain | M | Stated limit on H4 | Accepted |
@@ -22,14 +22,16 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R16 | Streamlit limits change | M | L | Small aggregate files; light dependencies | Controlled |
 | R17 | Data ends in 2017, so findings may not hold today | Certain | M | Stated in all output | Accepted |
 | R18 | Dividends missing before March 2011 bias returns and alpha | Certain | M | Rows labelled; H5 limited to later dates; IC reported on both sides | Accepted; cannot be fixed with approved data |
-| R19 | Volume adjusted twice for some splits misranks liquidity | L | M | Shift check in the quality report; AIG and BRK-B documented | Accepted |
+| R19 | Volume adjusted twice for some splits misranks liquidity | L | M | Shift check in the quality report; AIG and BRK-B sessions count as untraded; minimum median volume | Controlled since Stage 07 (audit D1, D2) |
 | R20 | Wrong company joined to fundamentals | H | H | Fundamentals cannot be enabled | Controlled |
 | R21 | Short-term reversal is lost to trading costs | H | H | Costs are part of H5; break-even shown in the factor report | Open: for `rev_1`, break-even is about 9 bps one way over the development period but only 4 in the test windows |
 | R22 | Factors come from published research already filtered for success | H | M | Untouched holdout; no claim beyond the correction made | Accepted |
 | R23 | The momentum candidate benefits from survivorship | M | H | Warning on every figure; later stages compare against it, not against zero | Open: cannot be measured with this data |
 | R24 | NDCG rewards models that merely pick volatile stocks | H | M | NDCG is supplementary; the report shows best and worst shares of the top decile | Observed with LambdaRank |
-| R25 | Evolutionary search fits noise or one market regime | Certain | H | Search years separate from test years; noise controls; all attempts counted | Observed: average IC fell from 0.028 to 0.003 |
+| R25 | Evolutionary search fits noise or one market regime | Certain | H | Search years separate from test years; noise controls; all attempts counted | Observed: average IC fell from 0.024 to 0.004 |
 | R26 | A value depends on whether later data exists, not on its content | L | H | Values computed for the whole universe; test covers members without a label | Found and fixed in Stage 05 (ADR-042) |
 | R27 | Simulated fills at adjusted opens are read as real orders | M | H | Labelled in every report; no share counts claimed; no market impact modelled | Accepted |
-| R28 | The chosen portfolio is the best of several by luck | H | H | 24 portfolios and 2,173 earlier trials counted; overfitting probability and deflated Sharpe reported | Observed: 37% overfitting probability; 2% chance of beating luck once all trials are counted |
+| R28 | The chosen portfolio is the best of several by luck | H | H | 24 portfolios and 2,173 earlier trials counted; overfitting probability and deflated Sharpe reported | Observed: 31% overfitting probability; 1% chance of beating luck once all trials are counted |
 | R29 | Long-short results are taken as attainable | M | H | Marked theoretical; cannot be chosen; borrow availability, margin and recalls stated as missing | Controlled |
+| R30 | Tests pass although the code is wrong | M | H | Mistakes planted on purpose; test market with outsiders and changing members | Found and fixed in Stage 07 (audit D4) |
+| R31 | Significance tests are too lenient for slow signals | Certain | M | Comparison with random signals of the same speed; required by the holdout pass rule | Measured in Stage 07: 2.2% instead of 0.3% beyond \|t\| = 3 for yearly signals |

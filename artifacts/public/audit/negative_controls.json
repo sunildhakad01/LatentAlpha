@@ -1,0 +1,196 @@
+{
+ "warning": "Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.",
+ "dataset_version": "3+d9317c8fb2d6",
+ "config_sha256": "15007a62a023f8c664c31e6cc53a87bf24b67d7dbc16ca21699dc8c9d7bdaf78",
+ "git_commit": "be5f481768e34ce6e9df332bb4d805a27dac1c00",
+ "uncommitted_changes": true,
+ "last_session_loaded": "2014-12-31",
+ "future_perturbation": [
+  {
+   "cut": "2010-12-31",
+   "training_rows_compared": 243176,
+   "training_rows_identical": true,
+   "windows_compared": 4,
+   "factor_choices_identical": true,
+   "scores_identical": true,
+   "decisions_compared": 0,
+   "largest_target_weight_gap": 0.0,
+   "later_inputs_differ": true
+  },
+  {
+   "cut": "2012-06-29",
+   "training_rows_compared": 318458,
+   "training_rows_identical": true,
+   "windows_compared": 5,
+   "factor_choices_identical": true,
+   "scores_identical": true,
+   "decisions_compared": 78,
+   "largest_target_weight_gap": 0.0,
+   "later_inputs_differ": true
+  },
+  {
+   "cut": "2014-03-14",
+   "training_rows_compared": 403848,
+   "training_rows_identical": true,
+   "windows_compared": 7,
+   "factor_choices_identical": true,
+   "scores_identical": true,
+   "decisions_compared": 167,
+   "largest_target_weight_gap": 0.0,
+   "later_inputs_differ": true
+  }
+ ],
+ "random_features": {
+  "runs": 20,
+  "ridge": {
+   "real_ic": 0.011744691974514212,
+   "control_mean": 0.0003957005096786495,
+   "control_range": [
+    -0.006830966074528068,
+    0.007533004332622787
+   ],
+   "controls_beyond_t_2": 0,
+   "controls_as_good_as_real": 0
+  },
+  "lgbm_regressor_tuned": {
+   "real_ic": 0.025329965288478848,
+   "control_mean": -0.000987510317856381,
+   "control_range": [
+    -0.00891029356224355,
+    0.007683388842019246
+   ],
+   "controls_beyond_t_2": 3,
+   "controls_as_good_as_real": 0
+  }
+ },
+ "permuted_labels": {
+  "runs": 20,
+  "ridge": {
+   "real_ic": 0.011744691974514212,
+   "control_mean": -0.0005737044075570434,
+   "control_range": [
+    -0.0059901501622341355,
+    0.0071804721035071805
+   ],
+   "controls_beyond_t_2": 0,
+   "controls_as_good_as_real": 0
+  },
+  "lgbm_regressor_tuned": {
+   "real_ic": 0.025329965288478848,
+   "control_mean": 0.0002822442142998773,
+   "control_range": [
+    -0.0049323112110936235,
+    0.00655862441959372
+   ],
+   "controls_beyond_t_2": 0,
+   "controls_as_good_as_real": 0
+  }
+ },
+ "calibration": [
+  {
+   "signal_memory": "none",
+   "daily_autocorrelation": 0.0,
+   "draws": 400,
+   "ic_standard_deviation": 0.0022299593540015235,
+   "beyond_t_1_96": 0.05,
+   "beyond_t_3": 0.0075
+  },
+  {
+   "signal_memory": "about a week",
+   "daily_autocorrelation": 0.8,
+   "draws": 400,
+   "ic_standard_deviation": 0.004241489160462114,
+   "beyond_t_1_96": 0.0825,
+   "beyond_t_3": 0.0125
+  },
+  {
+   "signal_memory": "about a month",
+   "daily_autocorrelation": 0.96,
+   "draws": 400,
+   "ic_standard_deviation": 0.004874842011952132,
+   "beyond_t_1_96": 0.085,
+   "beyond_t_3": 0.0125
+  },
+  {
+   "signal_memory": "about a year",
+   "daily_autocorrelation": 0.997,
+   "draws": 400,
+   "ic_standard_deviation": 0.005411136854850312,
+   "beyond_t_1_96": 0.1125,
+   "beyond_t_3": 0.0225
+  }
+ ],
+ "momentum_against_random_signals": {
+  "daily_autocorrelation": 0.9949534956503829,
+  "draws": 1000,
+  "momentum_ic": 0.038517414074636325,
+  "random_middle_95_percent": [
+   -0.009998087832457536,
+   0.009379120830141157
+  ],
+  "one_sided_p": 0.000999000999000999
+ },
+ "momentum_top_10_against_random_portfolios": {
+  "draws": 300,
+  "cagr": {
+   "momentum": 0.23096365142170194,
+   "random_middle_95_percent": [
+    0.0058843625884716765,
+    0.18562098601081334
+   ],
+   "random_median": 0.09486457136674709,
+   "one_sided_p": 0.0033222591362126247
+  },
+  "sharpe": {
+   "momentum": 0.9135221956638603,
+   "random_middle_95_percent": [
+    0.12822016115396084,
+    0.9863240056914528
+   ],
+   "random_median": 0.5713922615509361,
+   "one_sided_p": 0.04983388704318937
+  }
+ },
+ "synthetic_markets_not_real_data": [
+  {
+   "planted_daily_return_per_unit": 0.0,
+   "markets": 5,
+   "ic_of_the_hidden_signal": 0.0005862488562214056,
+   "ridge": {
+    "mean_ic": 0.0036962109014798397,
+    "markets_with_t_above_3": 0
+   },
+   "lgbm_regressor_tuned": {
+    "mean_ic": 0.002503051658915237,
+    "markets_with_t_above_3": 0
+   }
+  },
+  {
+   "planted_daily_return_per_unit": 0.0002,
+   "markets": 5,
+   "ic_of_the_hidden_signal": 0.018591554488862225,
+   "ridge": {
+    "mean_ic": 0.013623217277238763,
+    "markets_with_t_above_3": 2
+   },
+   "lgbm_regressor_tuned": {
+    "mean_ic": 0.011197193550229054,
+    "markets_with_t_above_3": 1
+   }
+  },
+  {
+   "planted_daily_return_per_unit": 0.0005,
+   "markets": 5,
+   "ic_of_the_hidden_signal": 0.04553685952148804,
+   "ridge": {
+    "mean_ic": 0.03677574109352734,
+    "markets_with_t_above_3": 5
+   },
+   "lgbm_regressor_tuned": {
+    "mean_ic": 0.03619283253267904,
+    "markets_with_t_above_3": 5
+   }
+  }
+ ],
+ "run_seconds": 1100.0
+}

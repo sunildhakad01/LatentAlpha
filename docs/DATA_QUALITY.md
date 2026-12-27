@@ -9,8 +9,8 @@ Measured on 2026-12-27 from the full dataset, version `3+d9317c8fb2d6`. The mach
 | Item | Value |
 |---|---|
 | Raw rows | 14,887,665 |
-| Rows in panel | 14,887,471 |
-| Rows quarantined | 194 |
+| Rows in panel | 14,887,394 |
+| Rows quarantined | 271 |
 | Securities with data | 7,163 of 7,195 files; 32 are empty |
 | Sessions | 14,063, from 1962-01-02 to 2017-11-10 |
 | Build time | 15 to 20 seconds on 4 cores |
@@ -28,6 +28,7 @@ All are zero in the panel. Any failure stops the build and keeps the previous st
 |---|---|---|
 | Duplicate security and date | 0 | 0 |
 | Prices inconsistent with high and low | 109 | 0 |
+| Low or high off by a factor of eight or more | 77 | 0 |
 | Date is not an NYSE session | 57 | 0 |
 | Zero or negative price | 28 | 0 |
 | Negative volume or missing value | 0 | 0 |
@@ -40,14 +41,14 @@ Counted and kept, because many are real events.
 
 | Check | Count |
 |---|---|
-| Security-days missing inside a listing | 372,402, across 5,188 securities |
+| Security-days missing inside a listing | 372,478, across 5,189 securities |
 | Securities with a gap of more than 5 sessions | 904 |
 | Securities with under 252 rows | 984 |
 | Rows with no trading volume | 24,624 |
-| Daily moves above 50% | 3,589 |
+| Daily moves above 50% | 3,588 |
 | Securities whose traded value shifted tenfold | 210 |
 
-Missing prices stay missing. Most gaps are in thinly traded securities: inside the research universe, 74 of 496,000 member-days have no price and 138 have no volume.
+Missing prices stay missing. Most gaps are in thinly traded securities: inside the research universe, 78 of 496,000 member-days have no price and 137 have no volume.
 
 ## Research universe
 
@@ -71,7 +72,7 @@ The 1,344 ETFs are excluded using the source's own folders. Another 540 files ar
 
 ## How large is the survivorship effect?
 
-Over the development period (2006-02-27 to 2015-12-31), an equal-weighted portfolio of universe members returned about 6.0% a year, against 7.2% for the French market factor. The daily correlation was 0.985.
+Over the development period (2006-02-27 to 2015-12-31), an equal-weighted portfolio of universe members returned about 5.9% a year, against 7.2% for the French market factor. The daily correlation was 0.985.
 
 This does not show that the bias is absent. The universe leaves out dividends before March 2011 while the French figure includes them, and it holds only very large, heavily traded stocks. The two effects cannot be separated with this data.
 

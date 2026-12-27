@@ -202,7 +202,7 @@ Opened once, with `latentalpha-holdout open`, after `artifacts/final_evaluation_
 **Pass rule for the strategy**, in the primary period at 10 bps. It is *confirmed* only if all four hold:
 
 1. The 95% bootstrap interval of the mean IC lies above zero.
-2. The mean IC beats 97.5% of 1,000 random signals that change as slowly. This is needed because the usual tests are too lenient for slow signals ([audit](RESEARCH_AUDIT.md)).
+2. The mean IC beats 97.5% of 1,000 random signals that change as slowly. The usual tests are too lenient for slow signals ([audit](RESEARCH_AUDIT.md)). This adds to condition 1 and is not enough by itself, because random signals do not bet on groups of similar stocks.
 3. The 95% interval of the annual return above the equal-weight universe lies above zero.
 4. The six-factor alpha has t > 2.
 

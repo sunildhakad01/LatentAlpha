@@ -149,3 +149,18 @@ A buy-and-hold curve is the price history rescaled, which the data rules do not 
 
 ### ADR-049: The equal-weight universe is the main benchmark
 It carries the same survivorship bias as the portfolios. SPY does not, so beating SPY could come from the bias alone.
+
+### ADR-050: Volumes known to be wrong count as untraded
+The vendor's error in BRK-B and AIG volumes could be guessed at and divided out. Excluding the sessions invents nothing. The dates are written in the source module, where they can be reviewed. A minimum median volume of 100 units covers stocks whose old volumes were rounded away by later splits.
+
+### ADR-051: The invented test market has outsiders and changing membership
+With every stock always a member, code that ignored membership passed all tests. Planting mistakes in copies of the code showed this. The invented market now resembles the real one, where most stored prices belong to non-members.
+
+### ADR-052: Negative controls are a command, not a one-off script
+`latentalpha-audit` repeats them on the real development data, so that they can be run again after any change. Their results are published like any other.
+
+### ADR-053: Slow signals must also beat random signals of the same speed
+Newey-West errors and the block bootstrap allow for overlapping labels, not for a ranking that barely changes for months. On random signals they therefore report significance too often. Comparing with random signals of equal persistence on the same returns exposes this. It adds to the usual test and does not replace it: random signals do not share bets across similar stocks, so for real factors this null alone is too narrow. Earlier tests are left as they were, because the correction can only weaken claims, and none was made.
+
+### ADR-054: The holdout has its own command that refuses to run twice
+Normal code cannot load holdout prices. `latentalpha-holdout open` checks the committed manifest against code, settings, local data and published results first. Its rehearsal mode repeats 2011 to 2014 through the same code and must reproduce the published numbers exactly, so that an error is found before the only run.

@@ -19,7 +19,7 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 |---|---|---|
 | `config` | Strict typed settings and fingerprint | Yes |
 | `data` | Acquisition, panel, quality checks, universe, DuckDB access, French and SEC adapters | Yes |
-| `validation` | Purged walk-forward splits, holdout protection | Splits |
+| `validation` | Purged walk-forward splits, holdout protection, negative controls | Yes |
 | `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Yes |
 | `models` | Momentum, linear and LightGBM models | Yes |
 | `statistics` | IC inference, multiple testing, regimes, overfitting | Yes |
@@ -144,3 +144,17 @@ It takes 9 to 11 minutes with four single-threaded workers: about 1.9 GB for the
 | `portfolio_report.md` | Generated report | `artifacts/public/portfolio/` |
 
 It takes about a minute and 1.6 GB of memory.
+
+## Audit and holdout
+
+`latentalpha-audit` repeats the negative controls on development data and invented markets. It writes `negative_controls.json` and `negative_controls_report.md` to `artifacts/public/audit/`.
+
+`latentalpha-holdout` has three actions:
+
+| Action | What it does |
+|---|---|
+| `rehearse` | Repeats 2011 to 2014 through the holdout code and compares with the published results. Loads nothing from 2015 |
+| `freeze` | Writes `artifacts/final_evaluation_manifest.json`: settings, choices, commit, and hashes of code, data and results |
+| `open` | Checks the committed manifest, extends the universe to 2017-11-10, runs once and writes to `artifacts/public/holdout/`. Refuses if anything changed or if results exist |
+
+Security-level weights and trades of the holdout stay in `data/research/holdout_*/`.

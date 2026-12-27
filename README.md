@@ -8,7 +8,7 @@ It is not a price predictor or a trading system. It never sends orders.
 
 - **H1, single factors: not supported.** None of 60 factors passed. Twelve-month momentum came closest. [Factor report](artifacts/public/factors/factor_research_report.md)
 - **H2, LightGBM adds value: not supported.** Plain 12-1 month momentum ranked stocks better than every model in 2011 to 2014, though not by a statistically clear margin over LightGBM regression. It stays as the candidate. [Model report](artifacts/public/models/model_comparison_report.md)
-- **H3, evolved expressions help: not supported.** The best 20 of 2,060 candidates averaged an IC of 0.028 in the search years and 0.003 in 2011 to 2014. Adding them improved no model. [Discovery report](artifacts/public/discovery/symbolic_discovery_report.md)
+- **H3, evolved expressions help: not supported.** The best 20 of 2,060 candidates averaged an IC of 0.024 in the search years and 0.004 in 2011 to 2014. Adding them improved no model. [Discovery report](artifacts/public/discovery/symbolic_discovery_report.md)
 
 - **H4, effects vary by horizon or volatility: not supported.** The signal looked weaker in turbulent markets, but there were too few such days to be sure. [Portfolio report](artifacts/public/portfolio/portfolio_report.md)
 - **H5, costs and risk erode gains: supported**, but only on the cost part, which passes almost by construction. Costs took 1.8% a year from the chosen portfolio.

@@ -77,7 +77,7 @@ Two inputs differed at first for one stock, Pioneer (PXD). The separate code had
 
 | Check | Result |
 |---|---|
-| Look-ahead bias | None found. Raw files were scrambled after 2012-06-29 and 2014-03-14 and the whole pipeline rebuilt: membership, up to 160,800 scores per model and all portfolio weights up to those dates were identical |
+| Look-ahead bias | None found. Raw files were scrambled after 2012-06-29 and 2014-03-14 and the whole pipeline rebuilt (the second date again after the corrections): membership, up to 160,800 scores per model and all portfolio weights up to those dates were identical |
 | Survivorship bias | **Present and not removable.** Only securities still listed in 2017 exist in the source |
 | Future universe selection | D1 and D2. Otherwise formed from trailing data and used from the next session |
 | Cross-sectional leakage | None. Ranks use members of the same day only |
@@ -97,7 +97,42 @@ Two inputs differed at first for one stock, Pioneer (PXD). The separate code had
 
 ## Negative controls
 
-CONTROLS
+Details are in the [control report](../artifacts/public/audit/negative_controls_report.md). `latentalpha-audit` repeats them.
+
+| Control | Expected | Observed |
+|---|---|---|
+| Everything after three dates rewritten | No earlier value changes | No change in 403,848 training rows, all scores and 167 weekly decisions |
+| 20 sets of random features | IC near zero | Ridge 0.0004 and LightGBM -0.0010 on average, against 0.0117 and 0.0253 with real factors |
+| 20 label sets with return paths swapped in 63-session blocks | IC near zero | -0.0006 and 0.0003 |
+| Invented markets without an effect | Nothing found | 0 of 10 fits with t above 3 |
+| Invented markets, strong effect (IC 0.046) | Found | 10 of 10 fits with t above 3, at about 80% of the possible IC |
+| Invented markets, weak effect (IC 0.019) | Often missed | 3 of 10 fits with t above 3 |
+| Hand-worked accounting cases | Exact | Exact (`tests/unit/test_engine.py`) |
+
+**What this says about the results.** The pipeline does not create skill from nothing. LightGBM's IC of 0.025 is more than noise. The weak-effect markets show the other side: in four years of data, a true IC near 0.02 is usually missed.
+
+**The significance tests are too lenient for slow signals.** Among random signals that change over about a year, 11.2% had \|t\| above 1.96 instead of 5%, and 2.2% had \|t\| above 3 instead of 0.3%. The lags cover overlapping labels, not rankings that hardly move. No claim in this project rests on such a test, so no published conclusion changes. The correction would only make H1, which already fails, harder to pass.
+
+**Momentum against luck.** Its IC of 0.0385 beat all 1,000 random signals of equal speed. That is a low bar: such signals do not bet on groups of similar stocks, as momentum does. Its Sharpe ratio was matched by 5% of 300 random ten-stock portfolios. Neither figure allows for momentum being the best of many candidates.
+
+## Effect of the corrections
+
+Every development experiment was run again under unchanged rules. 22 of 8,000 membership entries changed, all before June 2010.
+
+| Result | Before | After |
+|---|---|---|
+| Largest change in any factor's IC (test windows) | | 0.0003 |
+| Factors passing H1 | 0 of 60 | 0 of 60 |
+| Tuned LightGBM, IC | 0.0244 | 0.0253 |
+| LightGBM minus momentum, IC (97.5% interval) | -0.0141 (-0.050 to 0.015) | -0.0132 (-0.049 to 0.016) |
+| Best 20 expressions, average IC in search years and after | 0.028 and 0.003 | 0.024 and 0.004 |
+| Gain from adding expressions: Elastic Net, LightGBM | -0.0020, 0.0005 | 0.0004, 0.0033 |
+| Chosen portfolio | Momentum, top 10 | The same, with identical returns |
+| Probability of overfitting (Sharpe) | 37% | 31% |
+| Chance of beating luck, all trials counted | 2% | 1% |
+| H1 to H5 | No, no, no, no, costs only | The same |
+
+The momentum portfolio did not change because it needs no training and its universe was correct from 2011. The search found almost the same best expression, with one input replaced by a close relative.
 
 ## Limitations that are not defects
 

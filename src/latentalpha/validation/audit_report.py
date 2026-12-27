@@ -165,11 +165,11 @@ Random signals on the real returns of 2011 to 2014. The tests are too lenient fo
 
 {places}
 
-These shares ignore that momentum was picked as the best of many candidates.
+**This is a low bar.** Random signals treat every stock separately. Momentum bets on groups of similar stocks that rise and fall together, so its result is far less certain than these shares suggest. The usual test, with t near 2.7 for the IC, allows for that and is the stricter one here. Momentum was also picked as the best of many candidates.
 
 ## Invented markets
 
-**Synthetic data, not market research.** 200 invented stocks on the real calendar, {c["synthetic_markets_not_real_data"][0]["markets"]} markets for each effect size.
+**Synthetic data, not market research.** Shows what the software can detect in four years of data. 200 invented stocks on the real calendar, {c["synthetic_markets_not_real_data"][0]["markets"]} markets for each effect size.
 
 {invented}
 """
