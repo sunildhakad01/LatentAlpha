@@ -3,9 +3,18 @@
 import sys
 from pathlib import Path
 
-from latentalpha.config import load_config, load_monitoring_config, load_portfolio_config
+from latentalpha.config import (
+    load_config,
+    load_monitoring_config,
+    load_portfolio_config,
+    load_terminal_config,
+)
 
-LOADERS = {"portfolio": load_portfolio_config, "monitoring": load_monitoring_config}
+LOADERS = {
+    "portfolio": load_portfolio_config,
+    "monitoring": load_monitoring_config,
+    "terminal": load_terminal_config,
+}
 
 
 def main(paths: list[str]) -> int:

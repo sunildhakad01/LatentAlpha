@@ -38,6 +38,7 @@ latentalpha-holdout = "latentalpha.backtesting.holdout:main"
 latentalpha-audit = "latentalpha.validation.audit:main"
 latentalpha-explain = "latentalpha.explainability.experiment:main"
 latentalpha-monitor = "latentalpha.monitoring.experiment:main"
+latentalpha-terminal = "latentalpha.terminal.build:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
@@ -51,7 +52,7 @@ packages = ["src/latentalpha"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tests"]
+pythonpath = ["tests", "dashboard"]
 addopts = "-ra --strict-markers --import-mode=importlib"
 markers = ["network: contacts an external data source; excluded from CI"]
 

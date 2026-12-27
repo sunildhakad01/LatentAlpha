@@ -320,6 +320,26 @@ class MonitoringConfig(_Strict):
         return _digest(self)
 
 
+class TerminalConfig(_Strict):
+    """What the research terminal may explore. Read by nothing that supports a conclusion."""
+
+    top_k: tuple[Annotated[int, Field(ge=10, le=100)], ...] = Field(min_length=1)
+    frequencies: tuple[Literal["weekly", "monthly"], ...] = Field(min_length=1)
+    allocations: tuple[Literal["equal", "inverse_volatility", "minimum_variance"], ...] = Field(
+        min_length=1
+    )
+    rolling_beta_days: Annotated[int, Field(ge=60)]
+
+    @model_validator(mode="after")
+    def _needed_for_the_checks(self) -> Self:
+        if "weekly" not in self.frequencies or "equal" not in self.allocations:
+            raise ValueError("weekly equal weights are needed to compare with published results")
+        return self
+
+    def fingerprint(self) -> str:
+        return _digest(self)
+
+
 def _digest(model: BaseModel) -> str:
     payload = json.dumps(model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode()).hexdigest()
@@ -338,6 +358,10 @@ def load_portfolio_config(path: str | Path) -> PortfolioConfig:
 
 def load_monitoring_config(path: str | Path) -> MonitoringConfig:
     return MonitoringConfig.model_validate(_read(path))
+
+
+def load_terminal_config(path: str | Path) -> TerminalConfig:
+    return TerminalConfig.model_validate(_read(path))
 
 
 def load_config(path: str | Path) -> ResearchConfig:

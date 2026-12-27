@@ -1,0 +1,6 @@
+# Exploratory portfolio grid and rolling measures shown in the research terminal.
+# Development window only. No conclusion depends on these portfolios.
+top_k: [10, 20, 30, 50]
+frequencies: [weekly, monthly]
+allocations: [equal, inverse_volatility, minimum_variance]
+rolling_beta_days: 126
