@@ -34,8 +34,8 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 
 | Phase | Work | Gate to continue |
 |---|---|---|
-| **0. Review** | Decide the four questions in the README; confirm licensing | Protocol approved |
-| **1. Data check** | Open data access; test 10 stocks with known splits, bonuses and demergers; compare two sources | **Gate 1:** all known events handled, and at least 99% of daily returns agree within 10 bps† after excluding explained differences |
+| **0. Review** | Settle the open decisions in the README; confirm licensing | Protocol approved |
+| **1. [Data check](08-phase-1-data-check.md)** | Open Upstox access; test 10 stocks with known splits, bonuses and demergers; compare two sources | **Gate 1:** all known events handled, and at least 99% of daily returns agree within 10 bps† after excluding explained differences |
 | **2. Foundation** | Repository, tests, data pipeline, publication filter; begin rebuilding membership | **Gate 2:** leakage tests catch planted errors; no price data in public outputs |
 | **3. Baselines** | Factors, IC analysis, linear model, LightGBM | **Gate 3:** shuffled data shows no signal; power table updated |
 | **4. Portfolio** | Costs, turnover control, stress tests | **Gate 4:** hand-calculated example matches exactly |

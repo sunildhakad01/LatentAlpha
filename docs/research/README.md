@@ -27,12 +27,15 @@ Go ahead with the MVP, on three conditions:
 | **Defer** | Deep learning, reinforcement-learning or LLM alpha search | Little data, high cost and weak evidence of benefit at this scale |
 | **Exclude** | Live trading, or public rankings of named stocks | Regulatory exposure, and not needed for the research |
 
-## Decisions needed from you
+## Decision made
 
-1. **Data source.** Do you have, or can you open, an Upstox account? Its read-only token is the best free automated option found. Without it, the project falls back to `yfinance`, which is weaker on both terms and data quality.
-2. **Public or private app.** The recommendation is a public app without named current-stock rankings. A private app could show more.
-3. **Your status as a researcher.** Are you a student or affiliated with an academic institution? NSE's data policy has a route for non-commercial researchers, with possible fee reductions.
-4. **Universe.** Do you accept NIFTY 50 as a pipeline test, with NIFTY 100 as the first research-grade target?
+- **Data source: Upstox** (27 December 2026), subject to passing the [Phase 1 data check](08-phase-1-data-check.md).
+
+## Decisions still needed
+
+1. **Public or private app.** The recommendation is a public app without named current-stock rankings. A private app could show more.
+2. **Your status as a researcher.** Are you a student or affiliated with an academic institution? NSE's data policy has a route for non-commercial researchers, with possible fee reductions.
+3. **Universe.** Do you accept NIFTY 50 as a pipeline test, with NIFTY 100 as the first research-grade target?
 
 ## Documents
 
@@ -45,6 +48,7 @@ Go ahead with the MVP, on three conditions:
 | [05-deployment-and-architecture.md](05-deployment-and-architecture.md) | Hosting matrix and recommended architecture |
 | [06-risk-register.md](06-risk-register.md) | Risks, impact and mitigation |
 | [07-scope-and-roadmap.md](07-scope-and-roadmap.md) | MVP, expanded scope, phases and gates |
+| [08-phase-1-data-check.md](08-phase-1-data-check.md) | Upstox test plan, pass conditions and questions to send |
 | [planning_calculations.py](planning_calculations.py) | Reproduces the power, selection-bias and cost figures |
 
 ## How far the evidence was checked
