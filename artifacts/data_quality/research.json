@@ -1,7 +1,7 @@
 {
   "dataset_version": "3+d9317c8fb2d6",
   "profile": "research",
-  "config_sha256": "a2b9495bc173056ebbfda639cabbb6ba19aad4bf25e3e3a2f1018e92bcc7d9d4",
+  "config_sha256": "8f0b49362d48606f088c137c2d77addaabc4eb888cb309f77cef3f461350583c",
   "raw_stock_files": 7195,
   "raw_rows": 14887665,
   "panel": {
@@ -123,8 +123,8 @@
   },
   "benchmark_included": true,
   "performance": {
-    "build_seconds": 32.0,
-    "peak_rss_mb": 5006,
+    "build_seconds": 23.6,
+    "peak_rss_mb": 4860,
     "store_mb": 248.6,
     "store_files": 60
   }

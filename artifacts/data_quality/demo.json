@@ -1,7 +1,7 @@
 {
   "dataset_version": "3+d9317c8fb2d6",
   "profile": "demo",
-  "config_sha256": "eb6769e923e23cc8f1c3dd3b439eb687c2652a87b38f4a5b6ea8a09fb4492007",
+  "config_sha256": "5b6815a7ed6e0b79d1126fbdcf1c82a87906eabd2e63153791661559484e72af",
   "raw_stock_files": 7195,
   "raw_rows": 14887665,
   "panel": {
@@ -123,8 +123,8 @@
   },
   "benchmark_included": true,
   "performance": {
-    "build_seconds": 14.3,
-    "peak_rss_mb": 5067,
+    "build_seconds": 12.0,
+    "peak_rss_mb": 4772,
     "store_mb": 248.5,
     "store_files": 60
   }

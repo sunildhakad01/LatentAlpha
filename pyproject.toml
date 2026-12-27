@@ -31,6 +31,7 @@ dependencies = [
 [project.scripts]
 latentalpha-data = "latentalpha.data.cli:main"
 latentalpha-factors = "latentalpha.factors.research:main"
+latentalpha-models = "latentalpha.models.experiment:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
@@ -58,3 +59,4 @@ select = ["E", "F", "I", "B", "UP", "NPY", "PD", "RUF", "S102", "S301", "S307"]
 [tool.ruff.lint.per-file-ignores]
 # Prose templates: long lines and typographic dashes are intended.
 "src/latentalpha/factors/report.py" = ["E501", "RUF001"]
+"src/latentalpha/models/report.py" = ["E501", "RUF001"]

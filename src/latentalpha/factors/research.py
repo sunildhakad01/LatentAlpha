@@ -12,6 +12,8 @@ import resource
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -44,17 +46,19 @@ class Windows:
     folds: list
 
 
-def load_market(store: Path, config: ResearchConfig) -> MarketPanel:
+def load_market(store: Path, config: ResearchConfig, *, before: date | None = None) -> MarketPanel:
+    """Load prices dated before the holdout, or before an even earlier date."""
+    cutoff = min(before or config.validation.holdout_start, config.validation.holdout_start)
     built_from = json.loads((store / "quality_report.json").read_text(encoding="utf-8"))
     if built_from["config_sha256"] != config.fingerprint():
         raise ValueError("the store was built from another configuration: rebuild it")
-    connection = connect(store, holdout_start=config.validation.holdout_start)
+    connection = connect(store, holdout_start=cutoff)
 
     def read(query: str) -> pl.DataFrame:
         return pl.from_arrow(connection.sql(query).to_arrow_table())
 
     columns = "session_date, open, high, low, close, volume"
-    days = sessions(config.data.start, config.validation.holdout_start)["session_date"]
+    days = sessions(config.data.start, cutoff)["session_date"]
     return from_frames(
         read(
             f"select security_id, {columns} from daily_panel where security_id::varchar in "
@@ -62,7 +66,7 @@ def load_market(store: Path, config: ResearchConfig) -> MarketPanel:
         ),
         read("select * from universe"),
         read(f"select {columns} from benchmark"),
-        days.filter(days < config.validation.holdout_start).to_list(),
+        days.filter(days < cutoff).to_list(),
     )
 
 
@@ -218,18 +222,15 @@ def evaluate(m: MarketPanel, config: ResearchConfig) -> dict:
         for name, method in (("q_bh", "fdr_bh"), ("q_by", "fdr_by"))
     )
 
-    def choose(window: Matrix) -> tuple[dict[str, selection.Verdict], Matrix]:
-        """Run the fixed selection rules on the sessions in ``window`` and nothing else."""
-        between = evaluation.rank_correlations(scores[:, window[session_of_cell]])
-        verdicts = selection.select(
-            ids,
-            coverage=np.nanmean(coverage[:, window], axis=1),
-            t_statistics=np.array([inference.hac_mean(ic[window], primary)["t"] for ic in ics]),
-            agreement=np.array([selection.sign_agreement(ic[window]) for ic in ics]),
-            correlations=between,
-        )
-        return verdicts, between
-
+    choose = partial(
+        selection.select_window,
+        ids=ids,
+        ics=ics,
+        coverage=coverage,
+        scores=scores,
+        session_of_score=session_of_cell,
+        horizon=primary,
+    )
     verdicts, correlations = choose(development)
     position = np.arange(len(m.dates))
     # Training stops far enough before the test window for every label to be known.

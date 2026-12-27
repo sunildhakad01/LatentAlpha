@@ -97,8 +97,38 @@ class ValidationConfig(_Strict):
     holdout_start: date
 
 
+class LightGBMConfig(_Strict):
+    """Starting values, not optimised ones. Search ranges are in models.tuning."""
+
+    learning_rate: Annotated[float, Field(gt=0, le=1)]
+    n_estimators: Annotated[int, Field(gt=0, le=1000)]
+    num_leaves: Annotated[int, Field(ge=2, le=255)]
+    max_depth: Annotated[int, Field(gt=0, le=12)]
+    min_child_samples: Positive
+    feature_fraction: Annotated[float, Field(gt=0, le=1)]
+    l2: Annotated[float, Field(ge=0)]
+    threads: Annotated[int, Field(gt=0, le=4)]
+
+
 class ModelConfig(_Strict):
+    """Yearly expanding windows. Tuning uses years before every validation year."""
+
     optuna_trials: Annotated[int, Field(gt=0, le=20)]
+    stability_penalty: Annotated[float, Field(ge=0)]
+    early_stopping_days: Positive
+    tuning_years: tuple[int, ...] = Field(min_length=1)
+    validation_years: tuple[int, ...] = Field(min_length=1)
+    holdout_start: date
+    lightgbm: LightGBMConfig
+
+    @model_validator(mode="after")
+    def _chronological(self) -> Self:
+        years = [*self.tuning_years, *self.validation_years]
+        if years != list(range(years[0], years[0] + len(years))):
+            raise ValueError("models: tuning then validation years must be consecutive")
+        if date(years[-1], 12, 31) >= self.holdout_start:
+            raise ValueError("models.validation_years must end before models.holdout_start")
+        return self
 
 
 class DiscoveryConfig(_Strict):
@@ -150,6 +180,8 @@ class ResearchConfig(_Strict):
     def _holdout_inside_sample(self) -> Self:
         if not self.data.start < self.validation.holdout_start < self.data.end:
             raise ValueError("validation.holdout_start must fall inside the data window")
+        if self.models.holdout_start > self.validation.holdout_start:
+            raise ValueError("models.holdout_start may not be later than validation.holdout_start")
         return self
 
     def fingerprint(self) -> str:

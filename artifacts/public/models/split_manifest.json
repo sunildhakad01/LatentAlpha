@@ -1,0 +1,108 @@
+{
+  "split_version": "1.0.0",
+  "dataset_version": "3+d9317c8fb2d6",
+  "config_sha256": "8f0b49362d48606f088c137c2d77addaabc4eb888cb309f77cef3f461350583c",
+  "horizon_sessions": 5,
+  "tuning_folds": [
+    {
+      "year": 2008,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2007-11-20",
+      "train_last_label_end": "2007-11-29",
+      "validation_first_decision": "2008-01-02",
+      "validation_last_decision": "2008-12-31",
+      "validation_last_label_end": "2009-01-09",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 87598,
+      "validation_rows": 50600
+    },
+    {
+      "year": 2009,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2008-11-20",
+      "train_last_label_end": "2008-12-01",
+      "validation_first_decision": "2009-01-02",
+      "validation_last_decision": "2009-12-31",
+      "validation_last_label_end": "2010-01-11",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 138198,
+      "validation_rows": 50400
+    },
+    {
+      "year": 2010,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2009-11-20",
+      "train_last_label_end": "2009-12-01",
+      "validation_first_decision": "2010-01-04",
+      "validation_last_decision": "2010-11-22",
+      "validation_last_label_end": "2010-12-01",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 188598,
+      "validation_rows": 44984
+    }
+  ],
+  "validation_folds": [
+    {
+      "year": 2011,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2010-11-22",
+      "train_last_label_end": "2010-12-01",
+      "validation_first_decision": "2011-01-03",
+      "validation_last_decision": "2011-12-30",
+      "validation_last_label_end": "2012-01-10",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 238982,
+      "validation_rows": 50282
+    },
+    {
+      "year": 2012,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2011-11-21",
+      "train_last_label_end": "2011-11-30",
+      "validation_first_decision": "2012-01-03",
+      "validation_last_decision": "2012-12-31",
+      "validation_last_label_end": "2013-01-09",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 289264,
+      "validation_rows": 49996
+    },
+    {
+      "year": 2013,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2012-11-20",
+      "train_last_label_end": "2012-11-29",
+      "validation_first_decision": "2013-01-02",
+      "validation_last_decision": "2013-12-31",
+      "validation_last_label_end": "2014-01-09",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 339262,
+      "validation_rows": 50396
+    },
+    {
+      "year": 2014,
+      "train_first_decision": "2006-02-27",
+      "train_last_decision": "2013-11-20",
+      "train_last_label_end": "2013-11-29",
+      "validation_first_decision": "2014-01-02",
+      "validation_last_decision": "2014-12-22",
+      "validation_last_label_end": "2014-12-31",
+      "purged_sessions": 6,
+      "embargoed_sessions": 21,
+      "train_rows": 389656,
+      "validation_rows": 49198
+    }
+  ],
+  "last_session_loaded": "2014-12-31",
+  "holdout": {
+    "first_session": "2015-01-02",
+    "last_session": "2017-11-10",
+    "untouched_from": "2016-01-04",
+    "note": "Factor statistics in Stage 03 used decisions up to December 2015. Report 2015 separately; only later sessions are strictly untouched."
+  }
+}

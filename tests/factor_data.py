@@ -2,10 +2,15 @@
 
 from dataclasses import fields, replace
 from datetime import date, timedelta
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
+from latentalpha.config import load_config
+from latentalpha.data.calendar import sessions
 from latentalpha.factors.panel import MarketPanel
+from latentalpha.models.dataset import build_dataset
 
 
 def noise_market(securities=30, sessions=330, seed=0, missing=0.0) -> MarketPanel:
@@ -42,3 +47,24 @@ def altered(m: MarketPanel, edit) -> MarketPanel:
     for name, matrix in copies.items():
         edit(name, matrix)
     return replace(m, **copies)
+
+
+@lru_cache(maxsize=1)
+def modelling_data():
+    """A noise data set on real session dates, with a small experiment configuration."""
+    config = load_config(Path(__file__).parents[1] / "configs/demo.yaml")
+    boosted = config.models.lightgbm.model_copy(update={"n_estimators": 30})
+    models = config.models.model_copy(
+        update={"optuna_trials": 2, "early_stopping_days": 60, "lightgbm": boosted}
+    )
+    config = config.model_copy(update={"models": models})
+    last = models.holdout_start - timedelta(days=1)
+    return build_dataset(noise_on_sessions(config.data.start, last), config), config
+
+
+def noise_on_sessions(start: date, end: date) -> MarketPanel:
+    days = sessions(start, end)["session_date"].to_list()
+    m = noise_market(sessions=len(days), seed=5, missing=0.001)
+    member = m.member.copy()
+    member[:, :252] = False
+    return replace(m, dates=days, member=member)

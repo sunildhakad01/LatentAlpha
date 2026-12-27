@@ -20,7 +20,7 @@ Survivorship limits what may be claimed. Conclusions apply to this survivor samp
 | Label | Open(*t+1+h*) / Open(*t+1*) − 1 | A signal known at close *t* can first trade at the next open |
 | Horizons | 5, 10 and 20 sessions; **5 is primary** | Tests H4 without choosing the best horizon afterwards |
 | Label for ranking | Cross-sectional rank within date, and five even levels from 0 to 4 | Removes market direction and tames outliers |
-| Holdout | From 2016-01-04 (470 trading days) | Opened once |
+| Holdout | From 2016-01-04 (470 trading days); for models, from 2015-01-02 | Opened once |
 
 ## Validation
 
@@ -56,7 +56,7 @@ The primary metric is the mean daily Spearman rank correlation (IC) between scor
 | | Supported if | Rejected or unproven if |
 |---|---|---|
 | **H1** Factors predict | At least one factor has \|t\| > 3 and passes a 5% false-discovery-rate test across **all** factors tried, with the same sign in at least 3 of 4 folds | No factor meets all three |
-| **H2** LightGBM adds value | IC gain over **both** ridge/elastic net and 12-1 month momentum has a 95% bootstrap interval above zero | The interval includes zero for either baseline |
+| **H2** LightGBM adds value | For the tuned regressor or the tuned ranker, the IC gain over ridge, Elastic Net **and** 12-1 month momentum has a 97.5% bootstrap interval above zero each time | Any of the three intervals includes zero, for both models |
 | **H3** Symbolic factors help | Adding them raises model IC (95% interval above zero), **or** a single expression of at most 7 nodes matches the best manual factor within a pre-set margin of 0.005 IC | Neither holds |
 | **H4** Effects vary | A joint test rejects equal IC across horizons or volatility regimes at 5%, after correction | Not rejected. This does not prove effects are constant |
 | **H5** Costs and risk erode gains | Net return at 10 bps one way, or five-factor-plus-momentum alpha, is significantly below the gross result | Both remain close to gross |
@@ -103,6 +103,24 @@ Turnover, and whether the sign matches the stated rationale, are reported but do
 
 **Family stability** is the median, across a family's factors, of the share of calendar years whose mean IC has the sign of the whole period. Ties go to the higher median absolute IC divided by its standard deviation.
 
+## Model comparison
+
+**Windows.** Models are scored on 2011, 2012, 2013 and 2014. Each year is predicted by models trained on all earlier sessions from 2006-02-27; 2005 only supplies factor history. A training session is dropped if its label is not complete before the validation year, using the label's own exit date, and a further 21 sessions are left out as an embargo. The [split manifest](../artifacts/public/models/split_manifest.json) records the exact dates, and the experiment refuses to run if they change.
+
+**Holdout for models: from 2015-01-02.** Modelling code never loads later prices. Stage 03 had already used 2015 in factor statistics, so the final evaluation reports 2015 separately, and only 2016 onwards counts as untouched.
+
+**Inputs and target.** Inputs are factor percentile ranks within each session. The factor list is chosen inside each training window by the rules above. The regression target is the rank of the 5-session forward return within the session; LambdaRank uses the five relevance levels.
+
+**Models.** Random, 20-session momentum, 12-1 month momentum, equal-weight factor ranks (signs from training), ridge, Elastic Net, and LightGBM regression and LambdaRank, each with starting values and tuned.
+
+**Tuning.** One search per family, only on 2008, 2009 and 2010 (to 2010-11-22) as inner validation years, so no tried configuration can profit from the years used for comparison. Ridge has 5 settings, Elastic Net 8, and each LightGBM family 20 seeded TPE trials, the first being the starting values. The score is the average of half-yearly mean ICs minus 0.5 × their standard deviation. Tuned LightGBM models choose their number of trees by early stopping on the last 126 training sessions, then refit on the whole window with at least 20 trees.
+
+**Candidate rule.** Keep the simple model (either momentum, equal weight, ridge or Elastic Net) with the highest penalised IC: mean of yearly ICs minus 0.5 × their standard deviation. Replace it with a tuned LightGBM model only if that model passes H2.
+
+**Descriptive only.** Comparisons of feature sets (selected, approved, PCA keeping 95% of variance, each family, all factors) use ridge and LightGBM with starting values. They do not change the candidate.
+
+**Error measures.** MAE, RMSE and out-of-sample R² are in rank units, against always predicting the middle rank. They are not computed for LambdaRank, whose scores have no units.
+
 ## Symbolic search
 
 Expressions use a closed list of typed operators, at most depth 4, and are interpreted node by node. Fitness is training-window IC less penalties for size and for correlation with existing factors. Every evaluated expression counts as a trial: up to about 2,000 per search (100 × 20).
@@ -126,7 +144,7 @@ Opened once, after the protocol, features, models and parameters are frozen and 
 
 ## Amendments
 
-Changes to the Stage 01 draft, all made before freezing and before any result was seen:
+The first four changes were made before freezing and before any result was seen. Those marked Stage 04 came after the factor results, but before any model was fitted.
 
 | Date | Change | Reason |
 |---|---|---|
@@ -134,3 +152,6 @@ Changes to the Stage 01 draft, all made before freezing and before any result wa
 | 2026-12-27 | Horizons changed from 1, 5 and 21 to 5, 10 and 20 sessions | Owner's Stage 03 specification |
 | 2026-12-27 | Results split at 2011-03-11, and H5 limited to later dates | Missing dividends found in Stage 02 |
 | 2026-12-27 | Factor evaluation, selection and stability rules added | Needed before the first evaluation |
+| 2026-12-27, Stage 04 | Models use yearly validation windows from 2011 to 2014 and a holdout from 2015-01-02 | Owner's Stage 04 specification |
+| 2026-12-27, Stage 04 | H2 made precise: which models, which baselines, and 97.5% intervals because two models are tested | Needed before the first model |
+| 2026-12-27, Stage 04 | Model comparison section added | Needed before the first model |

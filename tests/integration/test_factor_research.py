@@ -1,17 +1,15 @@
 """The whole factor study on synthetic noise, with real session dates."""
 
 import json
-from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
 import polars as pl
 import pytest
-from factor_data import altered, noise_market
+from factor_data import altered, noise_on_sessions
 
 from latentalpha.config import load_config
-from latentalpha.data.calendar import sessions
 from latentalpha.factors import research
 
 CONFIG = load_config(Path(__file__).parents[2] / "configs/demo.yaml")
@@ -20,11 +18,7 @@ HOLDOUT = CONFIG.validation.holdout_start
 
 @pytest.fixture(scope="module")
 def market():
-    days = sessions(CONFIG.data.start, HOLDOUT - timedelta(days=1))["session_date"].to_list()
-    m = noise_market(sessions=len(days), seed=5, missing=0.001)
-    member = m.member.copy()
-    member[:, :252] = False
-    return replace(m, dates=days, member=member)
+    return noise_on_sessions(CONFIG.data.start, HOLDOUT - timedelta(days=1))
 
 
 @pytest.fixture(scope="module")

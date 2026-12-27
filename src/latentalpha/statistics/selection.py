@@ -6,6 +6,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from latentalpha.statistics import evaluation, inference
+
 MIN_COVERAGE = 0.90
 MIN_ABS_T = 1.0
 SUBPERIODS = 4
@@ -17,6 +19,11 @@ MAX_CORRELATION = 0.80
 class Verdict:
     selected: bool
     reason: str
+
+    @property
+    def approved(self) -> bool:
+        """Passed coverage, strength and stability, whether or not it was redundant."""
+        return self.selected or self.reason.startswith("redundant")
 
 
 def sign_agreement(ic: np.ndarray, parts: int = SUBPERIODS) -> int:
@@ -58,3 +65,29 @@ def select(
                 kept.append(i)
         verdicts[ids[i]] = verdict
     return {factor: verdicts[factor] for factor in ids}
+
+
+def select_window(
+    window: np.ndarray,
+    ids: list[str],
+    *,
+    ics: np.ndarray,
+    coverage: np.ndarray,
+    scores: np.ndarray,
+    session_of_score: np.ndarray,
+    horizon: int,
+) -> tuple[dict[str, Verdict], np.ndarray]:
+    """Run the fixed selection rules on the sessions in ``window`` and nothing else.
+
+    ``ics`` and ``coverage`` have one column per session; ``scores`` has one per member
+    and session, whose session position is ``session_of_score``.
+    """
+    correlations = evaluation.rank_correlations(scores[:, window[session_of_score]])
+    verdicts = select(
+        ids,
+        coverage=np.nanmean(coverage[:, window], axis=1),
+        t_statistics=np.array([inference.hac_mean(ic[window], horizon)["t"] for ic in ics]),
+        agreement=np.array([sign_agreement(ic[window]) for ic in ics]),
+        correlations=correlations,
+    )
+    return verdicts, correlations

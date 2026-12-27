@@ -89,3 +89,21 @@ Selecting once on the whole development period would let models see their own te
 
 ### ADR-029: Public factor tables are aggregates only
 `factor_values.parquet` and the labels hold security-level data and stay in `data/research/`. A test rejects any public table with a security column.
+
+### ADR-030: Models never load 2015
+The owner asked for a holdout from 2015. Factor statistics had already used that year, so it is sealed from modelling but not called untouched. Only 2016 onwards is.
+
+### ADR-031: One parameter search, before the validation years
+Searching on the validation years would make the reported results optimistic. Repeating the search inside every window would take 80 LightGBM trials per family instead of the permitted 20. One search on 2008 to 2010 avoids both, at the price of parameters that may suit the crisis years.
+
+### ADR-032: Rank target for regression
+Weekly returns have extreme outliers that dominate squared error. The rank within a session matches what is evaluated, and was fixed in the protocol from the start.
+
+### ADR-033: A simple model stays unless LightGBM proves better
+LightGBM must beat ridge, Elastic Net and momentum with 97.5% intervals. The tie goes to the model that is easier to explain.
+
+### ADR-034: Split manifest checked at run time
+The experiment stops if its windows differ from the committed manifest, so dates cannot drift after results are known.
+
+### ADR-035: Native LightGBM files, kept local
+Models are saved in LightGBM's text format, which loads without running code. Pickle files are not used. The registry, parameters and feature order are published in `experiment.json`; the model files and security-level predictions stay in `data/research/`.
