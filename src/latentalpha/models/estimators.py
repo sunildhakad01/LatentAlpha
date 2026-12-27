@@ -163,7 +163,8 @@ def _fit_once(
             held_x = preprocessing.transform(held_x)
         target = _targets(spec, data, held)
         options |= {
-            "eval_set": [(held_x, target["y"])],
+            "eval_X": held_x,
+            "eval_y": target["y"],
             "callbacks": [early_stopping(PATIENCE, first_metric_only=True, verbose=False)],
         }
         if spec.kind == "lgbm_ranker":

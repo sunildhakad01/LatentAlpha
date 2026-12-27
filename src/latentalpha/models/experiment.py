@@ -169,12 +169,16 @@ def daily(data: Dataset, sessions: Matrix, scores: Matrix) -> dict[str, Matrix]:
     forward, relevance = data.label.forward[:, sessions], data.label.relevance[:, sessions]
     group = evaluation.quantile_groups(score, 10)
     deciles = evaluation.quantile_returns(group, forward, 10)
+    held = np.where((group == 10) & (relevance >= 0), relevance, -1)
+    size = (held >= 0).sum(axis=0)
     return {
         # A constant score has no rank correlation; it counts as zero skill.
         "ic": np.nan_to_num(evaluation.rank_ic(score, forward)),
         "ndcg_10": metrics.ndcg(score, relevance, 10),
         "ndcg_20": metrics.ndcg(score, relevance, 20),
         "decile_spread": deciles[9] - deciles[0],
+        "top_decile_best_fifth": (held == 4).sum(axis=0) / size,
+        "top_decile_worst_fifth": (held == 0).sum(axis=0) / size,
     }
 
 
@@ -222,6 +226,8 @@ def summarise(
         "ndcg_20": float(np.nanmean(result["ndcg_20"])),
         "decile_spread": spread["mean"],
         "decile_spread_t": spread["t"],
+        "top_decile_best_fifth": float(np.nanmean(result["top_decile_best_fifth"])),
+        "top_decile_worst_fifth": float(np.nanmean(result["top_decile_worst_fifth"])),
         "mae": None,
         "rmse": None,
         "r2_vs_middle_rank": None,

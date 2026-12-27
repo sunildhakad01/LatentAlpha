@@ -126,6 +126,30 @@ def render(record: dict, result: dict) -> str:
         header = ["Features", "Mean IC", "Worst year", "Against selected", "95% interval"]
         return _table(header, body)
 
+    tails = _table(
+        ["Model", "Top decile that ended in the best fifth", "in the worst fifth", "Difference"],
+        [
+            [
+                NAMES[r["model"]],
+                f"{r['top_decile_best_fifth']:.1%}",
+                f"{r['top_decile_worst_fifth']:.1%}",
+                f"{r['top_decile_best_fifth'] - r['top_decile_worst_fifth']:+.1%}",
+            ]
+            for r in main
+        ],
+    )
+    at_edge = [
+        family
+        for family in ("ridge", "elastic_net")
+        if result["searches"][family].best["params"]["alpha"]
+        == max(t["params"]["alpha"] for t in result["searches"][family].trials)
+    ]
+    edge_note = (
+        f"{' and '.join(NAMES[f] for f in at_edge)} chose the strongest penalty in the grid, "
+        "so an even stronger one might do better. The grid was not extended after the fact."
+        if at_edge
+        else "No linear model chose the strongest penalty in its grid."
+    )
     clear = [
         f"{NAMES[k.split('|')[0]]} with {SETS[k.split('|')[1]].lower()} "
         f"({'better' if c['difference'] > 0 else 'worse'})"
@@ -136,7 +160,7 @@ def render(record: dict, result: dict) -> str:
         ["Family", "Configurations", "Best objective", "Best mean IC", "Worst mean IC", "Chosen"],
         [
             [
-                NAMES[family],
+                NAMES[family].split(",")[0],
                 len(found.trials),
                 f"{found.best['objective']:+.4f}",
                 f"{max(t['mean_ic'] for t in found.trials):+.4f}",
@@ -205,6 +229,14 @@ The intervals are 97.5% because two LightGBM models are tested. A paired moving-
 - **MAE, RMSE and R²** are in rank units, not returns. The reference always predicts the middle rank: MAE {record["reference"]["mae"]:.4f}, RMSE {record["reference"]["rmse"]:.4f}, R² 0. Values near zero are normal, because weekly returns are mostly noise.
 - **LambdaRank scores have no units**, so error metrics do not apply. No score here is an expected return.
 
+### What NDCG hides
+
+This check was **added after the results were seen**. NDCG rewards finding the best stocks but does not punish picking the worst ones. A model that simply prefers volatile stocks therefore scores well on NDCG without any skill.
+
+{tails}
+
+A useful ranking holds many more of the best fifth than of the worst.
+
 ## Do feature choices matter?
 
 These comparisons describe the validation years and did not change any model. Ridge keeps its chosen penalty; LightGBM uses the starting values.
@@ -226,6 +258,8 @@ Selection kept {", ".join(map(str, counts))} factors for {years[0]} to {years[-1
 {tried} configurations were tried, all on years before {years[0]}.
 
 {searched}
+
+{edge_note}
 
 Trees used after early stopping: regressor {", ".join(map(str, trees["lgbm_regressor_tuned"]))}; LambdaRank {", ".join(map(str, trees["lgbm_ranker_tuned"]))}.
 
