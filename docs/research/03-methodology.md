@@ -57,6 +57,7 @@ All models use identical rows, features and dates. LightGBM runs with five seeds
 - **Fitness:** improvement over the existing factors, with penalties for turnover and complexity.
 - **Selection:** candidates must work in a later slice of the *training* window. At most five formulas move forward†.
 - **Controls:** run the same search on shuffled returns. If it finds formulas that look equally good, the search is finding noise.
+- **Repeat runs:** at least 10 seeds, reporting the average and spread, never only the best run. AlphaGen's tests found run-to-run variation as large as the average result.
 - **Comparison:** random search with the same budget, to test whether evolution itself helps.
 
 ## 6. Statistics

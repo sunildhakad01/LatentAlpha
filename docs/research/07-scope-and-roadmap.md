@@ -34,7 +34,7 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 
 | Phase | Work | Gate to continue |
 |---|---|---|
-| **0. Review** | Decide the three questions in the README; confirm licensing | Protocol approved |
+| **0. Review** | Decide the four questions in the README; confirm licensing | Protocol approved |
 | **1. Data check** | Open data access; test 10 stocks with known splits, bonuses and demergers; compare two sources | **Gate 1:** all known events handled, and at least 99% of daily returns agree within 10 bps† after excluding explained differences |
 | **2. Foundation** | Repository, tests, data pipeline, publication filter; begin rebuilding membership | **Gate 2:** leakage tests catch planted errors; no price data in public outputs |
 | **3. Baselines** | Factors, IC analysis, linear model, LightGBM | **Gate 3:** shuffled data shows no signal; power table updated |
@@ -56,7 +56,8 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 | Upstox: adjustment method, delisted stocks and VIX history | Decides Gate 1 |
 | Upstox: publication of aggregate statistics, and private cloud storage | Decides the architecture |
 | SEBI circular of 8 May 2026, original text | Decides what the app may show |
-| NSE and NSE Indices terms on manually downloaded data | Decides how membership and Total Return data may be used |
+| Written permission from NSE Indices to compile membership from press releases | Its terms bar copying without consent |
+| NSE research-data enquiry: eligibility, cost and conditions | Could provide a properly licensed source |
 | Dated history of Indian transaction costs | Needed for the backtest |
 | Third-party constituent datasets: contents and licence | Could shorten Phase 2 |
 | Full text of the core papers | Current review rests on abstracts and excerpts |

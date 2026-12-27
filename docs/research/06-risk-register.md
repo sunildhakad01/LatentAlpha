@@ -5,7 +5,7 @@ Likelihood and impact are judgements **before** mitigation: H high, M medium, L 
 | ID | Risk | Class | L | I | Potential impact | Mitigation | Evidence it is controlled |
 |---|---|---|---|---|---|---|---|
 | R1 | **Look-ahead bias** | Validity | H | H | Results that cannot be achieved | Trade at the next open; backward-looking operators only; fit all processing inside training windows | Changing future data leaves past features unchanged |
-| R2 | **Survivorship bias** | Validity | Certain in MVP | H | Inflated returns; distorted factors | Mandatory label; equal-weight benchmark; rebuilt membership; forward test | Label present on every output; coverage by year published |
+| R2 | **Survivorship bias** | Validity | Certain in MVP | H | Inflated returns; distorted factors | Mandatory label; equal-weight benchmark; rebuilt membership; forward test. Only 11 of the original 50 remain | Label present on every output; coverage by year published |
 | R3 | **Data snooping** | Statistical | H | H | Protocol slowly fits the test period | Frozen settings; holdout opened once; changes logged | Holdout access recorded in the trial log |
 | R4 | **Multiple-testing bias** | Statistical | H | H | Chance findings reported as discoveries | Log every trial; false-discovery control; Holm; Deflated Sharpe | Trial count beside each result |
 | R5 | **Overlapping labels** | Statistical | H | H | Overstated significance; train–test leakage | Weekly non-overlapping tests; purge and embargo | Test confirms no label crosses a split |

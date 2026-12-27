@@ -1,12 +1,13 @@
 # Literature review
 
-Grades A to D are defined in the [README](README.md#how-far-the-evidence-was-checked). No paper was read in full.
+Grades A to D are defined in the [README](README.md#how-far-the-evidence-was-checked). No paper was read in full; those marked **A** were opened for the passages cited.
 
 ## What the evidence implies
 
 - Return prediction signals are small. Any strong result should first be treated as a possible bug.
 - Trees and neural networks beat linear models in large US panels. A 50-stock universe is a very different setting.
 - Indian evidence supports testing momentum, reversal, size and value. Some of the momentum premium may sit in less liquid stocks.
+- In the one directly comparable test read, plain genetic programming performed worse than XGBoost and varied widely between runs.
 - Searching many formulas produces impressive backtests by chance, so search effort must be recorded and penalised.
 
 ## 1. Cross-sectional return prediction and ML ranking
@@ -38,11 +39,23 @@ Grades A to D are defined in the [README](README.md#how-far-the-evidence-was-che
 
 | Source | Finding | Use in latentAlpha | Limits for India |
 |---|---|---|---|
-| [Kakushadze (2016), 101 Formulaic Alphas](https://arxiv.org/abs/1601.00991) **B** | Published formulas; average holding period 0.6 to 6.4 days; mean pairwise correlation 15.9% | Source for operators and a small reference set | Short holding periods are costly with delivery taxes. The formulas are proprietary to WorldQuant, so reuse needs care. Many need VWAP or industry data |
+| [Kakushadze (2016), 101 Formulaic Alphas](https://arxiv.org/abs/1601.00991) **A** | Published formulas; average holding period 0.6 to 6.4 days; mean pairwise correlation 15.9%; statistics cover 2010–2013 | Source for operators and a small reference set | Short holding periods are costly with delivery taxes. The formulas are proprietary to WorldQuant, so reuse needs care. Many need VWAP or industry data |
 | [Allen and Karjalainen (1999), JFE 51](https://doi.org/10.1016/S0304-405X(98)00052-X) **B** | Genetic rules on the S&P 500 did not beat buy-and-hold consistently after costs; earlier drafts looked more favourable | Key warning for H3 and H5 | Index timing, not stock ranking |
-| [Yu et al. (2023), AlphaGen](https://arxiv.org/abs/2306.12964) **B** | Searches for formulas that work well *together*, not singly | Reward improvement over the existing model, not standalone IC | Chinese equities; reinforcement learning is costly |
-| [AlphaEval (2025)](https://arxiv.org/abs/2508.13174) **B** | Most alpha-mining systems are closed source, which hinders comparison | Do not promise parity with published figures | None specific |
+| [Yu et al. (2023), AlphaGen](https://arxiv.org/abs/2306.12964) **A** | Searches for formulas that work well *together*, not singly. See the results below | Reward improvement over the existing model, not standalone IC | Chinese equities, 20-day returns, two-year test; reinforcement learning is costly |
+| [AlphaEval (2025)](https://arxiv.org/abs/2508.13174) **A** | Most alpha-mining systems are closed source, which hinders comparison | Do not promise parity with published figures | None specific |
 | [gplearn](https://gplearn.readthedocs.io/en/stable/) **B** | Python genetic programming with a complexity penalty | Candidate MVP engine | Not panel-aware: time-series operators and per-date fitness need custom work. DEAP is the fallback |
+
+**AlphaGen's results on CSI 300, 2020–2021 test period** (mean and standard deviation over 10 runs):
+
+| Method | Rank IC | Variation between runs |
+|---|---|---|
+| Genetic programming, best formulas | 0.016 | 0.027 |
+| Genetic programming, filtered for similarity | 0.030 | 0.023 |
+| LightGBM | 0.032 | Not reported |
+| XGBoost | 0.058 | Not reported |
+| AlphaGen (authors' method) | 0.081 | 0.011 |
+
+Two lessons follow. Plain genetic programming depends heavily on the random seed, so a single good run means little. Rewarding formulas for their *combined* contribution appears to matter more than searching harder. The authors tested their own method and report the best-performing combination size, so its advantage may be overstated.
 
 **Recommendation:** a small search with limited expression depth, a fixed budget, and fitness measured as added value over existing factors. No cited study shows it will work in Indian large caps.
 
@@ -86,7 +99,7 @@ López de Prado's *Advances in Financial Machine Learning* (2018) **D** proposes
 
 - [SEBI's framework](https://taxguru.in/sebi/sebi-circular-short-selling-framework-indian-securities-market.html) **C** allows all investor classes to short sell but bans naked shorting; positions held overnight need borrowed stock. SEBI announced a [review in November 2025](https://www.newsonair.gov.in/sebi-to-review-short-selling-and-securities-lending-frameworks-to-align-with-global-best-practices) **C**.
 - Delivery trades carry 0.1% securities transaction tax on *both* sides, plus 0.015% stamp duty on purchases ([Zerodha](https://zerodha.com/charges/)) **C**.
-- NIFTY 50 stocks must show an average impact cost of 0.50% or less for a ₹10 crore basket ([methodology](https://nsearchives.nseindia.com/content/indices/Nifty_Broad_Market_Indices_Methodology.pdf)) **B**. That is an eligibility ceiling, not an estimate of typical cost.
+- NIFTY 50 stocks must show an average impact cost of 0.50% or less for a ₹10 crore basket ([methodology](https://nsearchives.nseindia.com/content/indices/Nifty_Broad_Market_Indices_Methodology.pdf)) **A**. That is an eligibility ceiling, not an estimate of typical cost.
 
 **Recommendation:** long-only is the main portfolio. Report long-short spreads only as a signal diagnostic.
 

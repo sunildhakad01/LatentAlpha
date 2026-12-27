@@ -20,7 +20,7 @@ Go ahead with the MVP, on three conditions:
 | **Essential** | About 20 documented price and volume factors, with IC analysis | The smallest set that tests H1 |
 | **Essential** | Ridge or elastic net baseline, plus one LightGBM model | The smallest set that tests H2 |
 | **Essential** | Long-only portfolio with Indian costs | Overnight cash shorting is impractical for most investors, and costs may decide the outcome |
-| **Essential, last in the MVP** | Small, budgeted genetic-programming search | It is central to the project, but it creates the greatest overfitting risk, so the safeguards must exist first |
+| **Essential, last in the MVP** | Small, budgeted genetic-programming search | It is central to the project, but plain genetic programming scored below a simple tree model in the one directly relevant test read, and it creates the greatest overfitting risk |
 | **Defer** | NIFTY 100, then NIFTY 500 | Adds statistical power, but needs verified membership and data for departed companies |
 | **Defer** | Fundamentals | No free point-in-time source was confirmed |
 | **Defer** | Macro factors | Release-date history is needed; FRED's API terms rule it out |
@@ -31,7 +31,8 @@ Go ahead with the MVP, on three conditions:
 
 1. **Data source.** Do you have, or can you open, an Upstox account? Its read-only token is the best free automated option found. Without it, the project falls back to `yfinance`, which is weaker on both terms and data quality.
 2. **Public or private app.** The recommendation is a public app without named current-stock rankings. A private app could show more.
-3. **Universe.** Do you accept NIFTY 50 as a pipeline test, with NIFTY 100 as the first research-grade target?
+3. **Your status as a researcher.** Are you a student or affiliated with an academic institution? NSE's data policy has a route for non-commercial researchers, with possible fee reductions.
+4. **Universe.** Do you accept NIFTY 50 as a pipeline test, with NIFTY 100 as the first research-grade target?
 
 ## Documents
 
@@ -48,13 +49,13 @@ Go ahead with the MVP, on three conditions:
 
 ## How far the evidence was checked
 
-Direct access to NSE, NSE Indices, arXiv, SSRN, SEBI and broker sites was blocked in the research environment. Each source therefore carries an evidence grade:
+Seven documents from NSE, NSE Indices and arXiv, plus the hosting platforms' documentation, were opened directly. SSRN, SEBI, journal and broker sites were not reachable, and the main NSE website failed to load. Each source therefore carries an evidence grade:
 
 | Grade | Meaning |
 |---|---|
-| **A** | Official text read directly, from the publisher's own public documentation repository |
+| **A** | Original document opened and the relevant passages read |
 | **B** | Official page, abstract or paper excerpt seen through search results; full document not opened |
 | **C** | Secondary source only, such as news, a broker blog or a forum |
 | **D** | Background knowledge; not checked in this stage |
 
-**No academic paper was read in full.** Findings are limited to abstracts and excerpts. All licensing and regulatory points are a researcher's reading, not legal advice.
+**No academic paper was read in full.** Three arXiv papers were opened for specific passages; the rest are limited to abstracts and excerpts. All licensing and regulatory points are a researcher's reading, not legal advice.
