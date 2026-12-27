@@ -1,0 +1,50 @@
+# Lightweight profile: proves the pipeline runs. Too small for inference (see
+# docs/RESEARCH_PROTOCOL.md, "Statistical power").
+profile: demo
+seed: 20171110
+
+data:
+  source: kaggle_us_stocks
+  start: 2010-01-04
+  end: 2017-11-10
+
+universe:
+  min_securities: 30
+  max_securities: 30
+  reform_every_days: 63
+  liquidity_lookback_days: 63
+  min_history_days: 252
+
+factors:
+  initial_count: 20
+  max_count: 20
+
+labels:
+  horizons_days: [1, 5, 21]
+  primary_horizon_days: 5
+  execution_lag_days: 1
+
+validation:
+  scheme: expanding_walk_forward
+  n_folds: 2
+  test_days: 252
+  min_train_days: 504
+  embargo_days: 21
+  holdout_start: 2016-01-04
+
+models:
+  optuna_trials: 5
+
+discovery:
+  population: 30
+  generations: 5
+  max_depth: 4
+
+costs:
+  one_way_bps: [0, 5, 10, 20]
+  primary_one_way_bps: 10
+
+compute:
+  threads: 2
+  max_memory_gb: 2
+  max_job_minutes: 30

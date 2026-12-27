@@ -1,0 +1,96 @@
+{
+  "source": "kaggle:borismarjanovic/price-volume-data-for-all-us-stocks-etfs v3",
+  "stock_files": 7195,
+  "empty_files": 32,
+  "rows": 14887665,
+  "first_date": "1962-01-02",
+  "last_date": "2017-11-10",
+  "earliest_final_date_of_any_security": "2017-06-07",
+  "securities_ending_before_2017": 0,
+  "securities_starting_before_2005": 365,
+  "securities_starting_2005_02_25": 2460,
+  "tickers_with_class_or_preferred_suffix": 577,
+  "also_listed_as_etf": 0,
+  "duplicate_ticker_dates": 0,
+  "integrity_violations": {
+    "high_below_low": 45,
+    "open_or_close_outside_range": 109,
+    "non_positive_price": 28,
+    "non_positive_volume": 24638,
+    "weekend_date": 45
+  },
+  "absolute_daily_return_above_50pct": 3657,
+  "delisted_probes_present": {
+    "leh (Lehman Brothers)": false,
+    "bsc (Bear Stearns)": false,
+    "mer (Merrill Lynch)": false,
+    "cfc (Countrywide)": false,
+    "ene (Enron)": false,
+    "emc (EMC)": false,
+    "java (Sun Microsystems)": false,
+    "yhoo (Yahoo (file exists under successor ticker aaba))": false
+  },
+  "eligibility_each_january": {
+    "2006-01-03": {
+      "with_history": 361,
+      "above_10m_usd_median": 341,
+      "rank_200_median_usd_m": 56.6
+    },
+    "2007-01-03": {
+      "with_history": 2716,
+      "above_10m_usd_median": 901,
+      "rank_200_median_usd_m": 93.1
+    },
+    "2008-01-02": {
+      "with_history": 2906,
+      "above_10m_usd_median": 1098,
+      "rank_200_median_usd_m": 137.6
+    },
+    "2009-01-02": {
+      "with_history": 3018,
+      "above_10m_usd_median": 1028,
+      "rank_200_median_usd_m": 129.3
+    },
+    "2010-01-04": {
+      "with_history": 3066,
+      "above_10m_usd_median": 995,
+      "rank_200_median_usd_m": 129.2
+    },
+    "2011-01-03": {
+      "with_history": 3202,
+      "above_10m_usd_median": 1041,
+      "rank_200_median_usd_m": 130.0
+    },
+    "2012-01-03": {
+      "with_history": 3416,
+      "above_10m_usd_median": 1111,
+      "rank_200_median_usd_m": 139.0
+    },
+    "2013-01-02": {
+      "with_history": 3615,
+      "above_10m_usd_median": 1119,
+      "rank_200_median_usd_m": 124.5
+    },
+    "2014-01-02": {
+      "with_history": 3971,
+      "above_10m_usd_median": 1303,
+      "rank_200_median_usd_m": 142.4
+    },
+    "2015-01-02": {
+      "with_history": 4339,
+      "above_10m_usd_median": 1497,
+      "rank_200_median_usd_m": 173.5
+    },
+    "2016-01-04": {
+      "with_history": 4762,
+      "above_10m_usd_median": 1535,
+      "rank_200_median_usd_m": 169.3
+    },
+    "2017-01-03": {
+      "with_history": 5101,
+      "above_10m_usd_median": 1632,
+      "rank_200_median_usd_m": 182.9
+    }
+  },
+  "in_memory_mb": 674
+}

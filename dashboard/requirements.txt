@@ -1,0 +1,4 @@
+# Installed by Streamlit Community Cloud instead of the root uv.lock (ADR-006).
+plotly==7.3.0
+pyyaml==6.0.5
+streamlit==1.69.0

@@ -1,0 +1,50 @@
+"""Public research terminal. Reads configs and published artifacts only.
+
+It must not import latentalpha or download data: Streamlit Community Cloud installs
+only dashboard/requirements.txt (docs/DECISIONS.md, ADR-006).
+"""
+
+import json
+from pathlib import Path
+
+import plotly.graph_objects as go
+import streamlit as st
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+st.set_page_config(page_title="latentAlpha", layout="wide")
+st.title("latentAlpha")
+st.caption("Cross-sectional US equity alpha research. Research only; not investment advice.")
+st.info("Stage 01: foundation. No research results exist yet, so none are shown.")
+
+audit = json.loads(
+    (ROOT / "artifacts/feasibility/kaggle_us_stocks_audit.json").read_text(encoding="utf-8")
+)
+st.subheader("Source data audit")
+st.warning(
+    "Survivorship bias: every security in the dataset was still trading in "
+    f"{audit['earliest_final_date_of_any_security'][:4]}. Companies that failed or were "
+    "acquired earlier are missing, so results will not be achievable historical returns."
+)
+left, middle, right = st.columns(3)
+left.metric("Non-empty stock files", f"{audit['stock_files'] - audit['empty_files']:,}")
+middle.metric("Daily rows", f"{audit['rows']:,}")
+right.metric("Ending before 2017", audit["securities_ending_before_2017"])
+
+eligibility = audit["eligibility_each_january"]
+figure = go.Figure(
+    go.Bar(x=[d[:4] for d in eligibility], y=[v["with_history"] for v in eligibility.values()])
+)
+figure.update_layout(
+    title="Securities with a year of history, each January",
+    xaxis_title="Year",
+    yaxis_title="Securities",
+)
+st.plotly_chart(figure)
+
+st.subheader("Configuration profiles")
+for column, name in zip(st.columns(2), ("demo", "research"), strict=True):
+    config = yaml.safe_load((ROOT / f"configs/{name}.yaml").read_text(encoding="utf-8"))
+    column.markdown(f"**{name}**")
+    column.json(json.loads(json.dumps(config, default=str)), expanded=1)

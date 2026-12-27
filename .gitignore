@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Market data is never committed (see AGENTS.md rule 6)
+/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.us.txt
+archive.zip
+
+# Published artifacts are an explicit allowlist: small, derived, licence-reviewed
+!artifacts/public/**/*.parquet
+
+# Credentials
+.env
+kaggle.json
+.streamlit/secrets.toml
+.DS_Store

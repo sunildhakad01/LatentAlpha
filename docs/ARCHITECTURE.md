@@ -1,0 +1,75 @@
+# Architecture
+
+Research runs offline and writes small aggregate artifacts. The public app only reads them.
+
+```
+Kaggle zip ─┐
+            ├─► data ─► factors ─► models ──────┐
+French CSV ─┘    │         ▲                    ├─► portfolio ─► backtesting
+                 │     discovery ◄──────────────┘         │
+                 └─► validation (splits used by all)      ▼
+                              statistics, explainability, monitoring
+                                                          │
+                              reviewed aggregates ─► artifacts/public ─► dashboard
+```
+
+## Modules
+
+| Module | Responsibility | Exists now |
+|---|---|---|
+| `config` | Strict typed settings and fingerprint | Yes |
+| `data` | Source contracts, acquisition, point-in-time universe | Raw-file contract only |
+| `validation` | Purged walk-forward splits, holdout protection | Splits |
+| `factors`, `discovery` | Engineered factors; closed-grammar symbolic search | Boundary only |
+| `models` | Momentum, linear and LightGBM models | Boundary only |
+| `statistics` | IC inference, multiple testing, overfitting | Boundary only |
+| `portfolio`, `backtesting` | Constrained weights; cost-aware simulation | Boundary only |
+| `explainability`, `monitoring` | SHAP; decay and regime diagnostics | Boundary only |
+
+"Boundary only" means a package with a one-line statement of responsibility and no code.
+
+## Rules between layers
+
+- Polars is used up to the model matrix. Pandas appears only where a model library needs it.
+- Panels are keyed by `(date, ticker)` and stored as Parquet; DuckDB queries them in place.
+- `dashboard/` never imports `latentalpha` and never downloads data.
+- Every run records its configuration fingerprint, Git commit, lockfile hash and source file hashes.
+
+## Measured budgets
+
+Measured on 4 cores and 16 GB, the same shape as a public GitHub runner. The benchmark uses random noise, not market data (`scripts/benchmark_budget.py`).
+
+| Item | Measured |
+|---|---|
+| Kaggle archive | 516 MB zipped; about 1.6 GB extracted, half of it duplicates |
+| All stocks in memory | 674 MB |
+| All stocks as Parquet | 231 MB |
+| Reading and auditing every file | 7 seconds |
+| Model matrix, 520,000 rows × 60 factors | 125 MB |
+| One LightGBM ranking fit, 100 trees, 4 threads | 7.4 seconds; 521 MB peak |
+| Research environment installed | About 1.1 GB |
+| Dashboard environment installed | About 440 MB |
+| Dashboard server memory after one visit | About 100 MB |
+
+**Estimated research run:** 20 trials × 4 folds at 300 trees is under 30 minutes per model and horizon, so two model types and three horizons need roughly 2 to 3 hours. That fits the 5-hour limit in `research.yaml` and GitHub's 6-hour job limit. It is an estimate until Stage 03 measures it.
+
+## Artifact limits
+
+| Limit | Value | Basis |
+|---|---|---|
+| One published file | 5 MB | Fast loading; GitHub warns at 50 MiB and blocks at 100 MiB |
+| All published artifacts | 25 MB | Keeps clones and app start fast |
+| Dashboard memory target | 500 MB | Streamlit lists 690 MB guaranteed and 2.7 GB maximum |
+| Research peak memory | 12 GB | 16 GB runner, with headroom |
+
+## Platforms
+
+**GitHub Actions.** Standard runners are [free for public repositories](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), with 4 vCPUs, 16 GB of memory and 14 GB of disk. Jobs stop after [6 hours](https://docs.github.com/en/actions/reference/limits). Ordinary CI downloads no market data. If the repository becomes private, runners drop to 2 vCPUs and 8 GB and use paid minutes after the free allowance.
+
+**Streamlit Community Cloud.** Its [documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud) (source read at commit `d2e93fa`) sets these requirements:
+
+- Entrypoint: `dashboard/app.py`.
+- Choose **Python 3.11** in advanced settings; the default is 3.12.
+- Dependency files beside the entrypoint take priority over the root, so `dashboard/requirements.txt` is used and `uv.lock` is not.
+- The person deploying needs admin rights on the repository.
+- Apps sleep after 12 hours without visitors. Resource limits are dated February 2024 and may change.

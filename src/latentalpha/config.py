@@ -1,0 +1,151 @@
+"""Typed, strict configuration. Unknown keys and unsafe combinations are errors."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import date
+from pathlib import Path
+from typing import Annotated, Literal, Self
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Positive = Annotated[int, Field(gt=0)]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=False)
+
+
+class DataConfig(_Strict):
+    source: Literal["kaggle_us_stocks"]
+    start: date
+    end: date
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.start >= self.end:
+            raise ValueError("data.start must precede data.end")
+        return self
+
+
+class UniverseConfig(_Strict):
+    """Re-formed on a schedule from trailing data only."""
+
+    min_securities: Positive
+    max_securities: Positive
+    reform_every_days: Positive
+    liquidity_lookback_days: Positive
+    min_history_days: Positive
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if self.min_securities > self.max_securities:
+            raise ValueError("universe.min_securities exceeds max_securities")
+        if self.min_history_days < self.liquidity_lookback_days:
+            raise ValueError("universe.min_history_days must cover liquidity_lookback_days")
+        return self
+
+
+class FactorConfig(_Strict):
+    initial_count: Positive
+    max_count: Annotated[int, Field(gt=0, le=150)]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if self.initial_count > self.max_count:
+            raise ValueError("factors.initial_count exceeds max_count")
+        return self
+
+
+class LabelConfig(_Strict):
+    """Forward return from close[t + execution_lag] to close[t + execution_lag + horizon]."""
+
+    horizons_days: tuple[Positive, ...] = Field(min_length=1)
+    primary_horizon_days: Positive
+    execution_lag_days: Positive
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if list(self.horizons_days) != sorted(set(self.horizons_days)):
+            raise ValueError("labels.horizons_days must be unique and ascending")
+        if self.primary_horizon_days not in self.horizons_days:
+            raise ValueError("labels.primary_horizon_days must be one of horizons_days")
+        return self
+
+    @property
+    def max_label_span_days(self) -> int:
+        """Trading days after t needed to observe the longest label."""
+        return self.execution_lag_days + max(self.horizons_days)
+
+
+class ValidationConfig(_Strict):
+    scheme: Literal["expanding_walk_forward"]  # shuffled schemes are not representable
+    n_folds: Annotated[int, Field(ge=2)]
+    test_days: Positive
+    min_train_days: Positive
+    embargo_days: Annotated[int, Field(ge=0)]
+    holdout_start: date
+
+
+class ModelConfig(_Strict):
+    optuna_trials: Annotated[int, Field(gt=0, le=20)]
+
+
+class DiscoveryConfig(_Strict):
+    population: Annotated[int, Field(gt=0, le=100)]
+    generations: Annotated[int, Field(gt=0, le=20)]
+    max_depth: Annotated[int, Field(gt=0, le=4)]
+
+
+class CostConfig(_Strict):
+    """One-way cost scenarios. The zero-cost case is never reported alone."""
+
+    one_way_bps: tuple[Annotated[float, Field(ge=0)], ...] = Field(min_length=2)
+    primary_one_way_bps: Annotated[float, Field(gt=0)]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if self.primary_one_way_bps not in self.one_way_bps:
+            raise ValueError("costs.primary_one_way_bps must be one of one_way_bps")
+        return self
+
+
+class ComputeConfig(_Strict):
+    # A public-repository GitHub runner has 4 vCPU, 16 GB RAM and a 6 h job limit.
+    threads: Annotated[int, Field(gt=0, le=4)]
+    max_memory_gb: Annotated[float, Field(gt=0, le=14)]
+    max_job_minutes: Annotated[int, Field(gt=0, le=350)]
+
+
+class ResearchConfig(_Strict):
+    profile: Literal["demo", "research"]
+    seed: Annotated[int, Field(ge=0)]
+    data: DataConfig
+    universe: UniverseConfig
+    factors: FactorConfig
+    labels: LabelConfig
+    validation: ValidationConfig
+    models: ModelConfig
+    discovery: DiscoveryConfig
+    costs: CostConfig
+    compute: ComputeConfig
+
+    @model_validator(mode="after")
+    def _holdout_inside_sample(self) -> Self:
+        if not self.data.start < self.validation.holdout_start < self.data.end:
+            raise ValueError("validation.holdout_start must fall inside the data window")
+        return self
+
+    def fingerprint(self) -> str:
+        """Stable SHA-256 of the resolved configuration, recorded with every run."""
+        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def load_config(path: str | Path) -> ResearchConfig:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: expected a YAML mapping at the top level")
+    return ResearchConfig.model_validate(raw)
