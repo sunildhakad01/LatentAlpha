@@ -128,3 +128,24 @@ Shuffling single returns would remove overlap and make noise look too weak. Swap
 
 ### ADR-042: Expression values are computed for the whole universe, not the labelled rows
 The modelling table drops stocks without a forward return. Ranking an expression inside that table leaks which stocks have prices later. Values are therefore computed on the full panel and then looked up. A test requires a value for members without a label.
+
+### ADR-043: Portfolio settings have their own file and fingerprint
+Costs were part of the research configuration, so changing one would have invalidated every factor and model. Nothing upstream reads them.
+
+### ADR-044: Models score every universe member before trading
+The out-of-fold file omits stocks without a later return. Choosing the top 10 from it would use knowledge of the future (see ADR-042).
+
+### ADR-045: An own engine instead of a backtesting library
+The engine is about 200 lines of NumPy with hand-worked fixtures. It makes the cash, cost and missing-price rules explicit. Positions are research-equivalent units, because adjusted prices do not give historical share counts.
+
+### ADR-046: Weights are set after costs
+Setting weights on equity before costs would leave a long-only portfolio with slightly negative cash, a hidden loan. The engine solves for equity after costs instead.
+
+### ADR-047: A position that cannot be sold uses up its side's capital
+Other targets shrink by its value until it can be traded. Otherwise a missing price would create leverage.
+
+### ADR-048: The daily SPY curve is not published
+A buy-and-hold curve is the price history rescaled, which the data rules do not allow to be redistributed. Its summary statistics are published.
+
+### ADR-049: The equal-weight universe is the main benchmark
+It carries the same survivorship bias as the portfolios. SPY does not, so beating SPY could come from the bias alone.

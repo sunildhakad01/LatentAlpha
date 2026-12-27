@@ -33,6 +33,7 @@ latentalpha-data = "latentalpha.data.cli:main"
 latentalpha-factors = "latentalpha.factors.research:main"
 latentalpha-models = "latentalpha.models.experiment:main"
 latentalpha-discover = "latentalpha.discovery.experiment:main"
+latentalpha-backtest = "latentalpha.backtesting.experiment:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
@@ -62,3 +63,4 @@ select = ["E", "F", "I", "B", "UP", "NPY", "PD", "RUF", "S102", "S301", "S307"]
 "src/latentalpha/factors/report.py" = ["E501", "RUF001"]
 "src/latentalpha/models/report.py" = ["E501", "RUF001"]
 "src/latentalpha/discovery/report.py" = ["E501", "RUF001"]
+"src/latentalpha/backtesting/report.py" = ["E501", "RUF001"]

@@ -155,6 +155,42 @@ The weights are starting assumptions. Their effect is shown by repeating the sea
 
 The candidate changes only if a combined model beats 12-1 month momentum with a 97.5% interval above zero. Ridge and symbolic-only models are descriptive.
 
+## Portfolios and backtest
+
+**Window.** Scores from 2011 to 2014, the years no model or search was trained on. The first decision is 2011-01-07 and the first trade 2011-01-10. The last valuation is 2014-12-31. Prices from 2015 are not loaded.
+
+**Scores.** 12-1 month momentum (the candidate), tuned ridge, tuned LightGBM regression, and the fittest symbolic expression (`sym_01`). Models are refitted on the same windows as before and score every universe member. The saved out-of-fold file holds only stocks whose later return is known, so it is not used.
+
+**Timing.** Decide after the close of the last session of each week. Trade at the next session's open. Both come from the exchange calendar. A stock is eligible if it is in the universe, has a score and has a closing price that day. Ties keep the order of the security list.
+
+**Portfolios**, for each score:
+
+| Name | Rule |
+|---|---|
+| Top 10, top 20 | 1/10 or 1/20 each. Unfilled places stay in cash |
+| Inverse volatility | Top 20, weights proportional to 1 ÷ 63-session volatility, at most 10% each |
+| Minimum variance | Top 20, lowest variance under Ledoit–Wolf covariance over 252 sessions, at most 10% each. Fallback: inverse volatility |
+| Long-short | Best 20 at +50% and worst 20 at -50% of equity, equal weights. Net exposure zero, gross 100% |
+| Long-short, beta neutral | The same 40 stocks at minimum variance, net zero, gross 100%, at most 10% each, 252-session beta within ±0.01. Fallback: equal weights |
+
+Four scores and six rules make 24 portfolios. All are counted and reported. A turnover limit is available in the optimiser but not used.
+
+**Accounting.** Prices are back-adjusted, so fills at the adjusted open are research proxies, not historical orders. Quantity times adjusted price already contains splits, and dividends from 2011-03-11; none is booked as cash. With a missing open there is no trade. With a missing close the last known price is used and counted. Weights are set after costs, so a long-only portfolio never borrows. If equity reaches zero, the simulation ends.
+
+**Costs.** 0, 5, 10, 20, 25 and 50 bps one way on traded notional; **10 is primary**. Borrowing costs 0.5% a year on short value, negative cash 3%, and idle cash earns nothing. All are assumptions.
+
+**Benchmarks**, over the same sessions and with the same costs: all eligible stocks at equal weight, reset weekly (the main benchmark, because it has the same survivorship), and SPY bought once.
+
+**Choice of strategy.** Among the four long-only momentum portfolios, the one with the highest Sharpe ratio after 10 bps goes to the holdout. The score was already chosen on IC and is not chosen again here. Long-short portfolios are theoretical and cannot be chosen.
+
+**Attribution.** Daily returns above the risk-free rate, from 2011-03-11, on three Fama–French factors, and on five factors plus momentum. Newey–West errors. BH correction over the 24 portfolios.
+
+**H4** uses the candidate score on 2011 to 2014. One test compares IC between calm and turbulent sessions; the other compares mean IC across 5, 10 and 20 sessions. Each must have p < 1%. On simulated noise with overlapping labels, that threshold gave 2.7% to 3.0% false positives per test, close to the intended 2.5%.
+
+**H5** uses the chosen portfolio. It is supported if the 95% interval of net minus gross return, or of six-factor alpha after costs minus gross return above cash, lies below zero. The first is nearly certain, because costs only subtract. The report therefore gives the size, and says whether risk exposure alone supports H5.
+
+**Overfitting.** Probability of backtest overfitting over the 24 portfolios with 16 blocks, for the Sharpe ratio and for return above the universe. The deflated Sharpe ratio is given for 24 trials and for all trials since Stage 03.
+
 ## Holdout
 
 Opened once, after the protocol, features, models and parameters are frozen and tagged. The result is published whatever it shows. The threshold for success is not adjusted afterwards.
@@ -174,7 +210,7 @@ Opened once, after the protocol, features, models and parameters are frozen and 
 
 ## Amendments
 
-The first four changes were made before freezing and before any result was seen. Those marked Stage 04 came after the factor results, but before any model was fitted. Those marked Stage 05 came after the model results, but before any search.
+The first four changes were made before freezing and before any result was seen. Those marked Stage 04 came after the factor results, but before any model was fitted. Those marked Stage 05 came after the model results, but before any search. Those marked Stage 06 came after the search, but before any portfolio was simulated.
 
 | Date | Change | Reason |
 |---|---|---|
@@ -187,3 +223,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 04 | Model comparison section added | Needed before the first model |
 | 2026-12-27, Stage 05 | Symbolic search section made precise: search window, fitness, controls and H3 tests. Interval for added value changed from 95% to 97.5% because two models are tested | Owner's Stage 05 specification; written before the first search on real data |
 | 2026-12-27, Stage 05, after the first run | Expression values are now ranked among all universe members. The first run ranked only stocks with a known forward return, which let missing future prices affect a value on 19 sessions. The search, its rules and its winners are unchanged. The report also compares the search with its own inputs and warns that the noise controls are generous | Independent check of the first run, in which H3 already failed. Its result was: LightGBM -0.0012, Elastic Net -0.0021, short expression -0.0373 |
+| 2026-12-27, Stage 06 | Portfolio and backtest section added, with H4 and H5 made precise. Cost levels of 25 and 50 bps added. H4 thresholds set to 1% after a check on simulated noise. A three-factor model is reported next to the six-factor one | Owner's Stage 06 specification; written before the first simulation on real data |
