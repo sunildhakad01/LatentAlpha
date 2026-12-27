@@ -54,23 +54,32 @@ def member_rows(m: MarketPanel, data: Dataset, needed: set[str]) -> Dataset:
 
 
 def score_members(
-    m: MarketPanel, data: Dataset, config: ResearchConfig, params: dict, definition: str
+    m: MarketPanel,
+    data: Dataset,
+    config: ResearchConfig,
+    params: dict,
+    definition: str | None,
 ) -> dict[str, Matrix]:
-    """(security, session) scores; NaN outside the validation years or the universe."""
+    """(security, session) scores; NaN outside the validation years or the universe.
+
+    A model without parameters and a missing expression give no score.
+    """
     folds = windows(data, config)[1]
     columns = [feature_sets(data, f.train)[PRIMARY_FEATURES] for f in folds]
     table = member_rows(m, data, {data.features[c] for chosen in columns for c in chosen})
     specs = {
-        "ridge": Spec("ridge", params["ridge"]),
+        "ridge": Spec("ridge", params.get("ridge", {})),
         "lgbm_regressor_tuned": Spec(
             "lgbm_regressor",
-            params["lgbm_regressor_tuned"],
+            params.get("lgbm_regressor_tuned", {}),
             early_stopping_days=config.models.early_stopping_days,
         ),
     }
     year = np.array([d.year for d in m.dates])
     out = {}
     for name, spec in specs.items():
+        if name not in params:
+            continue
         out[name] = np.full(m.close.shape, np.nan)
         for fold, chosen in zip(folds, columns, strict=True):
             model = fit(
@@ -86,7 +95,8 @@ def score_members(
 
     momentum = next(f for f in registry.REGISTRY if f.id == "mom_252_21")
     out[MOMENTUM] = masked(momentum.compute(m), m.member)
-    tree = expression.parse(definition, [f.id for f in registry.REGISTRY])
-    out["symbolic"] = symbolic_values(m, [SimpleNamespace(tree=tree)])[0].astype(float)
+    if definition is not None:
+        tree = expression.parse(definition, [f.id for f in registry.REGISTRY])
+        out["symbolic"] = symbolic_values(m, [SimpleNamespace(tree=tree)])[0].astype(float)
     scored = np.isin(year, [f.year for f in folds])
-    return {name: np.where(scored, out[name], np.nan) for name in SIGNALS}
+    return {name: np.where(scored, out[name], np.nan) for name in SIGNALS if name in out}

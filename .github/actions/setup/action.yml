@@ -1,0 +1,11 @@
+name: Set up latentAlpha
+description: Python 3.11 and the locked dependencies
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: "3.11"
+        enable-cache: true # packages only, never market data
+    - run: uv sync --locked
+      shell: bash

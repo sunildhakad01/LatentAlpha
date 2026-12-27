@@ -306,9 +306,11 @@ def test_dashboard_requirements_match_the_lock():
     packages = tomllib.loads((ROOT / "uv.lock").read_text())["package"]
     locked = {p["name"]: p.get("version") for p in packages}
     lines = (ROOT / "dashboard/requirements.txt").read_text().splitlines()
-    pins = dict(line.split("==") for line in lines if line and not line.startswith("#"))
+    wanted = [x.partition(";")[0].strip() for x in lines if x and not x.startswith("#")]
+    pins = dict(line.split("==") for line in wanted)
     assert pins == {name: locked[name] for name in pins}
-    assert set(pins) == {"streamlit", "plotly", "duckdb"}
+    assert {"streamlit", "plotly", "duckdb", "pandas", "numpy"} <= set(pins)
+    assert not {"latentalpha", "lightgbm", "deap", "shap", "scikit-learn", "httpx"} & set(pins)
 
 
 def test_dashboard_imports_only_what_the_public_server_installs():

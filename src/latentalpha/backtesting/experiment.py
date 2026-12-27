@@ -248,11 +248,12 @@ def run_experiment(
     """Simulate everything. ``selected`` fixes the strategy instead of choosing it here."""
     folds, primary = windows(data, research)[1], config.costs.primary_one_way_bps
     schedule = weekly_schedule(m.dates, int(folds[0].validation[0]))
+    signals = [s for s in SIGNALS if s in scores]
     with threadpool_limits(1), ThreadPoolExecutor(research.compute.threads) as pool:
-        made = pool.map(lambda s: plans(m, scores[s], schedule, config), SIGNALS)
+        made = pool.map(lambda s: plans(m, scores[s], schedule, config), signals)
         everything = {
             f"{s}|{c}": plan
-            for s, group in zip(SIGNALS, made, strict=True)
+            for s, group in zip(signals, made, strict=True)
             for c, plan in group.items()
         }
     tried = list(everything)
@@ -523,6 +524,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--portfolio", type=Path, default=Path("configs/portfolio.yaml"))
     parser.add_argument("--results", type=Path, default=Path("artifacts/public"))
     parser.add_argument("--publish", type=Path, help="write aggregates and the report here")
+    parser.add_argument(
+        "--without-symbolic", action="store_true", help="when no expressions were searched"
+    )
     args = parser.parse_args(argv)
     research, config = load_config(args.config), load_portfolio_config(args.portfolio)
     started = time.perf_counter()
@@ -536,18 +540,21 @@ def main(argv: list[str] | None = None) -> None:
 
     if read("models/split_manifest.json") != split_manifest(data, research):
         parser.error("the split manifest differs from the one used for the models")
-    trained, found = read("models/experiment.json"), read("discovery/discovered_expressions.json")
-    if found["config_sha256"] != research.fingerprint():
-        parser.error("the expressions come from another configuration")
+    trained = read("models/experiment.json")
+    definition, attempted = None, 0
+    if not args.without_symbolic:
+        found = read("discovery/discovered_expressions.json")
+        if found["config_sha256"] != research.fingerprint():
+            parser.error("the expressions come from another configuration")
+        definition, attempted = found["expressions"][0]["definition"], found["counts"]["attempted"]
     params = {
-        name: next(r["params"] for r in trained["models"] if r["model"] == name)
-        for name in ("ridge", "lgbm_regressor_tuned")
+        r["model"]: r["params"]
+        for r in reversed(trained["models"])
+        if r["model"] in ("ridge", "lgbm_regressor_tuned")
     }
-    scores = score_members(m, data, research, params, found["expressions"][0]["definition"])
+    scores = score_members(m, data, research, params, definition)
     earlier = (
-        research.factors.initial_count
-        + sum(trained["configurations_tried"].values())
-        + found["counts"]["attempted"]
+        research.factors.initial_count + sum(trained["configurations_tried"].values()) + attempted
     )
     result = run_experiment(
         m,

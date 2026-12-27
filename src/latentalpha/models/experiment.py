@@ -39,6 +39,12 @@ TUNED_LIGHTGBM = ("lgbm_regressor_tuned", "lgbm_ranker_tuned")
 H2_BASELINES = ("ridge", "elastic_net", "momentum_12_1")
 H2_LEVEL = 0.975  # two LightGBM models are tested, so 5% is shared between them
 PRIMARY_FEATURES = "selected"
+# The protocol compares every family. A single family is for exploratory runs only.
+FAMILIES = {
+    "all": ("ridge", "elastic_net", "lgbm_regressor", "lgbm_ranker"),
+    "linear": ("ridge", "elastic_net"),
+    "lightgbm": ("lgbm_regressor", "lgbm_ranker"),
+}
 
 
 @dataclass
@@ -258,15 +264,29 @@ def compare(a: Matrix, b: Matrix, horizon: int, seed: int, level: float) -> dict
 
 
 def decide(table: list[dict], comparisons: list[dict]) -> dict:
-    """The protocol's H2 test and candidate rule."""
+    """The protocol's H2 test and candidate rule.
+
+    H2 compares LightGBM with linear models, so it is undecided unless both were trained.
+    """
+    by_name = {r["model"]: r for r in table}
+    simple = max(
+        (name for name in SIMPLE_MODELS if name in by_name),
+        key=lambda name: by_name[name]["penalised_ic"],
+    )
+    if any(name not in by_name for name in (*SIMPLE_MODELS, *TUNED_LIGHTGBM)):
+        return {
+            "h2_supported": None,
+            "h2_by_model": {},
+            "best_simple_model": simple,
+            "candidate": simple,
+            "candidate_interval_above_zero": by_name[simple]["ci_low"] > 0,
+        }
     wins = {
         model: all(
             c["ci_low"] > 0 for c in comparisons if c["purpose"] == "h2" and c["model"] == model
         )
         for model in TUNED_LIGHTGBM
     }
-    by_name = {r["model"]: r for r in table}
-    simple = max(SIMPLE_MODELS, key=lambda name: by_name[name]["penalised_ic"])
     winners = [m for m in TUNED_LIGHTGBM if wins[m]]
     candidate = max(winners, key=lambda n: by_name[n]["penalised_ic"]) if winners else simple
     return {
@@ -278,7 +298,8 @@ def decide(table: list[dict], comparisons: list[dict]) -> dict:
     }
 
 
-def run_experiment(data: Dataset, config: ResearchConfig) -> dict:
+def run_experiment(data: Dataset, config: ResearchConfig, family: str = "all") -> dict:
+    names = FAMILIES[family]
     settings, horizon = config.models, config.labels.primary_horizon_days
     threads = settings.lightgbm.threads
     inner, folds = windows(data, config)
@@ -303,28 +324,22 @@ def run_experiment(data: Dataset, config: ResearchConfig) -> dict:
     # Two workers with two LightGBM threads each stay within the four-thread budget.
     workers = max(config.compute.threads // threads, 1)
     with ThreadPoolExecutor(workers) as pool:
-        names = ("ridge", "elastic_net", "lgbm_regressor", "lgbm_ranker")
         searches = dict(zip(names, pool.map(tune, names), strict=True))
 
     stop = settings.early_stopping_days
-    ridge = Spec("ridge", searches["ridge"].best["params"])
-    boosted = Spec("lgbm_regressor", starting)
-    jobs = [
-        ("ridge", ridge, PRIMARY_FEATURES),
-        ("elastic_net", Spec("elastic_net", searches["elastic_net"].best["params"]), "selected"),
-        ("lgbm_regressor", boosted, PRIMARY_FEATURES),
-        ("lgbm_ranker", Spec("lgbm_ranker", starting), PRIMARY_FEATURES),
-        *(
-            (
-                f"{kind}_tuned",
-                Spec(kind, searches[kind].best["params"], early_stopping_days=stop),
-                PRIMARY_FEATURES,
-            )
-            for kind in ("lgbm_regressor", "lgbm_ranker")
-        ),
-    ]
+    first = {
+        kind: Spec(kind, starting if kind.startswith("lgbm") else searches[kind].best["params"])
+        for kind in names
+    }
+    boosted = [kind for kind in names if kind.startswith("lgbm")]
+    jobs = [(kind, spec, PRIMARY_FEATURES) for kind, spec in first.items()]
+    for kind in boosted:
+        tuned = Spec(kind, searches[kind].best["params"], early_stopping_days=stop)
+        jobs.append((f"{kind}_tuned", tuned, PRIMARY_FEATURES))
     main_models = len(jobs)
-    for label, spec in (("ridge", ridge), ("lgbm_regressor", boosted)):
+    for label, spec in first.items():
+        if label not in ("ridge", "lgbm_regressor"):
+            continue
         for name in sets[0]:
             if name != PRIMARY_FEATURES:
                 jobs.append((f"{label}|{name}", spec, name))
@@ -354,13 +369,14 @@ def run_experiment(data: Dataset, config: ResearchConfig) -> dict:
         )
 
     for model, baseline in itertools.product(TUNED_LIGHTGBM, H2_BASELINES):
-        add("h2", model, baseline, H2_LEVEL)
+        if model in series and baseline in series:
+            add("h2", model, baseline, H2_LEVEL)
     for run in runs:
         if run.name != "random" and "|" not in run.name:
             add("against_random", run.name, "random", 0.95)
         elif "|" in run.name:
             add("ablation", run.name, run.name.split("|")[0], 0.95)
-    for kind in ("lgbm_regressor", "lgbm_ranker"):
+    for kind in boosted:
         add("tuning", f"{kind}_tuned", kind, 0.95)
 
     sessions = np.concatenate([f.validation for f in folds])
@@ -370,6 +386,7 @@ def run_experiment(data: Dataset, config: ResearchConfig) -> dict:
         luck.append(float(daily(data, sessions, noise)["ic"].mean()))
     rows = data.rows(sessions)
     return {
+        "family": family,
         "folds": folds,
         "sets": sets,
         "searches": searches,
@@ -460,6 +477,7 @@ def write_public(data: Dataset, result: dict, config: ResearchConfig, out: Path,
         "uncommitted_changes": bool(_git("status", "--porcelain", "--", "src", "configs")),
         "seed": config.seed,
         "horizon_sessions": config.labels.primary_horizon_days,
+        "model_family": result["family"],
         "score_meaning": "Orders stocks within a session. Not an expected return.",
         "decision": result["decision"],
         "random_ic_range": result["random_ic_range"],
@@ -480,6 +498,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--config", type=Path, default=Path("configs/research.yaml"))
     parser.add_argument("--publish", type=Path, help="write aggregates and the report here")
+    parser.add_argument(
+        "--family", choices=tuple(FAMILIES), default="all", help="a single family leaves H2 open"
+    )
     args = parser.parse_args(argv)
     config = load_config(args.config)
     started = time.perf_counter()
@@ -496,7 +517,7 @@ def main(argv: list[str] | None = None) -> None:
         return
     if not path.exists() or path.read_text(encoding="utf-8") != manifest:
         parser.error(f"{path} is missing or differs: run 'latentalpha-models split' and review it")
-    result = run_experiment(data, config)
+    result = run_experiment(data, config, args.family)
     write_local(data, result, local)
     run = {
         "run_seconds": round(time.perf_counter() - started, 1),

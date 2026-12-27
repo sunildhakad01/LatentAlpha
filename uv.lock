@@ -476,6 +476,11 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+dashboard = [
+    { name = "duckdb" },
+    { name = "plotly" },
+    { name = "streamlit" },
+]
 dev = [
     { name = "pytest" },
     { name = "ruff" },
@@ -505,6 +510,11 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+dashboard = [
+    { name = "duckdb" },
+    { name = "plotly" },
+    { name = "streamlit" },
+]
 dev = [
     { name = "pytest", specifier = ">=9" },
     { name = "ruff", specifier = ">=0.14" },

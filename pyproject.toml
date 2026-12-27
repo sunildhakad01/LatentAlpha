@@ -39,8 +39,11 @@ latentalpha-audit = "latentalpha.validation.audit:main"
 latentalpha-explain = "latentalpha.explainability.experiment:main"
 latentalpha-monitor = "latentalpha.monitoring.experiment:main"
 latentalpha-terminal = "latentalpha.terminal.build:main"
+latentalpha-release = "latentalpha.release:main"
 
 [dependency-groups]
+# What the public terminal needs. dashboard/requirements.txt is exported from this group.
+dashboard = ["duckdb", "plotly", "streamlit"]
 dev = ["pytest>=9", "ruff>=0.14"]
 
 [build-system]

@@ -1,0 +1,134 @@
+name: Research run
+
+# Started by hand only. Reads 2005 to 2014 for models and portfolios, and 2015 for factor
+# statistics. The holdout stays closed: no step runs latentalpha-holdout.
+on:
+  push: # temporary: makes GitHub list this workflow; the job below is skipped
+    branches: [claude/jolly-mayer-ifb3gr]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Research profile (demo has 30 stocks, research has 200)
+        type: choice
+        options: [demo, research]
+        default: demo
+      horizon:
+        description: Prediction horizon in trading sessions
+        type: choice
+        options: ["5", "10", "20"]
+        default: "5"
+      model_family:
+        description: Models to train (one family alone leaves H2 untested)
+        type: choice
+        options: [all, linear, lightgbm]
+        default: all
+      symbolic_discovery:
+        description: Search symbolic expressions (needs all or linear)
+        type: boolean
+        default: true
+      generate_artifacts:
+        description: Keep the permitted aggregates as a downloadable bundle
+        type: boolean
+        default: false
+
+run-name: Research ${{ inputs.profile }}, ${{ inputs.horizon }} sessions, ${{ inputs.model_family }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # The configuration files allow at most four threads as well.
+  POLARS_MAX_THREADS: "4"
+  OMP_NUM_THREADS: "4"
+  OPENBLAS_NUM_THREADS: "4"
+
+jobs:
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      - name: Resolve the inputs
+        env:
+          PROFILE: ${{ inputs.profile }}
+          HORIZON: ${{ inputs.horizon }}
+          FAMILY: ${{ inputs.model_family }}
+          SYMBOLIC: ${{ inputs.symbolic_discovery }}
+        run: |
+          flag=--symbolic
+          if [ "$SYMBOLIC" != true ]; then flag=--no-symbolic; fi
+          uv run latentalpha-release plan --profile "$PROFILE" --horizon "$HORIZON" \
+            --family "$FAMILY" "$flag" --out run
+
+      # Downloaded again for every run and never cached: the origin of the price data is
+      # unclear, and the French factors may not be redistributed (AGENTS.md rule 6).
+      - name: "1. Acquire the dataset"
+        timeout-minutes: 10
+        run: |
+          uv run latentalpha-data acquire
+          uv run latentalpha-data factors
+
+      - name: "2. Build and validate the data"
+        timeout-minutes: 10
+        run: uv run latentalpha-data build --config run/config.yaml
+
+      - name: "3 and 4. Factors and their statistics"
+        timeout-minutes: 10
+        run: uv run latentalpha-factors --config run/config.yaml --publish public/factors
+
+      - name: "5. Train the models"
+        timeout-minutes: 30
+        env:
+          FAMILY: ${{ inputs.model_family }}
+        run: |
+          uv run latentalpha-models split --config run/config.yaml --publish public/models
+          uv run latentalpha-models run --config run/config.yaml --publish public/models \
+            --family "$FAMILY"
+
+      - name: "6. Symbolic discovery"
+        if: inputs.symbolic_discovery
+        timeout-minutes: 30
+        run: >-
+          uv run latentalpha-discover --config run/config.yaml
+          --models public/models --publish public/discovery
+
+      - name: "7. Simulate the portfolios"
+        timeout-minutes: 10
+        env:
+          SYMBOLIC: ${{ inputs.symbolic_discovery }}
+        run: |
+          skip=()
+          if [ "$SYMBOLIC" != true ]; then skip=(--without-symbolic); fi
+          uv run latentalpha-backtest --config run/config.yaml --results public \
+            --publish public/portfolio "${skip[@]}"
+
+      - name: "8 and 9. Bundle, manifest and checksums"
+        env:
+          VERSION: run-${{ github.run_number }}.${{ github.run_attempt }}
+        run: |
+          uv run latentalpha-release bundle --source public --run run --version "$VERSION" --out dist
+          uv run latentalpha-release verify "dist/latentalpha-$VERSION.zip"
+          { unzip -p "dist/latentalpha-$VERSION.zip" '*/NOTICE.md'
+            printf '\n```json\n'; cat run/run.json; printf '```\n'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the bundle
+        if: inputs.generate_artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-bundle
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
