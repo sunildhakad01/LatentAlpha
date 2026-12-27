@@ -349,6 +349,38 @@ def verify(path: Path) -> dict:
     return manifest
 
 
+def compare(path: Path, published: Path) -> dict:
+    """Largest difference of each table and of the model version from published results."""
+    differences = {}
+    with zipfile.ZipFile(path) as archive:
+        files = {n.partition("/")[2]: archive.read(n) for n in archive.namelist()}
+    for name in sorted(n for n in files if n.endswith(".parquet")):
+        ours, theirs = (
+            pl.read_parquet(source)
+            .drop("train_seconds", "predict_seconds", strict=False)
+            .with_columns(pl.selectors.float().fill_nan(None))
+            for source in (BytesIO(files[name]), published / name)
+        )
+        if ours.equals(theirs):
+            differences[name] = 0.0
+            continue
+        numbers = pl.selectors.float()
+        same = ours.schema == theirs.schema and ours.height == theirs.height
+        same = same and ours.null_count().equals(theirs.null_count())
+        if not same or not ours.select(~numbers).equals(theirs.select(~numbers)):
+            differences[name] = None  # not the same rows, so no distance exists
+            continue
+        gaps = [(ours[c] - theirs[c]).abs().max() or 0.0 for c in ours.select(numbers).columns]
+        differences[name] = float(max(gaps, default=0.0))
+    expected = {"models/experiment.json": (published / "models/experiment.json").read_bytes()}
+    return {
+        "same_model_version": _model_version(files) == _model_version(expected),
+        "identical_tables": sum(d == 0 for d in differences.values()),
+        "tables": len(differences),
+        "largest_differences": {n: d for n, d in differences.items() if d != 0},
+    }
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="latentalpha-release", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -365,6 +397,7 @@ def main(argv: list[str] | None = None) -> None:
     packing.add_argument("--out", type=Path, default=Path("dist"))
     checking = commands.add_parser("verify", help="check a bundle against its manifest")
     checking.add_argument("path", type=Path)
+    checking.add_argument("--compare", type=Path, help="published results, for a reproduction")
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -380,6 +413,8 @@ def main(argv: list[str] | None = None) -> None:
                 f"OK {manifest['artifact_version']} ({manifest['kind']}): "
                 f"{len(manifest['files'])} files, model {manifest['model_version']}"
             )
+            if args.compare and manifest["kind"] == "reproduction":
+                print("Reproduction:", json.dumps(compare(args.path, args.compare)))
     except ValueError as error:  # includes ReleaseError and rejected settings
         parser.error(str(error))
 

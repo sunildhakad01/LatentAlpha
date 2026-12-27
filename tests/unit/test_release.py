@@ -170,3 +170,25 @@ def test_a_run_that_loaded_the_holdout_is_refused(tmp_path):
         release._check_run(files("2014-12-31", digest="0"), run, config)
     with pytest.raises(release.ReleaseError, match="family"):
         release._check_run(files("2014-12-31", family="linear"), run, config)
+
+
+def test_a_reproduction_reports_how_far_it_is_from_the_published_tables(reviewed, tmp_path):
+    published = ROOT / "artifacts/public"
+    same = release.compare(reviewed, published)
+    assert same["same_model_version"]
+    assert same["identical_tables"] == same["tables"] > 10
+
+    def change(files):
+        name = "latentalpha-results-test/portfolio/equity_curves.parquet"
+        shifted = pl.read_parquet(files[name]).with_columns(pl.col("net_value") + 0.5)
+        shifted.write_parquet(tmp_path / "x")
+        files[name] = (tmp_path / "x").read_bytes()
+        name = "latentalpha-results-test/portfolio/cost_sensitivity.parquet"
+        pl.read_parquet(files[name]).head(3).write_parquet(tmp_path / "x")
+        files[name] = (tmp_path / "x").read_bytes()
+
+    found = release.compare(rewrite(reviewed, tmp_path / "changed.zip", change), published)
+    gaps = found["largest_differences"]
+    assert gaps["portfolio/equity_curves.parquet"] == pytest.approx(0.5, abs=1e-6)
+    assert gaps["portfolio/cost_sensitivity.parquet"] is None
+    assert len(gaps) == 2
