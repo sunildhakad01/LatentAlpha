@@ -92,11 +92,13 @@ Measured on 4 cores and 16 GB, the same shape as a public GitHub runner. The ben
 | Reading and auditing every file | 7 seconds |
 | Model matrix, 520,000 rows × 60 factors | 125 MB |
 | One LightGBM ranking fit, 100 trees, 4 threads | 7.4 seconds; 521 MB peak |
-| Research environment installed | About 1.1 GB |
+| Research environment installed | 1.4 GB |
 | Dashboard environment installed | About 440 MB |
-| Dashboard server memory after one visit | About 100 MB |
+| Dashboard server memory | 230 to 250 MB after every page |
+| Demo pipeline, download included | About 2 minutes |
+| Research pipeline on a GitHub runner, download included | 11.5 minutes |
 
-**Estimated research run:** 20 trials × 4 folds at 300 trees is under 30 minutes per model and horizon, so two model types and three horizons need roughly 2 to 3 hours. That fits the 5-hour limit in `research.yaml` and GitHub's 6-hour job limit. It is an estimate until Stage 03 measures it.
+`scripts/reproduce.sh` runs the pipeline up to the portfolios and writes to `data/runs/`, never to `artifacts/`.
 
 ## Artifact limits
 

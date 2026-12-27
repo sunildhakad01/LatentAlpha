@@ -230,3 +230,10 @@ The Kaggle file is frozen, French data may not be redistributed, SEC data cannot
 
 ### ADR-076: `main` is the only long-lived branch
 It starts from the last development branch, which already contained the whole history of the earlier default branch, so nothing had to be merged or rewritten. The site is deployed from it. Draft releases are refused from other branches, so a release always matches code on `main`.
+
+### ADR-077: Correct the trial count beside the frozen reports, not inside them
+The reports of the development period are listed with checksums in the final evaluation manifest. Changing them would break the proof of what was fixed before the holdout. The corrected count is in the experiment results, a test recalculates it, and the audit names the error.
+
+### ADR-078: Reproduction writes to `data/runs/`
+Reproducing must not alter what is being reproduced. One script runs the same steps as the GitHub workflow in a folder that Git ignores, then compares with the published tables. Copying commands one by one was longer and easier to get wrong.
+*Revisit:* if a new study replaces the published results, `artifacts/public` is updated on purpose and reviewed.

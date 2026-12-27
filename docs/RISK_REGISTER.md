@@ -5,10 +5,10 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | ID | Risk | L | I | Control | State |
 |---|---|---|---|---|---|
 | R1 | Survivorship bias inflates results | Certain | H | Notice on every result; no absolute performance claims; prefer model comparisons | **Open: cannot be fixed with approved data** |
-| R2 | Adjusted prices leak later splits and dividends | H | H | Factors must ignore price scale; no price-level filters | Controlled: tested for every factor |
+| R2 | Adjusted prices leak later splits and dividends | H | H | Factors must ignore price scale; no price-level filters | Controlled: tested for every factor. The test relies on the vendor scaling volume against price, checked for dividends in Stage 11 ([data card](DATA_CARD.md)) |
 | R3 | Overlapping labels leak between periods | H | H | Purge and embargo, with leakage tests | Controlled |
 | R4 | Holdout used for tuning | M | H | Shared fixed date; opened once; hidden by default in DuckDB | Controlled by default; raw files can still be read directly |
-| R5 | False discoveries from many trials | H | H | t > 3, false-discovery control, overfitting probability, trial log | Designed |
+| R5 | False discoveries from many trials | H | H | t > 3, false-discovery control, overfitting probability, trial log | Controlled. The published trial count was too low; corrected in [experiment results](EXPERIMENT_RESULTS.md#how-many-attempts-there-were) |
 | R6 | Kaggle licence invalid at origin | M | H | No raw or per-security data published | Controlled for data; origin unresolved |
 | R7 | French data redistributed by accident | M | M | Run-time download; ignored by Git; test on tracked files | Controlled |
 | R8 | Preferred shares, funds or duplicate share classes enter the universe | M | M | Suffix filter, issuer de-duplication, manual check of names | Mostly controlled; foreign listings remain |
@@ -16,9 +16,9 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R10 | Kaggle removes or changes the file | L | H | SHA-256 recorded; keep a private copy | Hash recorded; copy is the owner's task |
 | R11 | Python 3.11 and capped libraries go out of support | Certain | M | Move to 3.12 | Decision needed |
 | R12 | 2008 is not in any test window | Certain | M | Stated limit on H4 | Accepted |
-| R13 | Assumed costs are wrong | M | H | Four cost levels; break-even cost reported | Designed |
+| R13 | Assumed costs are wrong | M | H | Six cost levels; break-even cost reported | Accepted: no spreads in the data |
 | R14 | Market data leaks through CI logs, caches or artifacts | L | H | CI downloads none; file-type test | Controlled |
-| R15 | Research exceeds runner time or memory | L | M | Capped budgets; measured benchmark | Estimated to fit |
+| R15 | Research exceeds runner time or memory | L | M | Capped budgets; measured benchmark | Controlled: a full run takes about 12 minutes |
 | R16 | Streamlit limits change | M | L | Small aggregate files; light dependencies | Controlled |
 | R17 | Data ends in 2017, so findings may not hold today | Certain | M | Stated in all output | Accepted |
 | R18 | Dividends missing before March 2011 bias returns and alpha | Certain | M | Rows labelled; H5 limited to later dates; IC reported on both sides | Accepted; cannot be fixed with approved data |
@@ -46,3 +46,5 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R40 | A changed package breaks the public server | M | M | Every package pinned from the lock; clean start tested in CI | Controlled |
 | R41 | Kaggle or the French library is offline during a run | M | L | Checksum; run stops with an error; private copy can be used | Accepted |
 | R42 | An input or a third-party action runs unwanted code | L | H | Inputs are fixed choices and never placed in scripts; actions pinned to commits; read-only rights | Controlled |
+| R43 | A dependency has a known weakness | M | M | Versions pinned; advisories checked by hand in Stage 11 | Two without a fix, neither reachable ([deployment](DEPLOYMENT.md#security)). No automatic scan |
+| R44 | Somebody overwrites the frozen results while reproducing them | M | M | `scripts/reproduce.sh` writes to `data/`; checksums reveal changes; test on the instructions | Found and fixed in Stage 11 |

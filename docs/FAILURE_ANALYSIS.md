@@ -8,7 +8,7 @@ Why nothing worked, how sure that is, and what went wrong on the way. Figures ar
 
 ### Momentum looked good and then did not hold
 
-- **It was picked as the best of many.** It had the highest IC among 60 factors and 53 model configurations, and the portfolio was the best of its group. The best of many is flattered by luck. The deflated Sharpe ratio had put the chance of beating luck at 1%.
+- **It was picked as the best of many.** It had the highest IC among 60 factors and all models, and the portfolio was the best of its group. The best of many is flattered by luck. The deflated Sharpe ratio had put the chance of beating luck at 1%, and at 0.2% once [every attempt](EXPERIMENT_RESULTS.md#how-many-attempts-there-were) is counted.
 - **Its development return was mostly known risk.** Beta was 1.32. With six risk factors the alpha was 6.6% a year with t = 0.89. In the holdout it was -2.6%.
 - **It depended on the period.** IC by year ran 0.033, 0.048, 0.053, 0.019 in 2011 to 2014, 0.065 in 2015, then -0.046 in 2016 and 0.033 in 2017.
 - **Concentration made it risky for no gain.** In the holdout it had nearly twice the universe's volatility and a lower return.
@@ -53,6 +53,10 @@ Realistic single-factor effects are closer to the second row. Four years and 200
 | Universe membership decided by later splits | Stage 07 | Looking at the smallest volumes | Adjusted data carries the future in its rounding |
 | Tests that could not fail | Stage 07 | Mistakes planted on purpose | Passing tests prove little until something makes them fail |
 | Significance tests too lenient for slow signals | Stage 07 | Random signals on real returns | Check the test on data where the answer is known |
+
+| 16,505 attempts left out of the trial count | Stage 11 | Comparing the count with the published tables | Count from the records, not from memory |
+| A total return of 56.9% instead of 56.8% in the summary | Stage 11 | A new test on hand-written tables | Test every number that is copied by hand |
+| Instructions that overwrote the frozen results | Stage 11 | Following the README in a fresh copy | Test the instructions, not only the code |
 
 None of these changed a conclusion. They could have, had any result been close to its threshold.
 

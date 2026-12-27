@@ -9,11 +9,13 @@ Everything here is free for a public repository. There is no server, database or
 | Checks on every push and pull request | GitHub Actions, [`ci.yml`](../.github/workflows/ci.yml) | Running |
 | Research runs, by hand | GitHub Actions, [`research.yml`](../.github/workflows/research.yml) | Run successfully |
 | Release bundles, by hand | GitHub Actions, [`release.yml`](../.github/workflows/release.yml) | Run successfully; no release published |
-| Public terminal | Streamlit Community Cloud | **Not deployed: needs the owner's login** |
+| Public terminal | Streamlit Community Cloud | **Not verified: no address is recorded** |
 
 ## Deploy the terminal
 
 The owner does this once. It needs the GitHub account that administers the repository.
+
+An app may already exist. On 28 December 2026 (Indian time) a `.devcontainer` folder of the kind that Streamlit offers when an app is created was added to the repository. No address came with it. If the app exists, check that its branch is `main`, because the branch it was probably created from has been deleted. Then go to [the checks](#check-the-result) and add the address to the README.
 
 1. Open [share.streamlit.io](https://share.streamlit.io), choose **Continue with GitHub** and allow access to public repositories.
 2. Choose **Create app**, then **Deploy a public app from GitHub**.
@@ -138,6 +140,27 @@ There is no update workflow, on purpose:
 | Kenneth French library | Revised monthly, but the prices end in 2017 and the data may not be redistributed |
 | SEC EDGAR | Allows automated access with contact details. No verified link from tickers to companies exists, so no result uses it |
 | Yahoo Finance | Not used: automated access is not clearly permitted |
+
+## Security
+
+| Area | State |
+|---|---|
+| Secrets | None needed and none stored. The whole history was searched for common key patterns in Stage 11: nothing found |
+| Rights of workflows | Read only, except the job that makes a draft release. Third-party actions are pinned to commits |
+| Code execution | No `eval`, `exec`, pickle or shell strings. Expressions are interpreted from a fixed list; a test scans the source |
+| Visitors' input | Only menus and sliders. Queries take values as parameters. Nothing is stored |
+| Dependencies | 91 packages, all pinned. Checked against the PyPI advisories on 27 December 2026 |
+
+Two advisories have no fixed version yet:
+
+| Package | Weakness | Exposure here |
+|---|---|---|
+| LightGBM 4.7.0 ([GHSA-fhjh-xqqj-cjf5](https://github.com/advisories/GHSA-fhjh-xqqj-cjf5)) | A prepared model file is not checked properly | Only files this project trained itself are loaded, on the researcher's computer. The public terminal does not install it |
+| Pillow 13.0.0 ([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)) | A fault in `ImageMath` | Installed by Streamlit. The terminal opens no images and never uses that part |
+
+There is no automatic check for new advisories. GitHub's free Dependabot alerts would do it; the owner can switch them on in the repository settings.
+
+The Dev Container starts the terminal without two browser protections (CORS and XSRF), as in Streamlit's template. That is acceptable only for a private preview, and the public server does not use it.
 
 ## Rollback and recovery
 

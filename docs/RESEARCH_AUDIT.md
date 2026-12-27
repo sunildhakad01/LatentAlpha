@@ -87,7 +87,7 @@ Two inputs differed at first for one stock, Pioneer (PXD). The separate code had
 | Preprocessing leakage | None. Scaling and PCA are fitted on training rows |
 | Hyperparameter overfitting | Tuning uses 2008 to 2010 only, before every test year |
 | Symbolic contamination | None. The search window ends 2010-11-22 |
-| Multiple testing | Counted: 60 factors, 53 model configurations, 2,060 expressions, 24 portfolios |
+| Multiple testing | Counted: 60 factors, 53 model configurations, 2,060 expressions, 24 portfolios. Stage 11 found this count [incomplete](#final-review-stage-11) |
 | Adjusted prices | Factors do not depend on price or volume level. Dividends are missing before 2011-03-11 |
 | Delisting returns | **Missing.** No source provides them |
 | Short selling | **Unrealistic.** A flat 0.5% borrow rate and full availability. Marked theoretical and barred from selection |
@@ -133,6 +133,35 @@ Every development experiment was run again under unchanged rules. 22 of 8,000 me
 | H1 to H5 | No, no, no, no, costs only | The same |
 
 The momentum portfolio did not change because it needs no training and its universe was correct from 2011. The search found almost the same best expression, with one input replaced by a close relative.
+
+## Final review, Stage 11
+
+The finished project was reviewed again: the code behind the results was read, headline figures were recalculated with new code, and a fresh copy was installed and run as a newcomer would. **No critical or high defect was found.** The generated results were right, except that their count of all trials was too low. One number copied by hand was wrong (F8).
+
+| Id | Severity | Defect | Outcome |
+|---|---|---|---|
+| F1 | Medium | The README and the terminal told readers to write their own results over the frozen ones. The files then fail their checksums, which stops the terminal's pages and the tests | Fixed: `scripts/reproduce.sh` writes to `data/runs/`; a test guards the instructions |
+| F2 | Medium | 16,505 attempts were run and published but left out of "all trials" | Corrected in [experiment results](EXPERIMENT_RESULTS.md#how-many-attempts-there-were), with a test. The frozen reports keep the old count of 2,197. The correction weakens the case for momentum |
+| F3 | Low | Seven LightGBM variants with t above 3 and the strongest reading of one-day reversal were in the detailed reports but not in the summary | Added to the summary |
+| F4 | Low | The scale test assumes that the vendor adjusted volume for dividends. Nobody had written this down or checked it | Checked on 13 days for two stocks: true within 0.2% ([data card](DATA_CARD.md)) |
+| F5 | Low | No instructions for the demo pipeline; several measured budgets and risk states were out of date | Fixed |
+| F6 | Low | LightGBM 4.7.0 and Pillow 13.0.0 have published weaknesses without a fix | Neither can be reached from outside ([deployment](DEPLOYMENT.md#security)). No automatic scan exists |
+| F7 | Low | Some modules import private helpers of others, such as `_git` in `models/experiment.py` | Open. No effect on results, and changing frozen research code has a cost |
+| F8 | Low | The summary gave the universe's total return for 2011 to 2014 as 56.9%. The result is 56.8% | Fixed. Tests now compare the main tables in the summary with the results |
+
+A suspicion that proved wrong: later dividends might have reached the liquidity ranking and the `amihud` factors through adjusted prices. They do not, because of F4.
+
+**Recalculated without project code:**
+
+| What | Largest gap |
+|---|---|
+| Return, volatility, Sharpe ratio, drawdown and six-factor alpha with its t-value, for 25 portfolios in three periods | 0.0000004 |
+| The strategy's daily value from 2011 to 2014, from the CSV files | 0.000002% |
+| Momentum's IC in the same years, from the CSV files | 0.0001: the published model table gives stocks without a value the middle rank |
+| Interval of the holdout IC, with another random seed | -0.048 to 0.025, against -0.049 to 0.026 |
+| Probability of overfitting, on every tenth split | 30%, against 31% |
+
+**Test coverage:** 91% of lines and branches. The weakest parts are the command that repeats the negative controls (46%), the builder of the terminal files (55%) and the holdout command (77%). Their results are checked by other tests, but part of the code only runs by hand.
 
 ## Limitations that are not defects
 

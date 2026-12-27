@@ -295,6 +295,7 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 08, after the first run | The regime test is repeated with the regime calendar shifted against the ICs (100 circular shifts). Episodes are counted only where a model has ICs. No threshold changed | The first run flagged 5 of 60 factors. Market spells are long, so the test may see patterns in noise |
 | 2026-12-27, Stage 09 | 80 portfolios for the terminal's Backtesting Studio: four scores, 10 to 50 names, weekly or monthly, three weightings. Development window only. 16 repeat published ones; 64 are new and add to the number of configurations tried | Owner's Stage 09 specification. Exploration only: no hypothesis, model or strategy is decided with them |
 | 2026-12-27, Stage 10 | Runs from the research workflow may use other horizons and a single model family. They are exploratory, decide no hypothesis and are logged below | Owner's Stage 10 specification |
+| 2026-12-27, Stage 11 | None to rules, models, results or thresholds. The number of trials behind the deflated Sharpe ratio was found to be too low; the corrected figure stands beside the frozen one | Final review, finding F2 in the [audit](RESEARCH_AUDIT.md#final-review-stage-11) |
 
 ## Log of exploratory workflow runs
 

@@ -155,19 +155,12 @@ with tabs[7], ui.section():
     st.markdown("Python 3.11 and [uv](https://docs.astral.sh/uv/) are needed. In order:")
     STEPS = [
         ("Install", "uv sync --locked"),
-        ("Download the prices, about 500 MB", "uv run latentalpha-data acquire"),
-        ("Build and check the panel", "uv run latentalpha-data build"),
-        ("Evaluate the factors", "uv run latentalpha-factors"),
-        ("Train and compare the models",
-         "uv run latentalpha-models run --publish artifacts/public/models"),
-        ("Search for formulas", "uv run latentalpha-discover --models artifacts/public/models "
-         "--publish artifacts/public/discovery"),
-        ("Download the Fama–French factors", "uv run latentalpha-data factors"),
-        ("Simulate the portfolios", "uv run latentalpha-backtest --publish artifacts/public/portfolio"),
-        ("Explain the models", "uv run latentalpha-explain"),
-        ("Replay the monitoring", "uv run latentalpha-monitor"),
-        ("Prepare this terminal, with stock-level views", "uv run latentalpha-terminal"),
-        ("Open it", "uv run streamlit run dashboard/app.py"),
+        ("Run the tests", "uv run pytest"),
+        ("Try the whole pipeline with 30 stocks, about 2 minutes. This downloads about 500 MB",
+         "bash scripts/reproduce.sh demo"),
+        ("Repeat the published study with 200 stocks, about 15 minutes, and compare the results",
+         "bash scripts/reproduce.sh research"),
+        ("Open this terminal", "uv run streamlit run dashboard/app.py"),
     ]  # fmt: skip
     for i, (what, command) in enumerate(STEPS, 1):
         st.markdown(f"{i}. {what}")
