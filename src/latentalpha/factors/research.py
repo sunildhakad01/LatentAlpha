@@ -52,20 +52,25 @@ def load_market(store: Path, config: ResearchConfig, *, before: date | None = No
     built_from = json.loads((store / "quality_report.json").read_text(encoding="utf-8"))
     if built_from["config_sha256"] != config.fingerprint():
         raise ValueError("the store was built from another configuration: rebuild it")
-    connection = connect(store, holdout_start=cutoff)
+    return read_market(connect(store, holdout_start=cutoff), config, cutoff)
+
+
+def read_market(connection, config: ResearchConfig, cutoff: date) -> MarketPanel:
+    """Matrices for every security that is ever a member, for sessions before ``cutoff``."""
 
     def read(query: str) -> pl.DataFrame:
         return pl.from_arrow(connection.sql(query).to_arrow_table())
 
     columns = "session_date, open, high, low, close, volume"
+    early = f"session_date < date '{cutoff.isoformat()}'"
     days = sessions(config.data.start, cutoff)["session_date"]
     return from_frames(
         read(
             f"select security_id, {columns} from daily_panel where security_id::varchar in "
-            "(select distinct security_id from universe)"
+            f"(select distinct security_id from universe) and {early}"
         ),
         read("select * from universe"),
-        read(f"select {columns} from benchmark"),
+        read(f"select {columns} from benchmark where {early}"),
         days.filter(days < cutoff).to_list(),
     )
 

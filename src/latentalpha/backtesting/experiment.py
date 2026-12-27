@@ -243,7 +243,9 @@ def run_experiment(
     config: PortfolioConfig,
     *,
     earlier_trials: int,
+    selected: str | None = None,
 ) -> dict:
+    """Simulate everything. ``selected`` fixes the strategy instead of choosing it here."""
     folds, primary = windows(data, research)[1], config.costs.primary_one_way_bps
     schedule = weekly_schedule(m.dates, int(folds[0].validation[0]))
     with threadpool_limits(1), ThreadPoolExecutor(research.compute.threads) as pool:
@@ -327,7 +329,7 @@ def run_experiment(
         for name, value in zip(tried, inference.adjusted_p_values(ps, "fdr_bh"), strict=True):
             explained[name][label]["alpha_q_bh"] = float(value)
 
-    selected = choose(risk)
+    selected = selected or choose(risk)
     chosen = books[selected, primary]
     cost_gap = chosen.net_returns - chosen.gross_returns
     low, high = inference.block_bootstrap_ci(cost_gap, horizon, seed=research.seed)

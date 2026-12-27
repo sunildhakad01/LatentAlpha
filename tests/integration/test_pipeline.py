@@ -3,15 +3,18 @@
 import hashlib
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 import pytest
 from helpers import csv_rows
 
+from latentalpha.backtesting import holdout
 from latentalpha.config import load_config
 from latentalpha.data.cli import build_store
 from latentalpha.data.panel import build_panel
 from latentalpha.data.quality import CriticalDataError
 from latentalpha.data.store import connect
+from latentalpha.factors.research import load_market
 
 
 @pytest.fixture
@@ -27,7 +30,7 @@ def config(trading_days):
             "max_missing_days": 1,
         }
     )
-    data = base.data.model_copy(update={"start": trading_days[0]})
+    data = base.data.model_copy(update={"start": trading_days[0], "end": trading_days[-1]})
     return base.model_copy(update={"universe": universe, "data": data})
 
 
@@ -115,3 +118,24 @@ def test_a_failed_build_keeps_the_previous_store(raw, store, config, write_csv, 
     with pytest.raises(CriticalDataError, match="duplicate_security_date"):
         build_store(raw, store, config)
     assert hashes(store) == first
+
+
+def test_only_the_holdout_loader_reaches_past_the_holdout_start(store, config):
+    end = config.validation.holdout_start.replace(day=20)
+    assert max(load_market(store, config).dates) < config.validation.holdout_start
+    later = holdout.load_period(store, config, end)
+    assert config.validation.holdout_start < max(later.dates) < end
+    assert later.member[:, -1].any()
+    early = load_market(store, config)
+    n = len(early.dates)
+    ours = [later.security_ids.index(i) for i in early.security_ids]
+    np.testing.assert_array_equal(later.close[ours, :n], early.close)
+    np.testing.assert_array_equal(later.member[ours, :n], early.member)
+
+
+def test_a_universe_that_changed_is_refused(store, config):
+    path = store / "universe.parquet"
+    frame = pl.read_parquet(path)
+    frame.with_columns(pl.col("liquidity_rank") + 1).write_parquet(path)
+    with pytest.raises(ValueError, match="disagrees with the frozen one"):
+        holdout.final_universe(store, config)

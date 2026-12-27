@@ -1,6 +1,7 @@
 """The whole portfolio experiment on synthetic noise."""
 
 import json
+from datetime import date
 
 import numpy as np
 import polars as pl
@@ -19,6 +20,7 @@ MARKET = modelling_market()
 CONFIG = load_portfolio_config("configs/portfolio.yaml").model_copy(
     update={"long_only_names": (4, 8), "risk_adjusted_names": 12, "long_short_names": 6}
 )
+DIVIDENDS_FROM = date(2014, 3, 11)
 PARAMS = {
     "ridge": {"alpha": 100.0},
     "lgbm_regressor_tuned": {"n_estimators": 20, "num_leaves": 7, "learning_rate": 0.1},
@@ -29,9 +31,12 @@ PARAMS = {
 def result(tmp_path_factory):
     folder = write_noise_factors(tmp_path_factory.mktemp("french"), MARKET.dates)
     scores = score_members(MARKET, DATA, RESEARCH, PARAMS, "negate(rev_1)")
-    out = experiment.run_experiment(
-        MARKET, DATA, scores, folder, RESEARCH, CONFIG, earlier_trials=100
-    )
+    with pytest.MonkeyPatch.context() as patch:
+        # The real date lies before this window, so its handling would go untested.
+        patch.setattr(experiment, "DIVIDENDS_REFLECTED_FROM", DIVIDENDS_FROM)
+        out = experiment.run_experiment(
+            MARKET, DATA, scores, folder, RESEARCH, CONFIG, earlier_trials=100
+        )
     return out | {"folder": folder, "scores": scores}
 
 
@@ -121,7 +126,7 @@ def test_outputs_agree_and_public_files_hold_no_security_data(result, tmp_path):
 def test_attribution_and_comparison_use_the_stated_series(result):
     """Audit finding D4: a forgotten risk-free rate or a shifted window went unnoticed."""
     dates = np.array(result["dates"])
-    late = dates >= np.datetime64("2011-03-11")
+    late = dates >= np.datetime64(DIVIDENDS_FROM)
     table = french.aligned(result["folder"], "ff3_daily", result["dates"])
     factors = table.select(attribution.THREE_FACTORS).to_numpy()[late]
     books, bps = result["books"], CONFIG.costs.primary_one_way_bps

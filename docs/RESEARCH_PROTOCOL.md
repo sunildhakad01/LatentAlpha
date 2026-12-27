@@ -193,7 +193,42 @@ Four scores and six rules make 24 portfolios. All are counted and reported. A tu
 
 ## Holdout
 
-Opened once, after the protocol, features, models and parameters are frozen and tagged. The result is published whatever it shows. The threshold for success is not adjusted afterwards.
+Opened once, with `latentalpha-holdout open`, after `artifacts/final_evaluation_manifest.json` is committed. The command refuses to run if code, settings, data or development results differ from the manifest, or if the holdout was opened before. The result is published whatever it shows. The threshold for success is not adjusted afterwards.
+
+**Periods.** 2016-01-04 to 2017-11-10 is the primary period. 2015 is reported separately and decides nothing, because Stage 03 used it in factor statistics.
+
+**What is fixed.** The strategy (the best long-only momentum portfolio by the Stage 06 rule), model parameters, the 20 expressions, the factor list, construction, timing, costs and seed. Models are refitted each January on earlier data only, and factors are selected again inside each training window, as in development.
+
+**Pass rule for the strategy**, in the primary period at 10 bps. It is *confirmed* only if all four hold:
+
+1. The 95% bootstrap interval of the mean IC lies above zero.
+2. The mean IC beats 97.5% of 1,000 random signals that change as slowly. This is needed because the usual tests are too lenient for slow signals ([audit](RESEARCH_AUDIT.md)).
+3. The 95% interval of the annual return above the equal-weight universe lies above zero.
+4. The six-factor alpha has t > 2.
+
+It is *contradicted* if the mean IC or the return above the universe is negative, and *not confirmed* otherwise. Even a pass would not prove an edge, because the universe holds only survivors.
+
+**Hypotheses.** Each part gets a yes or no in development (2011 to 2014; H1 on its own test windows) and in the primary period:
+
+| | Part | Yes in the primary period if |
+|---|---|---|
+| H1 | One factor | \|t\| > 3, passes the 5% false-discovery test over all 60, and has the development sign in both years |
+| H2 | One | The same rule as in development |
+| H3 | Added value | The same rule |
+| H3 | Short expression | The same rule, against the factor that was best in development |
+| H4 | Regimes; horizons | The same two tests, each at 1% |
+| H5 | Costs; risk exposure | The 95% interval of net minus gross return, or of six-factor alpha minus gross return, lies below zero |
+
+| Conclusion | Rule |
+|---|---|
+| Supported by observed evidence | Every part is yes in both periods |
+| Partially supported | At least one part, but not all, is yes in both |
+| Not supported | Every part is no in both |
+| Inconclusive | The periods disagree and no part is yes in both |
+
+*Not supported* means that no evidence was found, not that the hypothesis is false.
+
+**Power.** About 460 usable decisions are few. With a daily IC deviation near 0.2 and overlapping labels, the standard error of the mean IC is about 0.02. An IC as large as momentum's in development would give t near 2 at best, so a real effect of that size could easily fail to be confirmed.
 
 ## What the literature changes here
 
@@ -225,3 +260,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 05, after the first run | Expression values are now ranked among all universe members. The first run ranked only stocks with a known forward return, which let missing future prices affect a value on 19 sessions. The search, its rules and its winners are unchanged. The report also compares the search with its own inputs and warns that the noise controls are generous | Independent check of the first run, in which H3 already failed. Its result was: LightGBM -0.0012, Elastic Net -0.0021, short expression -0.0373 |
 | 2026-12-27, Stage 06 | Portfolio and backtest section added, with H4 and H5 made precise. Cost levels of 25 and 50 bps added. H4 thresholds set to 1% after a check on simulated noise. A three-factor model is reported next to the six-factor one | Owner's Stage 06 specification; written before the first simulation on real data |
 | 2026-12-27, Stage 07 | Universe: the median volume over the 63 days must be at least 100 adjusted units, and sessions with a volume known to be wrong (BRK-B before 2010-01-21, AIG from 2008-09-15 to 2009-06-30) count as untraded. Rows whose low or high is off by a factor of eight or more are quarantined | Defects D1, D2 and D5 in the [audit](RESEARCH_AUDIT.md). Every development experiment is run again under unchanged rules, and the holdout uses the corrected results |
+| 2026-12-27, Stage 07 | Holdout section made precise: periods, pass rule, conclusions and the check against random signals | Written before the holdout was opened |
