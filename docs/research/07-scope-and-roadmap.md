@@ -34,8 +34,8 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 
 | Phase | Work | Gate to continue |
 |---|---|---|
-| **0. Review** | Settle the open decisions in the README; confirm licensing | Protocol approved |
-| **1. [Data check](08-phase-1-data-check.md)** | Open Upstox access; test 10 stocks with known splits, bonuses and demergers; compare two sources | **Gate 1:** all known events handled, and at least 99% of daily returns agree within 10 bps† after excluding explained differences |
+| **0. Review** | Settle the open decisions in the README; accept the data-terms risk | Protocol approved |
+| **1. [Data check](08-phase-1-data-check.md)** | Local `yfinance` download; test 10 stocks with known splits, bonuses and demergers; hand-check a sample | **Gate 1:** all known events handled, and at least 98 of 100 sampled closing prices match NSE within 10 bps† |
 | **2. Foundation** | Repository, tests, data pipeline, publication filter; begin rebuilding membership | **Gate 2:** leakage tests catch planted errors; no price data in public outputs |
 | **3. Baselines** | Factors, IC analysis, linear model, LightGBM | **Gate 3:** shuffled data shows no signal; power table updated |
 | **4. Portfolio** | Costs, turnover control, stress tests | **Gate 4:** hand-calculated example matches exactly |
@@ -45,7 +45,7 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 
 † Project choice.
 
-**If Gate 1 fails:** try Angel One, then use `yfinance` for private prototyping only. If neither meets the gate, stop and reconsider the no-paid-data rule.
+**If Gate 1 fails:** stop and choose between a licensed NSE research request, a paid source, or a different market. No other free source without a brokerage account was confirmed.
 
 **If H1 is not supported:** still complete the work on H5 and H6 for the record, but limit formula search to its noise-control experiment. Searching harder after a failed baseline mostly increases false discoveries.
 
@@ -53,8 +53,8 @@ Phases are ordered by dependency. No calendar estimate is given because it depen
 
 | Item | Why it matters |
 |---|---|
-| Upstox: adjustment method, delisted stocks and VIX history | Decides Gate 1 |
-| Upstox: publication of aggregate statistics, and private cloud storage | Decides the architecture |
+| yfinance: Indian history, adjustments, departed companies and VIX start date | Decides Gate 1 |
+| Yahoo: full text of the current terms | Confirms the size of the terms risk |
 | SEBI circular of 8 May 2026, original text | Decides what the app may show |
 | Written permission from NSE Indices to compile membership from press releases | Its terms bar copying without consent |
 | NSE research-data enquiry: eligibility, cost and conditions | Could provide a properly licensed source |

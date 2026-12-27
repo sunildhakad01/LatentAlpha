@@ -8,7 +8,7 @@
 Go ahead with the MVP, on three conditions:
 
 1. **Treat NIFTY 50 as the place to prove the pipeline, not to settle the research questions.** With 50 stocks, six years of weekly out-of-sample data can detect a mean Information Coefficient (IC) of roughly 0.021 to 0.030. It can only detect a *difference between two models* of about 0.017 to 0.023. Qlib's published linear and LightGBM results on China's CSI 300 differ by less than 0.001 in rank IC. "Inconclusive" is therefore the most likely result for "do nonlinear models win?", and the protocol allows for it.
-2. **Keep raw market data private.** No source reviewed permits both free automated access and public redistribution. The public app should show derived, aggregate results only.
+2. **Keep raw market data on your own computer.** Yahoo's terms restrict automated collection and redistribution. The public app should show derived, aggregate results only.
 3. **Label the universe honestly.** Until historical membership is verified, every result carries the label "current constituents, survivorship-biased".
 
 ### Essential, deferred and excluded
@@ -29,7 +29,7 @@ Go ahead with the MVP, on three conditions:
 
 ## Decision made
 
-- **Data source: Upstox** (27 December 2026), subject to passing the [Phase 1 data check](08-phase-1-data-check.md).
+- **Data source: `yfinance`** (27 December 2026). No demat account is required. This replaces an earlier choice of Upstox, and is subject to the [Phase 1 data check](08-phase-1-data-check.md).
 
 ## Decisions still needed
 
@@ -48,7 +48,7 @@ Go ahead with the MVP, on three conditions:
 | [05-deployment-and-architecture.md](05-deployment-and-architecture.md) | Hosting matrix and recommended architecture |
 | [06-risk-register.md](06-risk-register.md) | Risks, impact and mitigation |
 | [07-scope-and-roadmap.md](07-scope-and-roadmap.md) | MVP, expanded scope, phases and gates |
-| [08-phase-1-data-check.md](08-phase-1-data-check.md) | Upstox test plan, pass conditions and questions to send |
+| [08-phase-1-data-check.md](08-phase-1-data-check.md) | yfinance test plan and pass conditions |
 | [planning_calculations.py](planning_calculations.py) | Reproduces the power, selection-bias and cost figures |
 
 ## How far the evidence was checked

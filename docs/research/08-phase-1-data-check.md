@@ -1,34 +1,23 @@
-# Phase 1 plan: Upstox data check
+# Phase 1 plan: yfinance data check
 
-**Status:** proposed; not started. **Purpose:** decide whether Upstox data is good enough to build on (Gate 1).
+**Status:** proposed; not started. **Purpose:** decide whether `yfinance` data is good enough to build on (Gate 1).
 
-## What you need to do first
+## Setup
 
-1. Open an Upstox account, if you do not have one.
-2. Create a read-only [Analytics Token](https://upstox.com/developer/api-documentation/analytics-token/) from the Analytics tab of the Developer Apps page. It lasts one year and cannot place orders.
-3. **Do not paste the token into chat, code or this repository.** It is entered through a secure form when Phase 1 starts.
-4. Send Upstox the questions below and keep the written reply.
-
-### Questions for Upstox
-
-> I am building a personal, non-commercial research project using the Upstox API with my own account.
->
-> 1. May I store historical candles in a private GitHub repository that only I can access, and process them on GitHub's servers?
-> 2. May I publish aggregate research statistics calculated from the data, such as weekly correlation figures and portfolio-level returns, without showing any security's prices, volumes or signals?
-> 3. Are daily historical candles adjusted for splits, bonuses, rights issues, dividends and demergers? When are past values revised?
-> 4. Is history available for delisted or merged companies, and for the India VIX and NIFTY 50 Total Return indices?
-
-**Until question 1 is answered, data stays on your own computer. Until question 2 is answered, no results based on it are published.**
+- No demat account, broker, API key or payment is needed.
+- Downloads run **on your own computer**. Yahoo often throttles shared cloud servers, including GitHub's.
+- Prices are saved once as a dated snapshot in a folder that Git ignores. All research uses that snapshot, not fresh downloads.
+- Requests are few and spaced out: about 50 stocks and two indices, fetched once and then updated weekly.
 
 ## Test stocks
 
-Chosen to cover different corporate actions. Events are from background knowledge (grade **D**); confirm each date against an exchange notice before use.
+Events are from background knowledge (grade **D**); confirm each date against an exchange notice before use.
 
 | Stock | Event to check | What it tests |
 |---|---|---|
 | Reliance | Jio Financial demerger, 2023; bonus, 2024 | Demerger and bonus |
 | ITC | ITC Hotels demerger, 2025 | Demerger |
-| Tata Motors | Demerger, 2025 | Demerger and identifier change |
+| Tata Motors | Demerger, 2025 | Demerger and symbol change |
 | Nestlé India | Split, 2024 | Large split |
 | Tata Steel | Split, 2022 | Split |
 | Infosys | Bonus, 2018 | Older bonus |
@@ -37,6 +26,8 @@ Chosen to cover different corporate actions. Events are from background knowledg
 | HDFC Ltd | Merged and delisted, 2023 | Whether departed companies are available |
 | Hindustan Unilever | No major event selected | Control |
 
+Also test the NIFTY 50 index (`^NSEI`) and India VIX (`^INDIAVIX`) for start date and gaps.
+
 ## Checks
 
 | Check | Pass condition |
@@ -44,13 +35,15 @@ Chosen to cover different corporate actions. Events are from background knowledg
 | Coverage | Daily history from January 2012, or from listing |
 | Completeness | No unexplained missing trading days |
 | Validity | High and low contain open and close; no negative values or duplicate dates |
-| Corporate actions | Every confirmed event is adjusted correctly or fixable with a documented factor |
+| Corporate actions | Every confirmed event is adjusted correctly, or fixable with a documented factor |
 | Large moves | Every daily move above 20% is explained |
-| Agreement | At least 99% of daily returns within 10 bps of `yfinance`, after excluding explained differences |
+| **Accuracy sample** | At least 98 of 100 randomly chosen stock-days match the official NSE closing price within 10 bps, after undoing split and bonus adjustments. Checked by hand |
+| Opening prices | Same sample; result reported separately, because trades are assumed at the open |
+| Automatic repair | Compare results with and without yfinance's `repair` option; list every change |
 | Stability | Two downloads on different days match, or every change is explained |
-| Delisted companies | Result recorded. Failure does not block the MVP, but does affect the Phase 2 universe |
+| Delisted companies | Result recorded. Failure does not block the MVP, but limits the Phase 2 universe |
 
-Agreement between two sources is not proof: both can share an error. Disputed events are settled by exchange notices.
+**Why check by hand?** No second free source with long Indian history and no brokerage account was confirmed. Kaggle datasets may themselves come from Yahoo, so agreement with them would prove little. A hand-checked sample against the exchange is slower, but independent.
 
 ## Outcome
 
@@ -58,6 +51,5 @@ Agreement between two sources is not proof: both can share an error. Disputed ev
 |---|---|
 | All pass | Start Phase 2 |
 | Only demergers fail | Continue with a hand-checked exceptions table |
-| Coverage or agreement fails | Investigate Angel One before building further |
-| Upstox refuses private cloud storage | Keep data and research runs on your computer |
-| Upstox refuses publication of statistics | Keep the app private, or publish the method without results |
+| Opening prices are unreliable | Assume trades at the next *close* and state the change |
+| Coverage or accuracy fails | Stop, and choose between a licensed NSE research request, a paid source, or a different market |
