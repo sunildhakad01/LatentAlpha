@@ -65,6 +65,19 @@ discovery:
   population: 100
   generations: 20
   max_depth: 4
+  max_nodes: 25
+  tournament: 3
+  crossover: 0.7
+  mutation: 0.2
+  elites: 2
+  hall_of_fame: 20
+  timeout_minutes: 15
+  noise_controls: 19 # repeat searches on permuted returns
+  weights: # initial assumptions; sensitivity is reported
+    instability: 0.25
+    complexity: 0.005
+    turnover: 0.02
+    redundancy: 0.02
 
 costs:
   one_way_bps: [0, 5, 10, 20]

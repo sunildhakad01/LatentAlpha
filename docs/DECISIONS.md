@@ -107,3 +107,21 @@ The experiment stops if its windows differ from the committed manifest, so dates
 
 ### ADR-035: Native LightGBM files, kept local
 Models are saved in LightGBM's text format, which loads without running code. Pickle files are not used. The registry, parameters and feature order are published in `experiment.json`; the model files and security-level predictions stay in `data/research/`.
+
+### ADR-036: The symbolic search never sees the comparison years
+Fitness could have used 2011 to 2014, but any gain on those years would then be partly selection. The cost is that the search cannot adapt to later markets.
+
+### ADR-037: DEAP evolves trees but does not run them
+`gp.compile` and `PrimitiveTree.from_string` both pass text to `eval`. Trees are converted to plain nodes and interpreted from a fixed operator table. A test rejects both DEAP functions anywhere in the source.
+
+### ADR-038: No time operators in the grammar
+An operator that shifts or averages rows would cross from one security to another in a flat table. All rolling work stays in the tested registry.
+
+### ADR-039: Denominators are floored rather than replaced by a constant
+Returning 1 for a zero denominator, as is common, creates a jump that a search can exploit. Raising the denominator to 0.01 keeps the output large and of the right sign.
+
+### ADR-040: Retained expressions must differ from each other
+A plain list of the best 20 would mostly hold variants of the winner. The 0.8 correlation limit is the one used for manual factors.
+
+### ADR-041: Noise controls swap return paths between stocks
+Shuffling single returns would remove overlap and make noise look too weak. Swapping whole paths inside 63-session blocks keeps their distribution, their overlap and the common market movement.

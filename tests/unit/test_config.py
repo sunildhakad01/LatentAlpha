@@ -52,6 +52,8 @@ def test_profiles_share_one_holdout():
         ("universe", "min_history_days", 10),
         ("factors", "max_count", 151),
         ("discovery", "max_depth", 5),
+        ("discovery", "max_nodes", 26),
+        ("discovery", "elites", 100),
         ("models", "optuna_trials", 21),
         ("models", "holdout_start", "2016-06-01"),
         ("models", "holdout_start", "2014-06-01"),

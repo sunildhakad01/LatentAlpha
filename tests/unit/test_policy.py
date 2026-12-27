@@ -21,6 +21,11 @@ def violations(source: str) -> list[str]:
             name = getattr(node.func, "id", None)
             if name in FORBIDDEN_CALLS:
                 found.append(name)
+            # DEAP's compiler and text reader both run strings as code.
+            attribute = getattr(node.func, "attr", None)
+            owner = getattr(getattr(node.func, "value", None), "id", None)
+            if attribute == "from_string" or (owner == "gp" and attribute == "compile"):
+                found.append(attribute)
             for kw in node.keywords:
                 if kw.arg == "shuffle" and getattr(kw.value, "value", None) is not False:
                     found.append("shuffle")
@@ -37,7 +42,14 @@ def test_source_obeys_policy(path):
 
 @pytest.mark.parametrize(
     "bad",
-    ["eval('1')", "KFold(5, shuffle=True)", "train_test_split(x)", "import ccxt"],
+    [
+        "eval('1')",
+        "KFold(5, shuffle=True)",
+        "train_test_split(x)",
+        "import ccxt",
+        "gp.compile(t, p)",
+        "gp.PrimitiveTree.from_string(t, p)",
+    ],
 )
 def test_guard_detects_violations(bad):
     assert violations(bad)

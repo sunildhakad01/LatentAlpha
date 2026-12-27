@@ -57,7 +57,7 @@ The primary metric is the mean daily Spearman rank correlation (IC) between scor
 |---|---|---|
 | **H1** Factors predict | At least one factor has \|t\| > 3 and passes a 5% false-discovery-rate test across **all** factors tried, with the same sign in at least 3 of 4 folds | No factor meets all three |
 | **H2** LightGBM adds value | For the tuned regressor or the tuned ranker, the IC gain over ridge, Elastic Net **and** 12-1 month momentum has a 97.5% bootstrap interval above zero each time | Any of the three intervals includes zero, for both models |
-| **H3** Symbolic factors help | Adding them raises model IC (95% interval above zero), **or** a single expression of at most 7 nodes matches the best manual factor within a pre-set margin of 0.005 IC | Neither holds |
+| **H3** Symbolic factors help | Adding them raises the IC of Elastic Net or LightGBM (97.5% interval above zero), **or** a single expression of at most 7 nodes matches the best manual factor within a pre-set margin of 0.005 IC | Neither holds |
 | **H4** Effects vary | A joint test rejects equal IC across horizons or volatility regimes at 5%, after correction | Not rejected. This does not prove effects are constant |
 | **H5** Costs and risk erode gains | Net return at 10 bps one way, or five-factor-plus-momentum alpha, is significantly below the gross result | Both remain close to gross |
 
@@ -123,7 +123,37 @@ Turnover, and whether the sign matches the stated rationale, are reported but do
 
 ## Symbolic search
 
-Expressions use a closed list of typed operators, at most depth 4, and are interpreted node by node. Fitness is training-window IC less penalties for size and for correlation with existing factors. Every evaluated expression counts as a trial: up to about 2,000 per search (100 × 20).
+**Window.** The search sees decisions from 2006-02-27 to 2010-11-22 only, the training window of the first validation year. Its expressions are then frozen and tested on 2011 to 2014. Using those years for fitness would make the comparison with models meaningless.
+
+**Inputs.** The factors approved on that same window, as percentile ranks within each session. All rolling calculations happen in the registry. A factor that looked weak before 2011, such as 12-1 month momentum, is not added by hand.
+
+**Language.** add, subtract, multiply, protected_divide, absolute, negate, protected_log, minimum, maximum and constants from -1 to 1. Denominators and logarithm inputs are kept at least 0.01 in size. Trees have at most depth 4 and 25 nodes. They are interpreted node by node; no text is ever run as code. Outputs are ranked again within each session.
+
+**Search.** One main search: population 100, 20 generations after the first population, tournament 3, crossover 0.7, mutation 0.2, two elites. At most 2,060 candidates, all counted.
+
+**Fitness.** Mean of the five yearly ICs (2006 to 2010), minus:
+
+| Penalty | Weight | Scale |
+|---|---|---|
+| Instability | 0.25 | Standard deviation of the yearly ICs |
+| Complexity | 0.005 | Nodes ÷ 25 |
+| Turnover | 0.02 | Mean change in percentile rank over 5 sessions ÷ ⅓, the value for unrelated ranks; at most 1 |
+| Redundancy | 0.02 | Largest absolute rank correlation with an input factor |
+
+The weights are starting assumptions. Their effect is shown by repeating the search with each weight removed and doubled, on the search years only.
+
+**Rejected:** more than 10% missing values, any infinite value, no variation in more than 1% of sessions, more than 25 nodes, or a standard deviation of yearly ICs above 0.06. A repeated structure is counted but not scored again.
+
+**Retained:** up to 20 accepted expressions with a positive mean IC, by fitness, skipping any whose rank correlation with a better one exceeds 0.8.
+
+**Noise controls.** The whole search is repeated 19 times on permuted returns: within each 63-session block, every stock receives another stock's return path. The share of controls that do at least as well as the real search is reported as a p-value. It informs the conclusion but does not decide H3.
+
+**Tests of H3** on 2011 to 2014:
+
+- *Added value:* the IC of Elastic Net or the LightGBM regressor with manual and symbolic factors, minus the same model with manual factors. Parameters are those of the model comparison (LightGBM with starting values). Supported if a 97.5% interval lies above zero for either.
+- *Short expression:* the fittest retained expression with 2 to 7 nodes and at least one two-input operator, against the manual factor with the highest absolute IC in those years. It matches if the lower end of the 95% interval of the difference is above -0.005.
+
+The candidate changes only if a combined model beats 12-1 month momentum with a 97.5% interval above zero. Ridge and symbolic-only models are descriptive.
 
 ## Holdout
 
@@ -144,7 +174,7 @@ Opened once, after the protocol, features, models and parameters are frozen and 
 
 ## Amendments
 
-The first four changes were made before freezing and before any result was seen. Those marked Stage 04 came after the factor results, but before any model was fitted.
+The first four changes were made before freezing and before any result was seen. Those marked Stage 04 came after the factor results, but before any model was fitted. Those marked Stage 05 came after the model results, but before any search.
 
 | Date | Change | Reason |
 |---|---|---|
@@ -155,3 +185,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 04 | Models use yearly validation windows from 2011 to 2014 and a holdout from 2015-01-02 | Owner's Stage 04 specification |
 | 2026-12-27, Stage 04 | H2 made precise: which models, which baselines, and 97.5% intervals because two models are tested | Needed before the first model |
 | 2026-12-27, Stage 04 | Model comparison section added | Needed before the first model |
+| 2026-12-27, Stage 05 | Symbolic search section made precise: search window, fitness, controls and H3 tests. Interval for added value changed from 95% to 97.5% because two models are tested | Owner's Stage 05 specification; written before the first search on real data |

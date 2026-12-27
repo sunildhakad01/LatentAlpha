@@ -131,10 +131,39 @@ class ModelConfig(_Strict):
         return self
 
 
+class FitnessWeights(_Strict):
+    """Initial research assumptions, not validated optimal values."""
+
+    instability: Annotated[float, Field(ge=0)]
+    complexity: Annotated[float, Field(ge=0)]
+    turnover: Annotated[float, Field(ge=0)]
+    redundancy: Annotated[float, Field(ge=0)]
+
+
 class DiscoveryConfig(_Strict):
-    population: Annotated[int, Field(gt=0, le=100)]
+    population: Annotated[int, Field(ge=4, le=100)]
     generations: Annotated[int, Field(gt=0, le=20)]
     max_depth: Annotated[int, Field(gt=0, le=4)]
+    max_nodes: Annotated[int, Field(ge=3, le=25)]
+    tournament: Annotated[int, Field(ge=2)]
+    crossover: Annotated[float, Field(ge=0, le=1)]
+    mutation: Annotated[float, Field(ge=0, le=1)]
+    elites: Annotated[int, Field(ge=0)]
+    hall_of_fame: Annotated[int, Field(gt=0, le=20)]
+    timeout_minutes: Annotated[float, Field(gt=0)]
+    noise_controls: Annotated[int, Field(ge=0, le=99)]
+    weights: FitnessWeights
+
+    @model_validator(mode="after")
+    def _elites_fit(self) -> Self:
+        if self.elites >= self.population:
+            raise ValueError("discovery.elites must be below population")
+        return self
+
+    @property
+    def budget(self) -> int:
+        """Most candidates one search may attempt: the first population plus every child."""
+        return self.population + self.generations * (self.population - self.elites)
 
 
 class FundamentalsConfig(_Strict):
