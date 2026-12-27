@@ -89,14 +89,18 @@ Never add dividends to later returns: that would count them twice.
 
 Close × volume is safe for ranking liquidity. On 2008-10-01 it matched the second vendor within 0.2% for all 14 stocks that could be compared, including Citigroup and GE, which had reverse splits later. AAPL and SPY also matched in 2014.
 
-Two universe members are clear exceptions, where the source appears to have adjusted volume twice for a split:
+Two securities are clear exceptions, where the source appears to have adjusted volume twice for a split:
 
 | Security | Period | Error | Effect on universe |
 |---|---|---|---|
-| AIG | About September 2008 to June 2009 | Traded value about 20 times too low | Absent for three quarters, probably wrongly |
-| BRK-B | Before the January 2010 split | Traded value about 30 to 50 times too high | Ranked near the top; might not qualify on true volume |
+| AIG | About September 2008 to June 2009 | Traded value about 20 times too low | Absent for four quarters, probably wrongly |
+| BRK-B | Before the January 2010 split | Traded value about 30 to 50 times too high | Ranked near the top before Stage 07; now absent until May 2010 |
 
-They are left as they are. Volume-based factors for both are unreliable in those periods.
+These volumes cannot be repaired without unadjusted data. Since Stage 07 the sessions in question count as untraded, so both stocks are outside the universe until correct volumes exist. A scan for lasting steps in traded value among all actively traded securities from 2005 to 2015 found no other such error.
+
+A third security, DryShips, had reverse splits in 2016 and 2017 that turned its earlier adjusted volumes into 0 to 7 units. A stock now needs a median of at least 100 units to qualify. This is itself decided by later splits, which only unadjusted data could avoid.
+
+Vendor prices also contain misplaced decimal points. When only the low or high is affected, the row still looks consistent. Such rows are quarantined when the low is under one eighth of both open and close, or the high more than eight times both.
 
 ### Licence
 
