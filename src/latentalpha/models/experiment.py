@@ -23,6 +23,7 @@ from latentalpha.config import ResearchConfig, load_config
 from latentalpha.data.kaggle_us import DATASET_VERSION
 from latentalpha.factors import registry
 from latentalpha.factors.panel import Matrix
+from latentalpha.factors.report import WARNING
 from latentalpha.factors.research import load_market
 from latentalpha.models import metrics, tuning
 from latentalpha.models.dataset import Dataset, build_dataset
@@ -84,6 +85,7 @@ def split_manifest(data: Dataset, config: ResearchConfig) -> dict:
 
     return {
         "split_version": SPLIT_VERSION,
+        "warning": WARNING.strip("> *"),
         "dataset_version": DATASET_VERSION,
         "config_sha256": config.fingerprint(),
         "horizon_sessions": config.labels.primary_horizon_days,
@@ -451,6 +453,7 @@ def write_public(data: Dataset, result: dict, config: ResearchConfig, out: Path,
     record = {
         "split_version": SPLIT_VERSION,
         "registry_version": registry.VERSION,
+        "warning": WARNING.strip("> *"),
         "dataset_version": DATASET_VERSION,
         "config_sha256": config.fingerprint(),
         "git_commit": _git("rev-parse", "HEAD"),

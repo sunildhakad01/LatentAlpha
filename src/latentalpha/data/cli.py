@@ -23,6 +23,14 @@ from latentalpha.data.universe import form_universe
 BENCHMARK = "spy"
 
 
+def wrong_volume() -> pl.DataFrame:
+    return pl.DataFrame(
+        [(f"kus:{ticker}", *span) for ticker, span in kaggle_us.WRONG_VOLUME.items()],
+        schema={"security_id": pl.String, "first": pl.Date, "last": pl.Date},
+        orient="row",
+    )
+
+
 def build_store(raw: Path, store: Path, config: ResearchConfig) -> dict:
     """Build every table in a staging directory, then swap it in once checks pass."""
     started = time.perf_counter()
@@ -64,7 +72,13 @@ def build_store(raw: Path, store: Path, config: ResearchConfig) -> dict:
 
     # Stops before the holdout: later membership is formed only at final evaluation.
     days = sessions(config.data.start, config.validation.holdout_start - timedelta(days=1))
-    universe = form_universe(panel, securities, days["session_date"].to_list(), config.universe)
+    universe = form_universe(
+        panel,
+        securities,
+        days["session_date"].to_list(),
+        config.universe,
+        wrong_volume=wrong_volume(),
+    )
     universe.write_parquet(staging / "universe.parquet")
 
     reasons = quarantine["reasons"].str.split(",").explode().value_counts(sort=True)

@@ -8,9 +8,10 @@ import pytest
 from factor_data import modelling_data, modelling_market
 from factor_french import write_noise_factors
 
-from latentalpha.backtesting import experiment
+from latentalpha.backtesting import attribution, experiment
 from latentalpha.backtesting.engine import simulate
 from latentalpha.config import load_portfolio_config
+from latentalpha.data import french
 from latentalpha.portfolio.signals import SIGNALS, score_members
 
 DATA, RESEARCH = modelling_data()
@@ -28,9 +29,10 @@ PARAMS = {
 def result(tmp_path_factory):
     folder = write_noise_factors(tmp_path_factory.mktemp("french"), MARKET.dates)
     scores = score_members(MARKET, DATA, RESEARCH, PARAMS, "negate(rev_1)")
-    return experiment.run_experiment(
+    out = experiment.run_experiment(
         MARKET, DATA, scores, folder, RESEARCH, CONFIG, earlier_trials=100
     )
+    return out | {"folder": folder, "scores": scores}
 
 
 def test_every_portfolio_covers_the_same_sessions(result):
@@ -114,3 +116,56 @@ def test_outputs_agree_and_public_files_hold_no_security_data(result, tmp_path):
     report = (public / "portfolio_report.md").read_text()
     for phrase in ("survivorship bias", "not historical orders", "theoretical only"):
         assert phrase in report
+
+
+def test_attribution_and_comparison_use_the_stated_series(result):
+    """Audit finding D4: a forgotten risk-free rate or a shifted window went unnoticed."""
+    dates = np.array(result["dates"])
+    late = dates >= np.datetime64("2011-03-11")
+    table = french.aligned(result["folder"], "ff3_daily", result["dates"])
+    factors = table.select(attribution.THREE_FACTORS).to_numpy()[late]
+    books, bps = result["books"], CONFIG.costs.primary_one_way_bps
+    universe = books["universe_equal_weight", bps].net_returns
+    for name in ("ridge|top_10", "symbolic|long_short"):
+        net = books[name, bps].net_returns
+        excess = (net - table["rf"].to_numpy())[late]
+        design = np.column_stack([np.ones(late.sum()), factors])
+        alpha = np.linalg.lstsq(design, excess, rcond=None)[0][0] * 252
+        found = result["attribution"][name]["three_factor"]
+        assert found["observations"] == late.sum()
+        assert found["alpha_annual"] == pytest.approx(alpha)
+        active = net - universe
+        ratio = active.mean() / active.std(ddof=1) * np.sqrt(252)
+        assert result["risk"][name]["information_ratio"] == pytest.approx(ratio)
+
+
+def test_turbulence_is_judged_against_the_training_years_only(result):
+    """Audit finding D4. Changing later volatility must not move the threshold."""
+    ours = experiment.test_h4(MARKET, DATA, result["scores"], RESEARCH, (5, 10, 20))
+    folds = experiment.windows(DATA, RESEARCH)[1]
+    returns = np.diff(np.log(MARKET.market_close), prepend=np.nan)
+    simple = np.expm1(returns)
+    volatility = np.array(
+        [simple[t - 62 : t + 1].std(ddof=1) if t >= 63 else np.nan for t in range(len(simple))]
+    )
+    expected = sum(
+        int((volatility[f.validation] > np.nanmedian(volatility[f.train])).sum()) for f in folds
+    )
+    counted = ours["by_score"]["momentum_12_1"]["regimes"]
+    assert abs(counted["turbulent_sessions"] - expected) <= 1
+
+
+def test_no_eligible_stock_means_cash(result):
+    """Audit finding D3: the optimiser crashed instead of holding cash."""
+    empty = np.full(MARKET.close.shape, np.nan)
+    plans = experiment.plans(MARKET, empty, result["schedule"][:3], CONFIG)
+    assert all(not w.any() for p in plans.values() for w in p.targets.values())
+
+
+def test_published_records_carry_the_survivorship_warning(result, tmp_path):
+    """Audit finding D6: rule 6 of the reporting rules, for machine-readable files too."""
+    run = {"run_seconds": 1.0, "peak_rss_mb": 1, "last_session_loaded": "x"}
+    experiment.write_public(result, RESEARCH, CONFIG, tmp_path, run)
+    for name in ("risk_metrics", "factor_attribution"):
+        record = json.loads((tmp_path / f"{name}.json").read_text())
+        assert "survivorship bias" in record["warning"]

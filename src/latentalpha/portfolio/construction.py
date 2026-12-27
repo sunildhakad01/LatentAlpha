@@ -54,7 +54,9 @@ def long_short(size: int, order: Matrix, names: int, long: float, short: float) 
 def covariance(returns: Matrix, minimum: int) -> Matrix | None:
     """Ledoit-Wolf covariance of (security, session) returns, over complete sessions."""
     complete = returns[:, np.isfinite(returns).all(axis=0)]
-    return None if complete.shape[1] < minimum else ledoit_wolf(complete.T)[0]
+    if not len(complete) or complete.shape[1] < minimum:
+        return None
+    return ledoit_wolf(complete.T)[0]
 
 
 @dataclass(frozen=True)

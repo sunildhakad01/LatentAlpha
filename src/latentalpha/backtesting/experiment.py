@@ -28,6 +28,7 @@ from latentalpha.data.kaggle_us import DATASET_VERSION, DIVIDENDS_REFLECTED_FROM
 from latentalpha.factors import panel, registry
 from latentalpha.factors.labels import forward_labels
 from latentalpha.factors.panel import MarketPanel, Matrix
+from latentalpha.factors.report import WARNING
 from latentalpha.factors.research import load_market
 from latentalpha.models.dataset import Dataset, build_dataset
 from latentalpha.models.experiment import _git, split_manifest, windows
@@ -472,6 +473,7 @@ def write_public(
         out / "cost_sensitivity.parquet"
     )
     origin = {
+        "warning": WARNING.strip("> *"),
         "dataset_version": DATASET_VERSION,
         "registry_version": registry.VERSION,
         "config_sha256": research.fingerprint(),

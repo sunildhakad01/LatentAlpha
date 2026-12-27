@@ -39,6 +39,7 @@ class UniverseConfig(_Strict):
     liquidity_lookback_days: Positive
     min_history_days: Positive
     max_missing_days: Annotated[int, Field(ge=0, le=10)]
+    min_median_volume: Annotated[int, Field(ge=0)] = 0  # in adjusted units
     eligible_security_types: tuple[Literal["unclassified", "share_class"], ...] = Field(
         min_length=1
     )

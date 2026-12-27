@@ -33,6 +33,13 @@ PROVENANCE = {
 # reflected up to 2011-02-09, and all tested are from 2011-03-11. Returns before this
 # date therefore exclude dividends. See docs/DATA_SOURCES.md.
 DIVIDENDS_REFLECTED_FROM = date(2011, 3, 11)
+# Sessions where the source adjusted volume twice for a split, so that price times volume is
+# wrong by a large factor: Berkshire B 50 times too high, AIG 20 times too low. Measured from
+# steps in traded value at the split dates. Such volumes never count towards the universe.
+WRONG_VOLUME = {
+    "brk-b": (date(1996, 1, 1), date(2010, 1, 20)),
+    "aig": (date(2008, 9, 15), date(2009, 6, 30)),
+}
 STATUS_PRICE_RETURN = "split_adjusted_dividends_not_reflected"
 STATUS_TOTAL_RETURN = "split_and_dividend_adjusted"
 

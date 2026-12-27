@@ -72,6 +72,10 @@ def modelling_market() -> MarketPanel:
 def noise_on_sessions(start: date, end: date) -> MarketPanel:
     days = sessions(start, end)["session_date"].to_list()
     m = noise_market(sessions=len(days), seed=5, missing=0.001)
-    member = m.member.copy()
-    member[:, :252] = False
+    # As in the real panel, most stored prices belong to stocks outside the universe at the
+    # time. Without such rows, a calculation that forgets the membership mask looks right.
+    rng = np.random.default_rng(8)
+    member = np.zeros_like(m.member)
+    for first in range(252, len(days), 63):
+        member[rng.permutation(len(member))[:25], first : first + 63] = True
     return replace(m, dates=days, member=member)

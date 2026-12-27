@@ -79,3 +79,16 @@ def test_symbolic_values_match_what_the_search_scored():
         ours = values[k, DATA.security[rows], DATA.session[rows]] + 0.5
         # The search holds inputs in single precision, which can split a tie.
         assert np.nanmean(np.abs(ours - rank)[full]) < 0.01
+
+
+def test_symbolic_values_do_not_reveal_which_prices_go_missing_later():
+    """Audit finding D4: the test above accepts a few lost values, so it missed a leak."""
+    market, hall = modelling_market(), search(DATA)[2]
+    cut = int(FOLD.train[-1])
+
+    def remove_later(_, matrix):
+        if matrix.ndim == 2:
+            matrix[::2, cut + 1 :] = np.nan
+
+    before, after = (symbolic_values(m, hall) for m in (market, altered(market, remove_later)))
+    np.testing.assert_array_equal(before[:, :, : cut + 1], after[:, :, : cut + 1])

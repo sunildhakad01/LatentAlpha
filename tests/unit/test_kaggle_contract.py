@@ -34,6 +34,9 @@ def test_unexpected_header_is_rejected(tmp_path):
     [
         ("2015-12-02,10,9,11,10,100,0", "invalid_ohlc"),
         ("2015-12-02,90.6,90.8,89.8,0.9,100,0", "invalid_ohlc"),  # misplaced decimal point
+        # Audit finding D5: a shifted low or high is consistent with the other prices.
+        ("2015-12-02,90.1,90.4,0.8874,89.9,100,0", "misplaced_decimal"),
+        ("2015-12-02,90.1,904.0,89.1,89.9,100,0", "misplaced_decimal"),
         ("2015-12-02,10,11,0,10,100,0", "non_positive_price"),
         ("2015-12-02,10,11,9,10,-1,0", "negative_volume"),
         ("2015-12-02,10,11,9,,100,0", "missing_value"),

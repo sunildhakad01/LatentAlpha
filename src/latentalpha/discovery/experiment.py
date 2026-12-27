@@ -28,6 +28,7 @@ from latentalpha.discovery.evolution import hall_of_fame as pick_hall
 from latentalpha.discovery.report import render
 from latentalpha.factors import registry
 from latentalpha.factors.panel import MarketPanel
+from latentalpha.factors.report import WARNING
 from latentalpha.factors.research import load_market
 from latentalpha.factors.transforms import masked, percentile_rank
 from latentalpha.models.dataset import Dataset, build_dataset
@@ -398,6 +399,7 @@ def write_public(result: dict, config: ResearchConfig, out: Path, performance: d
         out / "symbolic_model_metrics.parquet"
     )
     record = {
+        "warning": WARNING.strip("> *"),
         "dataset_version": DATASET_VERSION,
         "registry_version": registry.VERSION,
         "config_sha256": config.fingerprint(),

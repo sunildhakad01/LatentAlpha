@@ -26,6 +26,7 @@ PANEL_COLUMNS = (
     "dataset_version",
 )
 KEY = ("security_id", "session_date")
+_SHIFT = 8
 _TOLERANCE = 1e-4  # stored prices are rounded, so allow rounding-sized breaches
 
 
@@ -40,6 +41,10 @@ def row_violations() -> dict[str, pl.Expr]:
         "invalid_ohlc": (pl.col("high") < pl.col("low"))
         | (top > pl.col("high") * (1 + _TOLERANCE))
         | (bottom < pl.col("low") * (1 - _TOLERANCE)),
+        # A decimal shift in the low or high alone agrees with the other prices. The deepest
+        # plausible trading low found in the universe was above one seventh of the close.
+        "misplaced_decimal": (pl.col("low") > 0)
+        & ((pl.col("low") * _SHIFT < bottom) | (pl.col("high") > top * _SHIFT)),
         "negative_volume": pl.col("volume") < 0,
     }
 

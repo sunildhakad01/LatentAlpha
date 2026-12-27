@@ -15,6 +15,7 @@ universe:
   liquidity_lookback_days: 63
   min_history_days: 252
   max_missing_days: 3
+  min_median_volume: 100 # below this, rounding error in adjusted volume exceeds 0.5%
   eligible_security_types: [unclassified, share_class]
   share_class_groups:
     ALPHABET: [GOOG, GOOGL]

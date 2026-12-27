@@ -26,7 +26,7 @@ from latentalpha.data.store import connect
 from latentalpha.factors import registry
 from latentalpha.factors.labels import RETURN_TYPE, Labels, forward_labels
 from latentalpha.factors.panel import MarketPanel, Matrix, from_frames
-from latentalpha.factors.report import render
+from latentalpha.factors.report import WARNING, render
 from latentalpha.factors.transforms import masked, percentile_rank
 from latentalpha.statistics import evaluation, inference, selection
 from latentalpha.validation.splits import walk_forward_folds
@@ -330,6 +330,7 @@ def registry_records(result: dict) -> dict:
         )
     return {
         "registry_version": registry.VERSION,
+        "warning": WARNING.strip("> *"),
         "dataset_version": DATASET_VERSION,
         "return_type": RETURN_TYPE,
         "notation": "O H L C V: adjusted open, high, low, close, volume; r: daily close return; "
