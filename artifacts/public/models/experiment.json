@@ -2,8 +2,8 @@
  "split_version": "1.0.0",
  "registry_version": "1.0.0",
  "dataset_version": "3+d9317c8fb2d6",
- "config_sha256": "0a025681cbf96a7006a1c34e624b03bbe4a4f14608d62fc6533c2c7acfbad1ff",
- "git_commit": "db1722b3fb0b09c8194745d92abdf1dad7122066",
+ "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
+ "git_commit": "994adb200e7a169ce4c2b0bc8edc3262cfbc8d0f",
  "uncommitted_changes": false,
  "seed": 20171110,
  "horizon_sessions": 5,
@@ -30,8 +30,8 @@
   "reference_rmse": 0.2886714949450743
  },
  "performance": {
-  "run_seconds": 373.9,
-  "peak_rss_mb": 1562,
+  "run_seconds": 458.8,
+  "peak_rss_mb": 1558,
   "rows": 444254,
   "last_session_loaded": "2014-12-31"
  },

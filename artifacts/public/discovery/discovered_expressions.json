@@ -1,8 +1,8 @@
 {
  "dataset_version": "3+d9317c8fb2d6",
  "registry_version": "1.0.0",
- "config_sha256": "0a025681cbf96a7006a1c34e624b03bbe4a4f14608d62fc6533c2c7acfbad1ff",
- "git_commit": "de2c72ce3c6b417fb1b1edb8b6c18accbdf3ab29",
+ "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
+ "git_commit": "994adb200e7a169ce4c2b0bc8edc3262cfbc8d0f",
  "uncommitted_changes": false,
  "seed": 20171110,
  "search_configuration": {
@@ -347,10 +347,10 @@
  ],
  "momentum_ic": 0.038517414074636325,
  "performance": {
-  "run_seconds": 660.3,
-  "main_search_seconds": 56.9,
-  "peak_rss_mb": 1904,
-  "peak_worker_rss_mb": 1347,
+  "run_seconds": 470.1,
+  "main_search_seconds": 40.6,
+  "peak_rss_mb": 1888,
+  "peak_worker_rss_mb": 1304,
   "last_session_loaded": "2014-12-31"
  },
  "expressions": [

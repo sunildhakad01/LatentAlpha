@@ -1445,10 +1445,10 @@
       }
     }
   ],
-  "config_sha256": "0a025681cbf96a7006a1c34e624b03bbe4a4f14608d62fc6533c2c7acfbad1ff",
+  "config_sha256": "5d5b2879eeee0374efd4f16a24b14b18ff67162a919241eae2751d48bbd99876",
   "performance": {
-    "run_seconds": 28.0,
-    "peak_rss_mb": 2716,
+    "run_seconds": 28.8,
+    "peak_rss_mb": 2713,
     "factor_values_mb": 106.0,
     "sessions": 2732,
     "last_session_loaded": "2015-12-31",
