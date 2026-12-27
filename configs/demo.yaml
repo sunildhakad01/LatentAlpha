@@ -80,10 +80,6 @@ discovery:
     turnover: 0.02
     redundancy: 0.02
 
-costs:
-  one_way_bps: [0, 5, 10, 20]
-  primary_one_way_bps: 10
-
 compute:
   threads: 2
   max_memory_gb: 8 # the data build reads every stock; measured at about 5 GB

@@ -1,0 +1,25 @@
+# Portfolio construction and backtest. Shared by all profiles.
+# Costs and rates are modelling assumptions, not broker quotations.
+initial_capital: 1000000
+sessions_per_year: 252
+
+long_only_names: [10, 20]
+risk_adjusted_names: 20
+max_weight: 0.10
+volatility_days: 63
+covariance_days: 252
+
+long_short_names: 20 # on each side
+long_exposure: 0.5
+short_exposure: 0.5
+beta_days: 252
+
+max_turnover: null # optional limit for optimised portfolios
+
+costs:
+  one_way_bps: [0, 5, 10, 20, 25, 50]
+  primary_one_way_bps: 10
+
+borrow_rate: 0.005
+financing_rate: 0.03
+cash_rate: 0.0

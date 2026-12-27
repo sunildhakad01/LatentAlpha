@@ -4,7 +4,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from latentalpha.config import ResearchConfig, load_config
+from latentalpha.config import PortfolioConfig, ResearchConfig, load_config, load_portfolio_config
 
 CONFIGS = Path(__file__).parents[2] / "configs"
 
@@ -58,8 +58,6 @@ def test_profiles_share_one_holdout():
         ("models", "holdout_start", "2016-06-01"),
         ("models", "holdout_start", "2014-06-01"),
         ("models", "tuning_years", [2008, 2010]),
-        ("costs", "primary_one_way_bps", 0),
-        ("costs", "one_way_bps", [0]),
         ("compute", "threads", 64),
         ("data", "source", "yfinance"),
         ("data", "typo_key", 1),
@@ -85,3 +83,22 @@ def test_non_mapping_yaml_is_rejected(tmp_path):
     path.write_text("- just\n- a list\n")
     with pytest.raises(ValueError, match="mapping"):
         load_config(path)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"costs": {"one_way_bps": [0], "primary_one_way_bps": 10}},
+        {"costs": {"one_way_bps": [5, 10], "primary_one_way_bps": 10}},
+        {"costs": {"one_way_bps": [0, 5], "primary_one_way_bps": 10}},
+        {"max_weight": 1.5},
+        {"borrow_rate": -0.01},
+        {"sessions_per_year": 365},
+        {"leverage": 2},
+    ],
+)
+def test_unsafe_portfolio_settings_are_rejected(change):
+    base = yaml.safe_load((CONFIGS / "portfolio.yaml").read_text())
+    assert load_portfolio_config(CONFIGS / "portfolio.yaml").costs.primary_one_way_bps == 10
+    with pytest.raises(ValidationError):
+        PortfolioConfig.model_validate(base | change)

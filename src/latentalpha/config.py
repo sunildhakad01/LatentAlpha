@@ -171,19 +171,6 @@ class FundamentalsConfig(_Strict):
     enabled: Literal[False]
 
 
-class CostConfig(_Strict):
-    """One-way cost scenarios. The zero-cost case is never reported alone."""
-
-    one_way_bps: tuple[Annotated[float, Field(ge=0)], ...] = Field(min_length=2)
-    primary_one_way_bps: Annotated[float, Field(gt=0)]
-
-    @model_validator(mode="after")
-    def _consistent(self) -> Self:
-        if self.primary_one_way_bps not in self.one_way_bps:
-            raise ValueError("costs.primary_one_way_bps must be one of one_way_bps")
-        return self
-
-
 class ComputeConfig(_Strict):
     # A public-repository GitHub runner has 4 vCPU, 16 GB RAM and a 6 h job limit.
     threads: Annotated[int, Field(gt=0, le=4)]
@@ -202,7 +189,6 @@ class ResearchConfig(_Strict):
     validation: ValidationConfig
     models: ModelConfig
     discovery: DiscoveryConfig
-    costs: CostConfig
     compute: ComputeConfig
 
     @model_validator(mode="after")
@@ -215,12 +201,67 @@ class ResearchConfig(_Strict):
 
     def fingerprint(self) -> str:
         """Stable SHA-256 of the resolved configuration, recorded with every run."""
-        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
-        return hashlib.sha256(payload.encode()).hexdigest()
+        return _digest(self)
 
 
-def load_config(path: str | Path) -> ResearchConfig:
+class CostConfig(_Strict):
+    """One-way cost scenarios. The zero-cost case is never reported alone."""
+
+    one_way_bps: tuple[Annotated[float, Field(ge=0)], ...] = Field(min_length=2)
+    primary_one_way_bps: Annotated[float, Field(gt=0)]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if self.primary_one_way_bps not in self.one_way_bps:
+            raise ValueError("costs.primary_one_way_bps must be one of one_way_bps")
+        if 0 not in self.one_way_bps:
+            raise ValueError("costs.one_way_bps needs the zero-cost case as a reference")
+        return self
+
+
+class PortfolioConfig(_Strict):
+    """Portfolio and backtest settings.
+
+    Kept apart from ResearchConfig, so changing them never invalidates factors or models.
+    """
+
+    initial_capital: Annotated[float, Field(gt=0)]
+    sessions_per_year: Literal[252]
+    long_only_names: tuple[Annotated[int, Field(gt=0)], ...] = Field(min_length=1)
+    risk_adjusted_names: Annotated[int, Field(gt=0)]
+    max_weight: Annotated[float, Field(gt=0, le=1)]
+    volatility_days: Annotated[int, Field(ge=20)]
+    covariance_days: Annotated[int, Field(ge=60)]
+    long_short_names: Annotated[int, Field(gt=0)]  # on each side
+    long_exposure: Annotated[float, Field(gt=0, le=1)]
+    short_exposure: Annotated[float, Field(gt=0, le=1)]
+    beta_days: Annotated[int, Field(ge=60)]
+    max_turnover: Annotated[float, Field(gt=0, le=2)] | None  # sum of absolute weight changes
+    costs: CostConfig
+    # Annual rates, charged per session. Assumptions, not quotations.
+    borrow_rate: Annotated[float, Field(ge=0)]  # on the value of short positions
+    financing_rate: Annotated[float, Field(ge=0)]  # on negative cash
+    cash_rate: Annotated[float, Field(ge=0)]  # earned on positive cash
+
+    def fingerprint(self) -> str:
+        return _digest(self)
+
+
+def _digest(model: BaseModel) -> str:
+    payload = json.dumps(model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def _read(path: str | Path) -> dict:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: expected a YAML mapping at the top level")
-    return ResearchConfig.model_validate(raw)
+    return raw
+
+
+def load_portfolio_config(path: str | Path) -> PortfolioConfig:
+    return PortfolioConfig.model_validate(_read(path))
+
+
+def load_config(path: str | Path) -> ResearchConfig:
+    return ResearchConfig.model_validate(_read(path))
