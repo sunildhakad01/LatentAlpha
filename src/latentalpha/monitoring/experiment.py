@@ -205,6 +205,7 @@ def factor_study(
             "drift": drift_rows(factor.id, value, m.member, m.dates, folds, settings),
             "shape": shape,
             "regimes": key | found,
+            "ic": np.where(window, ics[primary], np.nan),
         }
 
     with ThreadPoolExecutor(config.compute.threads) as pool:
@@ -219,6 +220,13 @@ def factor_study(
     )
     for row, value in zip(out["regimes"], q, strict=True):
         row["equal_q"] = float(value) if np.isfinite(value) else None
+
+    check = regimes.placebo(
+        np.array([p["ic"] for p in parts])[:, window], regime["regime"][window], primary
+    )
+    for row, value in zip(out["regimes"], check.pop("factor_p"), strict=True):
+        row["placebo_p"] = float(value)
+    out["regime_check"] = check
 
     names = [f.id for f in factors]
     changes = decay.correlation_changes(
@@ -452,6 +460,7 @@ def regime_rows(rows: list[dict]) -> list[dict]:
         {"name": r["name"], "family": r["family"], "regime": n}
         | found
         | {"equal_p": r["equal_p"], "equal_q": r.get("equal_q")}
+        | {"placebo_p": r.get("placebo_p")}
         for r in rows
         for n, found in r["regimes"].items()
     ]
@@ -472,7 +481,10 @@ def main(argv: list[str] | None = None) -> None:
 
     trained, holdout = read("models/experiment.json"), read("holdout/holdout_results.json")
     explained = read("explainability/explainability.json")
-    commit, dirty = _git("rev-parse", "HEAD"), bool(_git("status", "--porcelain"))
+    commit, dirty = (
+        _git("rev-parse", "HEAD"),
+        bool(_git("status", "--porcelain", "--", "src", "configs")),
+    )
     saved = pl.read_parquet(
         args.data_dir / "research" / config.profile / "oof_predictions.parquet",
         columns=["session_date", "security_id", *MODELS, NOISE],
@@ -516,13 +528,18 @@ def main(argv: list[str] | None = None) -> None:
     earlier = {(r["factor_id"], r["horizon"]): r["mean_ic"] for r in before.iter_rows(named=True)}
     metrics = pl.read_parquet(public / "models/model_metrics.parquet")
     earlier_models = dict(metrics.select("model", "mean_ic").iter_rows())
+    # np.max keeps NaN, and NaN fails the comparison below.
     gaps = {
-        "factor_mean_ic": max(
-            abs(r["mean_ic"] - earlier[r["name"], r["horizon"]]) for r in factors["summary"]
+        "factor_mean_ic": float(
+            np.max(
+                [abs(r["mean_ic"] - earlier[r["name"], r["horizon"]]) for r in factors["summary"]]
+            )
         ),
-        "model_mean_ic": max(abs(v - earlier_models[n]) for n, v in models["mean_ic"].items()),
+        "model_mean_ic": float(
+            np.max([abs(v - earlier_models[n]) for n, v in models["mean_ic"].items()])
+        ),
     }
-    if max(gaps.values()) > 1e-9:
+    if not all(g <= 1e-9 for g in gaps.values()):
         parser.error(f"results differ from the published ones: {gaps}")
 
     noise = ics.filter(
@@ -585,6 +602,7 @@ def main(argv: list[str] | None = None) -> None:
         ),
         "promotion": promotion_cases(ics, config, settings),
         "drift_and_next_month_ic": link,
+        "regime_test_check": factors["regime_check"],
         "regime_sessions": {
             n: {
                 "sessions": int((regime["regime"] == n).sum()),

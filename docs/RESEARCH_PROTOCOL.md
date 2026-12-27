@@ -292,3 +292,4 @@ The first four changes were made before freezing and before any result was seen.
 | 2026-12-27, Stage 07 | Holdout section made precise: periods, pass rule, conclusions and the check against random signals | Written before the holdout was opened |
 | 2026-12-27, Stage 07, after the holdout | None to rules, models or parameters. Only the layout of the generated report was corrected | See [experiment results](EXPERIMENT_RESULTS.md) |
 | 2026-12-27, Stage 08 | Section on monitoring and explanation added | Owner's Stage 08 specification; written before the first run, knowing the holdout result |
+| 2026-12-27, Stage 08, after the first run | The regime test is repeated with the regime calendar shifted against the ICs (100 circular shifts). Episodes are counted only where a model has ICs. No threshold changed | The first run flagged 5 of 60 factors. Market spells are long, so the test may see patterns in noise |

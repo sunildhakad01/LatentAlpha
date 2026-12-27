@@ -88,6 +88,9 @@ def test_changed_scores_or_windows_stop_the_run(experiment):
     other = saved.with_columns(pl.col("lgbm_regressor_tuned") + 1e-3)
     with pytest.raises(ValueError, match="does not reproduce"):
         explaining.run_study(DATA, records, folder, other, CONFIG, SETTINGS)
+    broken = saved.with_columns(pl.lit(float("nan")).alias("lgbm_regressor_tuned"))
+    with pytest.raises(ValueError, match="does not reproduce"):
+        explaining.run_study(DATA, records, folder, broken, CONFIG, SETTINGS)
     moved = [r | {"train_window": ["2010-01-04", "2011-01-03"]} for r in records]
     with pytest.raises(ValueError, match="another window"):
         explaining.run_study(DATA, moved, folder, saved, CONFIG, SETTINGS)

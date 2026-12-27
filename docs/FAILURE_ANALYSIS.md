@@ -20,7 +20,7 @@ One reading is that momentum is real but irregular, and that 2016 was a bad year
 - The usable signal is weak. In development, ridge reached an IC of 0.012 with the same inputs, and LightGBM 0.025.
 - LightGBM learns something: random features and swapped labels gave it an IC near zero. It does not learn enough. In 2016 to 2017 its IC was 0.0004.
 - Ranking (LambdaRank) did worst in development, with an IC of -0.007.
-- Every trained model ranked stocks worse than momentum alone in development, although momentum was among the available factors. Weighing many weak factors may have diluted the strongest one. This was not tested.
+- Every trained model ranked stocks worse than momentum alone in development. Stage 08 showed part of the reason: the yearly factor selection admitted 12-1 month momentum in 2013 and 2014 but not in 2011 and 2012. In the two years that used it, shuffling it cost LightGBM 0.024 of IC, far more than any other input. That is not the whole reason. The LightGBM variant with all 60 factors had momentum every year and still reached a mean IC of only 0.027, against 0.039 for momentum alone. Weighing many weak factors may have diluted the strongest one, which was not tested.
 
 ### Evolved expressions memorised their search years
 

@@ -24,9 +24,8 @@ French CSV ─┘    │         ▲                    ├─► portfolio ─�
 | `models` | Momentum, linear and LightGBM models | Yes |
 | `statistics` | IC inference, multiple testing, regimes, overfitting | Yes |
 | `portfolio`, `backtesting` | Constrained weights; cost-aware simulation, metrics, attribution | Yes |
-| `explainability`, `monitoring` | SHAP; decay and regime diagnostics | Boundary only |
-
-"Boundary only" means a package with a one-line statement of responsibility and no code.
+| `explainability` | SHAP and linear contributions, stability, permutation importance | Yes |
+| `monitoring` | Decay, drift, market regimes, warnings and promotion rules | Yes |
 
 ## Factor study
 
@@ -158,3 +157,30 @@ It takes about a minute and 1.6 GB of memory.
 | `open` | Checks the committed manifest, extends the universe to 2017-11-10, runs once and writes to `artifacts/public/holdout/`. Refuses if anything changed or if results exist |
 
 Security-level weights and trades of the holdout stay in `data/research/holdout_*/`.
+
+## Explanations and monitoring
+
+Two commands, run in this order. Settings are in `configs/monitoring.yaml`.
+
+`latentalpha-explain` needs the saved models from `latentalpha-models run`. It never loads prices from 2015 or later. It writes to `artifacts/public/explainability/`:
+
+| File | Content |
+|---|---|
+| `global_importance.parquet` | Contribution share, positive and negative parts, and permutation loss per model, year and input |
+| `contribution_by_value.parquet` | Mean contribution in each tenth of an input |
+| `local_explanations.json` | 48 single predictions without stock or date |
+| `explainability.json`, `explainability_report.md` | Record, checks and report |
+
+`latentalpha-monitor` never loads prices from 2016 or later. It writes to `artifacts/public/monitoring/`:
+
+| File | Content |
+|---|---|
+| `rolling_ic.parquet`, `decay_summary.parquet` | Skill by horizon and over time |
+| `signal_behaviour.parquet`, `correlation_changes.parquet` | Turnover, autocorrelation, links between factors |
+| `feature_drift.parquet`, `feature_distributions.parquet` | Comparison with the training data |
+| `market_regimes.parquet`, `regime_performance.parquet` | Labels and skill per regime |
+| `monthly_checks.parquet` | The warnings, replayed month by month |
+| `model_metadata.json`, `monitoring_manifest.json` | Model versions; size and checksum of every file |
+| `monitoring.json`, `monitoring_report.md` | Record and report |
+
+`dashboard/pages/1_Monitoring.py` shows these files and computes nothing.

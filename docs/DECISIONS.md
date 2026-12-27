@@ -164,3 +164,27 @@ Newey-West errors and the block bootstrap allow for overlapping labels, not for 
 
 ### ADR-054: The holdout has its own command that refuses to run twice
 Normal code cannot load holdout prices. `latentalpha-holdout open` checks the committed manifest against code, settings, local data and published results first. Its rehearsal mode repeats 2011 to 2014 through the same code and must reproduce the published numbers exactly, so that an error is found before the only run.
+
+### ADR-055: Monitoring has its own settings and never reloads holdout prices
+Changing a warning limit must not invalidate a model, so `configs/monitoring.yaml` has its own fingerprint. The holdout was opened once. For 2015 to 2017 monitoring uses only the daily ICs published then, and leaves input drift unchecked for those years.
+
+### ADR-056: Explanations must first reproduce the published scores
+`latentalpha-explain` loads the saved models, scores every validation row again and stops if any score or yearly IC differs by more than 1e-6. Contributions must add up to the score. Otherwise an explanation could describe another model.
+
+### ADR-057: Drift is measured on raw factor values, with limits taken from the training data
+Model inputs are ranks within a session and always have the same distribution, so checking them would never raise a warning. The usual PSI limit of 0.25 is often passed inside the training window itself, because volatility comes in waves. A warning therefore also needs to exceed the 95th percentile of training blocks.
+
+### ADR-058: The public page only reads files
+The server has little memory. The page imports pandas, Plotly and Streamlit, never SHAP, LightGBM or this package. A test checks this.
+
+### ADR-059: Single predictions are published without the stock or date
+Input values appear only as a band from 1 to 10, and bands with fewer than 20 rows are left out. The identities stay in the local, ignored data folder. This keeps the examples traceable without publishing single-stock data.
+
+### ADR-060: A rolling IC is dated when its last label is known
+Dating it at the decision would show skill that nobody could have measured yet.
+
+### ADR-061: Warnings start a review, and no code replaces the selected model
+Simulations show that the deterioration warning fires in about half of four-year histories even for a steady, good signal. Promotion needs data never used before, a paired interval above zero and the owner's approval. No such data exist today.
+
+### ADR-062: The regime test is checked with a shifted calendar
+Market regimes come in long spells, so few independent comparisons exist. Moving the calendar against the ICs keeps the spells and removes any real link. The test then shows how often it finds something in nothing.

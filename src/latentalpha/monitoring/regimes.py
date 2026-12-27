@@ -8,11 +8,12 @@ import statsmodels.api as sm
 from latentalpha.config import RegimeConfig
 from latentalpha.factors import panel
 from latentalpha.factors.panel import Matrix
-from latentalpha.statistics.inference import hac_lags
+from latentalpha.statistics.inference import adjusted_p_values, hac_lags
 
 NAMES = ("high_volatility", "bullish", "bearish", "sideways")
 UNKNOWN = "unknown"
 MIN_SESSIONS, MIN_EPISODES = 60, 3
+YEAR = 252
 
 
 def trailing_percentile(series: Matrix, days: int, minimum: int) -> Matrix:
@@ -46,6 +47,8 @@ def classify(close: Matrix, config: RegimeConfig) -> dict[str, Matrix]:
 
 
 def episodes(regime: Matrix, name: str) -> int:
+    if not len(regime):
+        return 0
     inside = regime == name
     return int(inside[0]) + int((inside[1:] & ~inside[:-1]).sum())
 
@@ -53,8 +56,12 @@ def episodes(regime: Matrix, name: str) -> int:
 def performance(ic: Matrix, regime: Matrix, horizon: int) -> dict:
     """Mean IC in each regime, and one test that all are equal. HAC errors."""
     ok = np.isfinite(ic) & (regime != UNKNOWN)
+    # Count episodes only where there are ICs, not over the whole history.
+    span = slice(*(np.nonzero(ok)[0][[0, -1]] + [0, 1])) if ok.any() else slice(0)
     y, r = ic[ok], regime[ok]
-    rows = {n: {"sessions": int((r == n).sum()), "episodes": episodes(regime, n)} for n in NAMES}
+    rows = {
+        n: {"sessions": int((r == n).sum()), "episodes": episodes(regime[span], n)} for n in NAMES
+    }
     for row in rows.values():
         row |= {"mean_ic": None, "t": None}
         row["enough"] = row["sessions"] >= MIN_SESSIONS and row["episodes"] >= MIN_EPISODES
@@ -72,3 +79,33 @@ def performance(ic: Matrix, regime: Matrix, horizon: int) -> dict:
         contrast = np.column_stack([-np.ones(len(present) - 1), np.eye(len(present) - 1)])
         p = float(fit.wald_test(contrast, scalar=True, use_f=False).pvalue)
     return {"regimes": rows, "equal_p": p}
+
+
+def placebo(ics: Matrix, regime: Matrix, horizon: int, *, shifts: int = 100) -> dict:
+    """Repeat the test for every factor with the regime calendar moved against the ICs.
+
+    A circular shift keeps the length of the regimes and the memory of the ICs, and breaks
+    the link between them. The regimes come in long spells, so a handful of lucky spells can
+    look significant. The result shows how often that happens.
+    """
+    ok = np.isfinite(ics).all(axis=0) & (regime != UNKNOWN)
+    y, r = ics[:, ok], regime[ok]
+
+    def count(labels: Matrix) -> tuple[Matrix, int]:
+        p = [performance(row, labels, horizon)["equal_p"] for row in y]
+        p = np.array([1.0 if v is None else v for v in p])
+        return p, int((adjusted_p_values(p, "fdr_bh") < 0.05).sum())
+
+    observed, found = count(r)
+    moves = np.linspace(YEAR // 2, len(r) - YEAR // 2, shifts).astype(int)
+    moved = [count(np.roll(r, k)) for k in moves]
+    luck, counts = np.array([p for p, _ in moved]), np.array([c for _, c in moved])
+    return {
+        "shifts": shifts,
+        "significant_after_correction": found,
+        "placebo_median": float(np.median(counts)),
+        "placebo_95th_percentile": float(np.quantile(counts, 0.95)),
+        "share_of_placebos_with_as_many": float((counts >= found).mean()),
+        "placebo_share_p_below_5_percent": float((luck < 0.05).mean()),
+        "factor_p": (1 + (luck <= observed).sum(axis=0)) / (1 + shifts),
+    }

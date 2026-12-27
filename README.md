@@ -4,7 +4,7 @@ A reproducible research engine for discovering and testing cross-sectional alpha
 
 It is not a price predictor or a trading system. It never sends orders.
 
-**Status: Stage 07, audit and final evaluation. The research is complete, and no reliable advantage was found.**
+**Status: Stage 08, explanations and monitoring. The research is complete, and no reliable advantage was found.**
 
 | Hypothesis | Conclusion |
 |---|---|
@@ -23,7 +23,7 @@ One strategy was frozen for the holdout: each week, the ten stocks with the best
 
 Its ranking skill was also slightly negative in the holdout (IC -0.0095, 95% interval -0.049 to 0.026). The good development result did not hold.
 
-Read more: [results](docs/EXPERIMENT_RESULTS.md), [why it failed](docs/FAILURE_ANALYSIS.md), [audit](docs/RESEARCH_AUDIT.md), [holdout report](artifacts/public/holdout/holdout_report.md).
+Read more: [results](docs/EXPERIMENT_RESULTS.md), [why it failed](docs/FAILURE_ANALYSIS.md), [audit](docs/RESEARCH_AUDIT.md), [holdout report](artifacts/public/holdout/holdout_report.md), [monitoring](artifacts/public/monitoring/monitoring_report.md), [what the models used](artifacts/public/explainability/explainability_report.md).
 
 > *Universe: securities still trading in 2017, applied to earlier dates. Failed and acquired companies are missing. Results are affected by survivorship bias and are not achievable historical returns.*
 
@@ -96,6 +96,16 @@ uv run latentalpha-holdout rehearse
 ```
 
 `latentalpha-holdout open` was run once and refuses to run again.
+
+Explain the models and replay the monitoring, about two minutes together:
+
+```bash
+uv run latentalpha-explain
+```
+
+```bash
+uv run latentalpha-monitor
+```
 
 If the download is blocked, get the zip yourself and add `--archive path/to/archive.zip` to the first command. An optional extra is `latentalpha-data fundamentals <CIK>`, which needs `LATENTALPHA_SEC_USER_AGENT` set to identify you to the SEC.
 

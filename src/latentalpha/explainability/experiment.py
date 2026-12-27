@@ -42,6 +42,7 @@ VERSION = "1.0.0"
 LINEAR = ("ridge", "elastic_net")
 MODELS = (*LINEAR, *TUNED_LIGHTGBM)
 MAX_GAP = 1e-6
+MIN_BAND_ROWS = 20  # smaller bands would describe single stocks
 CASES = {"highest score": -1, "middle score": None, "lowest score": 0}
 
 
@@ -96,7 +97,7 @@ def explain_fold(
         model, x, data.y[rows], session, s.permutation_repeats, seed
     )
     ic_gap = abs(float(ic.mean()) - record["validation_mean_ic"])
-    if max(gap, ic_gap) > MAX_GAP:
+    if not (gap <= MAX_GAP and ic_gap <= MAX_GAP):  # also catches NaN
         raise ValueError(f"{name} {year} does not reproduce its published scores: {gap}, {ic_gap}")
 
     sampled, days = sample_rows(data, sessions, s.sample_sessions, s.sample_stocks, seed)
@@ -117,7 +118,7 @@ def explain_fold(
     bands = [
         key | {"feature": f} | band
         for f, found in zip(
-            model.features, explain.by_value(values, part, s.value_bins), strict=True
+            model.features, explain.by_value(values, part, s.value_bins, MIN_BAND_ROWS), strict=True
         )
         for band in found
     ]
@@ -297,7 +298,10 @@ def main(argv: list[str] | None = None) -> None:
     trained = json.loads(Path("artifacts/public/models/experiment.json").read_text("utf-8"))
     if trained["config_sha256"] != config.fingerprint():
         parser.error("the published models come from another configuration")
-    commit, dirty = _git("rev-parse", "HEAD"), bool(_git("status", "--porcelain"))
+    commit, dirty = (
+        _git("rev-parse", "HEAD"),
+        bool(_git("status", "--porcelain", "--", "src", "configs")),
+    )
     data = build_dataset(load_market(store, config, before=config.models.holdout_start), config)
     saved = pl.read_parquet(local / "oof_predictions.parquet")
     result = run_study(data, trained["models"], local / "models", saved, config, settings)
@@ -309,7 +313,8 @@ def main(argv: list[str] | None = None) -> None:
     compact([r for p in parts for r in p["bands"]]).write_parquet(
         out / "contribution_by_value.parquet"
     )
-    dump(out / "local_explanations.json", [c for p in parts for c in p["cases"]])
+    cases = [c for p in parts for c in p["cases"]]
+    dump(out / "local_explanations.json", cases)
     pl.DataFrame([r for p in parts for r in p["local"]]).write_parquet(
         local / "explained_cases.parquet"
     )
@@ -340,7 +345,7 @@ def main(argv: list[str] | None = None) -> None:
     }
     dump(out / "explainability.json", record)
     table = pl.read_parquet(out / "global_importance.parquet")
-    (out / "explainability_report.md").write_text(render(record, table), encoding="utf-8")
+    (out / "explainability_report.md").write_text(render(record, table, cases), encoding="utf-8")
     print(json.dumps(record["run"]))
 
 

@@ -94,7 +94,7 @@ def global_summary(values: Matrix, x: Matrix) -> list[dict]:
     return rows
 
 
-def by_value(values: Matrix, x: Matrix, bins: int) -> list[list[dict]]:
+def by_value(values: Matrix, x: Matrix, bins: int, min_rows: int = 1) -> list[list[dict]]:
     """Mean contribution per band of the input's percentile. Band 0 holds missing values."""
     band = np.where(np.isnan(x), 0, 1 + np.clip((np.nan_to_num(x) + 0.5) * bins, 0, bins - 1))
     band = band.astype(int)
@@ -106,7 +106,7 @@ def by_value(values: Matrix, x: Matrix, bins: int) -> list[list[dict]]:
                 "mean_contribution": float(values[band[:, j] == b, j].mean()),
             }
             for b in range(bins + 1)
-            if (band[:, j] == b).any()
+            if (band[:, j] == b).sum() >= min_rows
         ]
         for j in range(values.shape[1])
     ]

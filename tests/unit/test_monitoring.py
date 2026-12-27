@@ -186,6 +186,24 @@ def test_regime_performance_recovers_planted_means():
     assert found["equal_p"] < 0.001
 
 
+def test_episodes_are_counted_where_ics_exist():
+    regime = np.array((["bullish"] * 50 + ["sideways"] * 50) * 6)
+    ic = np.full(600, np.nan)
+    ic[:200] = RNG.normal(0, 0.1, 200)
+    assert regimes.performance(ic, regime, 5)["regimes"]["bullish"]["episodes"] == 2
+
+
+def test_the_placebo_separates_a_planted_regime_effect_from_noise():
+    regime = np.repeat(RNG.choice(["bullish", "sideways"], 60), 30)
+    noise = RNG.normal(0, 0.1, (8, len(regime)))
+    planted = noise + 0.1 * (regime == "bullish")
+    real = regimes.placebo(planted, regime, 5, shifts=30)
+    assert real["significant_after_correction"] == 8
+    assert real["share_of_placebos_with_as_many"] < 0.1
+    assert (real["factor_p"] < 0.1).all()
+    assert regimes.placebo(noise, regime, 5, shifts=30)["placebo_median"] <= 1
+
+
 # Lifecycle
 
 

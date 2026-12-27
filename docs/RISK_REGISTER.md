@@ -35,3 +35,6 @@ Likelihood (L) and impact (I) are judgements before controls: H high, M medium, 
 | R29 | Long-short results are taken as attainable | M | H | Marked theoretical; cannot be chosen; borrow availability, margin and recalls stated as missing | Controlled |
 | R30 | Tests pass although the code is wrong | M | H | Mistakes planted on purpose; test market with outsiders and changing members | Found and fixed in Stage 07 (audit D4) |
 | R31 | Significance tests are too lenient for slow signals | Certain | M | Comparison with random signals of the same speed; required by the holdout pass rule | Measured in Stage 07: 2.2% instead of 0.3% beyond \|t\| = 3 for yearly signals |
+| R32 | A monitoring warning is taken as proof that a model failed | H | M | Limits stated in the report and on the page; false-alarm rates simulated and published | Measured in Stage 08: 48% of four-year histories raise a warning at a steady IC of 0.04 |
+| R33 | Contributions are read as causes of returns | M | H | Stated in the report and on the page; permutation loss shown beside the contribution | Controlled |
+| R34 | The historical replay is mistaken for live monitoring | M | M | Labelled everywhere; data end date shown | Controlled |
