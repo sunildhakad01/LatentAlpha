@@ -54,7 +54,7 @@ State of every major requirement on 27 December 2026. Checks marked *Stage 11* w
 | Tests | A | `tests/` | Full run | 816 passed, 1 skipped by design | 91% coverage, lower for three commands |
 | CI | A | `.github/workflows/ci.yml` | Runs on `main` | Four jobs pass | |
 | Research on GitHub | A | `research.yml` | Run 52161686131 | 13 of 13 tables identical, 15 minutes | Demo and research only; no holdout |
-| Release bundle | B | `release.py`, `release.yml` | Built, verified, attached to a draft | Works | Nothing published: waits for the owner |
+| Release bundle | A | `release.py`, `release.yml` | Built and verified by the workflow | [v1.0.0](https://github.com/sunildhakad01/LatentAlpha/releases/tag/v1.0.0) published with the owner's approval | |
 | Public deployment | B | `dashboard/requirements.txt` | Clean local installation; the owner reports the app live at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/) | Local copy runs within limits | The public address was not opened in this review: the development environment cannot reach Streamlit. The [checks](DEPLOYMENT.md#check-the-result) are still to be done |
 | Security | B | [Deployment](DEPLOYMENT.md#security) | History searched; packages compared with advisories | No secrets; two advisories out of reach | No automatic scan |
 | No paid service, broker or orders | A | [AGENTS.md](../AGENTS.md) | Source scan in the tests | None | |

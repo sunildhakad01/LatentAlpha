@@ -1,6 +1,8 @@
 # Release notes
 
-## v1.0.0 (proposed, not published)
+## v1.0.0, 28 December 2026
+
+[Release page](https://github.com/sunildhakad01/LatentAlpha/releases/tag/v1.0.0)
 
 The first complete version of latentAlpha: research, evidence and terminal.
 
@@ -23,5 +25,3 @@ The first complete version of latentAlpha: research, evidence and terminal.
 **Known limits.** Only companies that still traded in 2017. Assumed costs. 22 months of holdout. Data end in 2017. Linux and Python 3.11 only. No code licence chosen. See the [acceptance report](ACCEPTANCE_REPORT.md).
 
 **Not included:** market data, results for single stocks and trained models.
-
-To publish, the owner approves this text and the tag. The tag belongs on a commit of `main` whose checks have passed. The bundle is made by the release workflow, described in [deployment](DEPLOYMENT.md).

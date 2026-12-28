@@ -14,7 +14,7 @@ Each stage ends with a review. No stage starts until the previous exit criteria 
 | **08 Explanations and monitoring** (done) | SHAP and linear contributions, decay, drift, market regimes, warnings and promotion rules, dashboard page | Met: published scores reproduced exactly before explaining; no holdout prices reloaded; false-alarm rates measured; page loads files only |
 | **09 Research terminal** (done) | Nine pages in Streamlit, precomputed exploratory portfolios, checks of every file | Met: every control tested; loss of any single file handled; 16 studio portfolios equal the published ones; memory below 250 MB |
 | **10 Automation and deployment** | CI in four jobs, research and release workflows, bundles with manifests, deployment guide | Workflows run on GitHub, where a full run reproduced all 13 published tables exactly; the clean start is tested. App live at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/), as reported by the owner. **Open: checks of the public address** |
-| **11 Final evaluation** | Second look at all of it, reproduction from a fresh copy, data and model cards, acceptance report | Met: no critical defect; eight smaller ones, six corrected; figures recalculated; [acceptance report](ACCEPTANCE_REPORT.md) written. Release waits for the owner |
+| **11 Final evaluation** | Second look at all of it, reproduction from a fresh copy, data and model cards, acceptance report | Met: no critical defect; eight smaller ones, six corrected; figures recalculated; [acceptance report](ACCEPTANCE_REPORT.md) written. [v1.0.0](https://github.com/sunildhakad01/LatentAlpha/releases/tag/v1.0.0) released |
 
 ## What is left
 

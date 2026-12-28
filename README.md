@@ -143,7 +143,7 @@ The app runs on Streamlit Community Cloud at [latentalpha.streamlit.app](https:/
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow, compute and storage budgets |
 | [Decisions](docs/DECISIONS.md) | Engineering decisions and reasons |
 | [Deployment](docs/DEPLOYMENT.md) | Workflows, releases, hosting, rollback and limits |
-| [Release notes](docs/RELEASE_NOTES.md) | Proposed first release |
+| [Release notes](docs/RELEASE_NOTES.md) | What version 1.0.0 contains |
 | [Risk register](docs/RISK_REGISTER.md) | Risks and controls |
 | [Implementation plan](docs/IMPLEMENTATION_PLAN.md) | Stages and exit criteria |
 | [AGENTS.md](AGENTS.md) | Rules for every contributor, human or AI |
