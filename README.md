@@ -4,6 +4,8 @@ A reproducible research engine that asks one question: can factors, machine lear
 
 It is not a price predictor or a trading system, and it never sends orders.
 
+**Live app: [latentalpha.streamlit.app](https://latentalpha.streamlit.app/)**
+
 ![Research Overview](docs/images/terminal-overview.png)
 
 ## What this project contributes
@@ -113,7 +115,7 @@ Nine pages show the published results, each with the file and version behind it.
 
 ![Alpha Monitor](docs/images/terminal-monitor.png)
 
-**Public address: none verified yet.** The app was checked on a clean local installation. The steps for Streamlit Community Cloud are in [deployment](docs/DEPLOYMENT.md).
+The app runs on Streamlit Community Cloud at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/). It may take a moment to wake up after 12 hours without visitors. Setup and checks are in [deployment](docs/DEPLOYMENT.md).
 
 ## Limitations
 
