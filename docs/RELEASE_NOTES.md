@@ -11,7 +11,7 @@ The first complete version of latentAlpha: research, evidence and terminal.
 **Contents**
 
 - Data checks, 60 factors, four model types, symbolic search, backtest, risk attribution, a single-use holdout, explanations and monitoring.
-- Published totals with checksums, and a nine-page terminal that reads them.
+- Published totals with checksums, and a nine-page terminal that reads them, at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/). The public address has not been checked by the review.
 - One command that repeats the study and compares it with the published tables.
 
 **Corrections since the results were frozen**
@@ -20,7 +20,7 @@ The first complete version of latentAlpha: research, evidence and terminal.
 - The universe's total return for 2011 to 2014 is 56.8%, not 56.9%.
 - Instructions no longer lead readers to overwrite the frozen results.
 
-**Known limits.** Only companies that still traded in 2017. Assumed costs. 22 months of holdout. Data end in 2017. Linux and Python 3.11 only. No public address verified and no code licence chosen. See the [acceptance report](ACCEPTANCE_REPORT.md).
+**Known limits.** Only companies that still traded in 2017. Assumed costs. 22 months of holdout. Data end in 2017. Linux and Python 3.11 only. No code licence chosen. See the [acceptance report](ACCEPTANCE_REPORT.md).
 
 **Not included:** market data, results for single stocks and trained models.
 

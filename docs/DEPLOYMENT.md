@@ -9,13 +9,13 @@ Everything here is free for a public repository. There is no server, database or
 | Checks on every push and pull request | GitHub Actions, [`ci.yml`](../.github/workflows/ci.yml) | Running |
 | Research runs, by hand | GitHub Actions, [`research.yml`](../.github/workflows/research.yml) | Run successfully |
 | Release bundles, by hand | GitHub Actions, [`release.yml`](../.github/workflows/release.yml) | Run successfully; no release published |
-| Public terminal | Streamlit Community Cloud | **Not verified: no address is recorded** |
+| Public terminal | Streamlit Community Cloud | Deployed by the owner at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/). **The checks below are not recorded yet** |
 
 ## Deploy the terminal
 
 The owner does this once. It needs the GitHub account that administers the repository.
 
-An app may already exist. On 28 December 2026 (Indian time) a `.devcontainer` folder of the kind that Streamlit offers when an app is created was added to the repository. No address came with it. If the app exists, check that its branch is `main`, because the branch it was probably created from has been deleted. Then go to [the checks](#check-the-result) and add the address to the README.
+The owner reported on 28 December 2026 that the app is live at [latentalpha.streamlit.app](https://latentalpha.streamlit.app/). Its branch must be `main`, because the older branches have been deleted. The steps below are for deploying it again.
 
 1. Open [share.streamlit.io](https://share.streamlit.io), choose **Continue with GitHub** and allow access to public repositories.
 2. Choose **Create app**, then **Deploy a public app from GitHub**.
